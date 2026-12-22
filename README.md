@@ -1,6 +1,11 @@
 <div align="center">
 
-# Context-Window Occupancy vs. Per-Token Separability
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-en-dark.svg">
+  <img src="assets/brand/banner-en-light.svg" alt="Context-window occupancy: in 720 pre-registered synthetic cells, the sign of the change in AUC followed the closed form in 2,011 of 2,011 tested comparisons (0 discordant)">
+</picture>
+
+**English** · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [Italiano](README.it.md) · [עברית](README.he.md)
 
 **Under a fluid Gaussian model with an optimal reader (assumptions (i)–(v)), when a fixed token
 window is already saturated before a new event source arrives, adding a source whose per-token
@@ -27,6 +32,13 @@ AUC of any reader of that window.**
 > event cost passed its sign criterion in **8 of 8 cells (40 of 40 seed-level signs, 0 ties)** and
 > its level criterion in **16 of 16 combinations** (largest deviation 0.0019 AUC), including a
 > mixed-regime pair in which changing only the rate of the new source flips the sign.
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-en-dark.svg">
+  <img src="assets/brand/cards-en-light.svg" alt="Four findings: 0 of 2,011 tested sign comparisons discordant with the closed form; 8 of 8 token-budget cells agree in sign; largest AUC deviation 0.0019; an estimate of 3.9 times more transactions per context window with compact encoding">
+</picture>
+</p>
 
 This repository is the companion package of a technical case study of **nuFormer**, the transaction
 foundation model of Nubank described by Braithwaite et al. (2025,
@@ -87,7 +99,7 @@ ledger that the case study relies on. The text of the case study is not part of 
 python3 -m venv .venv && source .venv/bin/activate
 python -m pip install -r requirements.lock
 python make_provenance.py --verify   # the committed seal recomputes from the files on disk
-python run_all.py --smoke            # small N into output/smoke/ -> tests -> seal (what CI runs, ~4 min, 385 tests)
+python run_all.py --smoke            # small N into output/smoke/ -> tests -> seal (what CI runs, ~4 min)
 python run_all.py                    # full pre-registered run into output/replicated/, byte-compared (~15 min)
 ```
 
@@ -100,6 +112,13 @@ Expected tail of each run:
 [OK] provenance verify (…)
 run_all: GREEN
 ```
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/demo/verify-dark.gif">
+  <img src="assets/demo/verify-light.gif" alt="Terminal recording: make_provenance.py --verify prints the verified chain root and head, then the chain tool self-test passes" width="820">
+</picture>
+</p>
 
 `run_all: GREEN` end-to-end, with every `resumo.json` byte-identical to the sealed copy, is measured
 only on CPython 3.14.7 with the exact pins in [`requirements.lock`](requirements.lock) (`env.json`
@@ -178,6 +197,13 @@ Gradient all-reduce per optimizer step under DDP and FSDP, by link
 | Ethernet 100 Gb/s | 104.0 | 155.9 | 0.317 |
 | Ethernet 25 Gb/s | 415.8 | 623.7 | 1.268 |
 
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/chart-en-dark.svg">
+  <img src="assets/brand/chart-en-light.svg" alt="DDP all-reduce time over compute time per step by link: 0.013 and 0.009 on NVLink, 0.079 on InfiniBand NDR 400 Gb/s, 0.158, 0.317 and 1.268 on Ethernet at 200, 100 and 25 Gb/s" width="820">
+</picture>
+</p>
+
 Fan-out tail: probability that at least one of `n` independent services exceeds its own p99
 ([`output/tables/fanout_cauda.csv`](output/tables/fanout_cauda.csv)):
 
@@ -210,7 +236,7 @@ and `case-fig-fontes`). The charts themselves are not redistributed ([`NOTICE`](
 </p>
 
 **Figure 2** ([`output/figures/fig2_architecture.png`](output/figures/fig2_architecture.png)). The
-author's synthesis of the platform as a flow, with its three network planes named by function:
+author's illustrative reconstruction of the platform from separate public sources, drawn as a flow, with its three network planes named by function:
 training (the training fabric), batch (the batch data throughput) and synchronous (the synchronous
 path). Quantities in the boxes are inputs of
 [`configs/estimates_inputs.json`](configs/estimates_inputs.json), except the LoRA rank, which is the
@@ -265,7 +291,7 @@ Corollary 5 as an application of Dantzig's ratio rule for the continuous knapsac
 which the document cites rather than proves. In the pre-registered grids, the literal
 simulations follow the sign predictions of those closed forms, with the counts above. The estimates
 follow from their stated inputs, each tagged as a fact of a source, a vendor datasheet value or an
-assumption of the author. In the sealed environment every output regenerates byte for byte.
+assumption of the author. In the sealed environment every data output (cells, summaries, tables, results) regenerates byte for byte; the three PNG figures are compared too, but a difference in them only warns.
 
 **Not claimed.** Nothing about the AUC change of any specific trained model, nuFormer included: the
 theory bounds the **ceiling** of any reader of the same observable window, and a learned model
@@ -281,11 +307,11 @@ against the linear and the cubic rules, a check of the pipeline, not of the expo
 occupancy-against-rate comparison, which rested on a single cell (`S3`), is checked by literal
 simulation on a pre-registered family of cells in both directions (OCC). Corollary 4(b) (CMP, event
 fusion) and Corollary 5 (C5, adaptive per-source quotas) are checked by literal simulation, each
-with its regime qualifier ([`docs/THEORY.md`](docs/THEORY.md#literal-simulation-checks)). `θ` is
+with its regime qualifier ([`docs/THEORY.md`](docs/THEORY.md#literal-simulation-checks)). The closed forms are statements about the fluid model, in which the window content is deterministic; with random event counts the AUC of a literal window is the expectation of the same function and differs from it, so the simulations show that sign and level agree on the pre-registered grids, not that a closed form holds for every literal window. Corollary 5 is a continuous-knapsack statement: with whole events of unequal size a quota ordered by density can fall below the recency cut in particular instances (a source of fewer, denser events can leave part of the budget unused), and the simulations observe that this does not happen on the pre-registered grids. The comparisons below the minimum effect are outside the sign test by construction; nothing here claims that their signs agree. `θ` is
 still located only within a range of rates. The estimates are not measurements of any company's
-infrastructure. Follow-up work is listed in [`ROADMAP.md`](ROADMAP.md).
+infrastructure: they depend on the inputs tagged `ASSUMPTION` in [`configs/estimates_inputs.json`](configs/estimates_inputs.json), they idealize the hardware (dense peak, the full window, no caching), and the utilization and latency figures are idealized under those inputs (each row states whether it is a bound and in which direction), not statements about a real system. In the all-reduce table every link is divided by the same compute time per step, so it is a bandwidth sensitivity and not a model of one cluster. Follow-up work is listed in [`ROADMAP.md`](ROADMAP.md).
 
-**Frozen.** The inputs transcribed from the sources, the adoption counts read from public charts
+**Frozen.** The pre-registrations are frozen documents archived with the results: the seal ties them to the outputs, but it is not a timestamp, and this repository cannot show when each one was written relative to the code it describes; those dates rest on the author's statement. The inputs transcribed from the sources, the adoption counts read from public charts
 and the pre-registrations are frozen evidence: the chain proves they were not altered after sealing,
 not that they match their sources; that is what the locators and the capture hashes of the ledger
 are for. The claims ledger itself is **outside** the chain: it is regenerated from the author's
@@ -331,6 +357,11 @@ make_provenance.py       build the seal, or --verify it
 
 **Carlos Ulisses Flores** — Codex Hash Research Laboratory
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/lab-lockup-dark.png">
+  <img src="assets/brand/lab-lockup-light.png" alt="Codex Hash Research Laboratory" height="44">
+</picture>
+
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-a6ce39.svg)](https://orcid.org/0000-0002-6034-7765)
 [![Website](https://img.shields.io/badge/web-ulissesflores.com-blue.svg)](https://ulissesflores.com)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-green.svg)](http://lattes.cnpq.br/6905246706890561)
@@ -368,7 +399,7 @@ Machine-readable metadata: [`CITATION.cff`](CITATION.cff) · [`codemeta.json`](c
 
 All figures are generated in English by [`scripts/make_figures.py`](scripts/make_figures.py)
 (`fig1`, `fig2`) and [`code/figure3.py`](code/figure3.py) (`fig3`); each is re-derived by
-`run_all.py` and checked byte-identical to the sealed copy under `output/figures/`.
+`run_all.py` and compared with the sealed copy under `output/figures/` (for the PNG files a difference only warns; the values behind Figure 3 are compared byte for byte).
 
 | Figure | File | Generated by | Source numbers | Asserted by |
 |---|---|---|---|---|
