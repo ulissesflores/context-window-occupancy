@@ -8,7 +8,7 @@ kiwisolver==1.5.0
 matplotlib==3.10.9
 numpy==2.4.6
 packaging==26.2
-pillow==12.3.0
+pillow==13.0.0
 pluggy==1.6.0
 pygments==2.20.0
 pyparsing==3.3.2

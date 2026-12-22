@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this package, please cite it with the metadata below."
 title: "Context-Window Occupancy vs. Per-Token Separability — companion code, simulations and estimates"
 type: software
-version: "0.1.0"
+version: "0.1.1"
 doi: "10.5281/zenodo.23022566"
 identifiers:
   - type: doi

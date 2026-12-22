@@ -2,8 +2,17 @@
 
 All notable changes to this package are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning follows
-[Semantic Versioning](https://semver.org/spec/v2.0.0.html). The package lives at `0.x` until the
-author authorizes a release; no version below has been tagged or released, and no DOI exists.
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html). Version 0.1.0 was released on 2026-09-28
+and has a DOI (see the README).
+
+## [0.1.1] — unreleased
+
+### Changed
+
+- `requirements.lock` pins `pillow==13.0.0` (was 12.3.0), which fixes the advisories listed against 12.3.0, among them
+  critical ones. Pillow only writes the PNG figures: the figures regenerate byte for byte in both versions and the seal
+  is unchanged (ADR 0006).
+- `data/claims-ledger.csv` keeps only the rows that back the case study: 41 rows about other subjects were removed (ADR 0005).
 
 ## [0.1.0] — 2026-09-28
 
