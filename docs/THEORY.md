@@ -29,6 +29,7 @@ context of a Transformer (Vaswani et al., 2017); in the nuFormer transaction mod
 
 For a mixture `R` of sources, `W_R = Σ_R λ_r k_r` is its token arrival rate (tokens per day). A
 mixture saturates the window when `T·W_R ≥ K`. When a source `S` is added, `W′ = W_R + λ_S k_S`.
+The statements about the occupancy-weighted mean `ρ̄` below assume a non-empty mixture (`W_R > 0`), an added source that actually arrives (`λ_S k_S > 0`) and `ρ̄ > 0`; with an empty mixture `ρ̄` is undefined, with `λ_S = 0` adding `S` changes nothing, and when every `d_r = 0` the thresholds degenerate.
 
 Assumptions:
 
@@ -183,7 +184,7 @@ mixed-regime cell MIX2 of the token test below.
   events (rate `λ_S/m`, and `d_S² → m·d_S²`), multiplies `ρ_S` by `m·k_S/k′`, keeps `λ_S d_S²` (the
   separability per day) and reduces the occupancy. The factor is a **fluid ceiling of an ideal
   encoding**: it assumes non-overlapping groups of `m`, with no cost or delay for an incomplete block;
-  the fused process is no longer Poisson, so the statement holds in expected value; with loss the
+  the fused process is no longer Poisson, and with random counts a partial block still costs one fused event, so the factor is a fluid statement and not an identity in expectation (for Poisson counts with mean 1 and `m = 2` the expected number of fused events is about 0.72, not 0.5); with loss the
   factor is smaller (for instance `k_S/k′` when only one representative of the `m` events is
   retained). Fusion can flip the sign of Corollary 1. In the mixed regime, the fused source enters
   the Observation with the fused parameters; if fusion de-saturates `R ∪ S`, Corollary 3 applies.
@@ -313,8 +314,8 @@ pipeline (token-budget truncation, whole events, oracle score, Mann–Whitney AU
 accounting and that the fluid approximation does not distort it, in cells where a rival rule of
 thumb `d^p/k^q` predicts the opposite sign. What the grid detects is a reader that does not weight
 each event by `d_s`, or weights it by another power. Family C (`EXP-C1` to `EXP-C4`, costs
-`k ∈ {14, 55}`, `R` a single source) identifies only the ratio p/q; family D (`EXP-D1` and `EXP-D2`,
-homogeneous cost) identifies `p` alone; together, the six signs exclude `d/k`, `d³/k`, `d/√k` and
+`k ∈ {14, 55}`, `R` a single source) constrains only the ratio p/q; family D (`EXP-D1` and `EXP-D2`,
+homogeneous cost) constrains `p` alone, within the interval stated below; together, the six signs exclude `d/k`, `d³/k`, `d/√k` and
 `d²/k²` as descriptions of this pipeline. In every cell both `R` and `R ∪ S` fill the budget of
 `K = 2048` tokens with a margin of at least `z = 4`; `N = 100,000` users per combination and 5
 seeds. Outputs: [`output/exponent/resumo.json`](../output/exponent/resumo.json) and
