@@ -32,7 +32,7 @@ interrogate -f 100 .
 
 1. **Todo número publicado é verificado por um teste.** Se um número mudar, mude o teste e explique o motivo no pull request.
 2. **Nunca edite um arquivo congelado.** Congelados: `data/prereg/`, `data/*_grid.json`, `configs/`, `env.json`, `output/`, `runs/`, `requirements.lock`. Publique qualquer correção em uma errata datada ou em uma nova versão, sem alterar o original.
-3. **Confira o selo antes e depois da sua mudança** com `python make_provenance.py --verify`. Os arquivos listados como congelados estão sob o selo; `.github/` e os arquivos da comunidade ficam fora dele; se um arquivo selado precisar mudar, diga isso no pull request, pois isso exige um selo novo e uma versão nova.
+3. **Confira o selo antes e depois da sua mudança** com `python make_provenance.py --verify`. Arquivos sob o selo: 89, registrados em `runs/v0.1.0/manifest.json`. Sob o selo: `data/prereg/`, `data/*_grid.json`, `configs/`, `env.json`, `output/`. Congelados só por esta regra, então uma alteração ali não faria a verificação falhar: `runs/` (arquivos selados: 0 de 3), `requirements.lock` (arquivos selados: 0 de 1); `.github/` e os arquivos da comunidade ficam fora dele; se um arquivo selado precisar mudar, diga isso no pull request, pois isso exige um selo novo e uma versão nova.
 4. **Nenhum dado privado.** Nenhum caminho pessoal, token ou e-mail privado; a exceção são só os metadados públicos do autor.
 5. **Decisões vão em um ADR** (`docs/adr/`), numerado e datado, nunca reescrito.
 

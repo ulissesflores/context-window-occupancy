@@ -27,7 +27,7 @@ interrogate -f 100 .
 
 1. **Every published number is asserted by a test.** If a number changes, change the test and say why in the pull request.
 2. **Never edit a frozen file.** Frozen: `data/prereg/`, `data/*_grid.json`, `configs/`, `env.json`, `output/`, `runs/`, `requirements.lock`. A correction goes in a dated erratum or a new version, never in place.
-3. **Check the seal before and after your change** with `python make_provenance.py --verify`. The files listed as frozen are under the seal; `.github/` and the community files are outside it; if a sealed file must change, say so in the pull request, because it needs a new seal and a new version.
+3. **Check the seal before and after your change** with `python make_provenance.py --verify`. Files under the seal: 89, recorded in `runs/v0.1.0/manifest.json`. Under the seal: `data/prereg/`, `data/*_grid.json`, `configs/`, `env.json`, `output/`. Frozen by this rule only, so a change there would not make the check fail: `runs/` (files sealed: 0 of 3), `requirements.lock` (files sealed: 0 of 1); `.github/` and the community files are outside it; if a sealed file must change, say so in the pull request, because it needs a new seal and a new version.
 4. **No private data.** No personal paths, tokens or private e-mail addresses; the author's public metadata is the only exception.
 5. **Decisions go in an ADR** (`docs/adr/`), numbered and dated, never rewritten.
 
