@@ -2,7 +2,7 @@
 
 `data/claims-ledger.csv` records the numbers and factual statements of the companion case study, taken from its sources or derived from them, one row per claim, with the source, the exact locator, how the value was obtained and what code checked. It is not a list of every number in this repository: the worked instances of `docs/THEORY.md` are recomputed by its tripwire test, and the simulation results live in the sealed outputs. It is UTF-8, comma-separated, CRLF line endings, RFC 4180 quoting; some cells contain line breaks. Cell contents are kept in Portuguese, as recorded by the author; this file is the English key.
 
-Rows: **251**. Columns: **10**.
+Rows: **210**. Columns: **10**.
 
 ## Columns
 
@@ -25,8 +25,8 @@ Rows: **251**. Columns: **10**.
 |---|---|---|
 | `ASSUMPTION` | 10 | Modelling assumption declared by the author. |
 | `DERIVED` | 76 | Computed by code from other rows. |
-| `DIVERGENCE` | 17 | A discrepancy found between two sources, or between a secondary report and the raw capture. |
-| `FACT` | 127 | Stated by the source. |
+| `DIVERGENCE` | 11 | A discrepancy found between two sources, or between a secondary report and the raw capture. |
+| `FACT` | 92 | Stated by the source. |
 | `INFERENCE` | 5 | Inference drawn by the author from other rows; not stated by any single source. |
 | `SPEC` | 7 | Hardware figure taken from a vendor datasheet. |
 | `THEOREM` | 9 | Statement of the theory under the declared hypotheses; `docs/THEORY.md` proves Proposition 1, Corollary 1, the mixed-regime Observation and Corollary 3, and the other statements are direct readings of those closed forms or an application of a cited result. |
@@ -35,14 +35,14 @@ Rows: **251**. Columns: **10**.
 
 | Value | Rows | Meaning |
 |---|---|---|
-| `ancora-do-autor` | 18 | Author's anchor or reconstruction; not a quotation. |
+| `ancora-do-autor` | 17 | Author's anchor or reconstruction; not a quotation. |
 | `calculado-por-codigo` | 76 | Computed by the code in this repository. |
-| `conferido-por-assert-no-cru` | 29 | A finding of code about the raw capture (presence or absence of a passage, metadata), proved by assertion; not a literal copy. |
+| `conferido-por-assert-no-cru` | 25 | A finding of code about the raw capture (presence or absence of a passage, metadata), proved by assertion; not a literal copy. |
 | `conferido-por-codigo` | 11 | Measured or checked by a code procedure (for example OCR or pixel measurement). |
-| `copiado-de-fonte` | 39 | Copied from the source. |
+| `copiado-de-fonte` | 20 | Copied from the source. |
 | `datasheet` | 7 | Copied from a vendor datasheet. |
 | `demonstrado-sob-hipoteses-declaradas` | 9 | Stated under the declared hypotheses: `docs/THEORY.md` proves Proposition 1, Corollary 1, the mixed-regime Observation and Corollary 3, and the other statements are direct readings of those closed forms or an application of a cited result. |
-| `leitura-conferida-llm` | 51 | Value written by a language-model reader of the source; `nota` records what a code assertion against the raw capture confirmed. |
+| `leitura-conferida-llm` | 34 | Value written by a language-model reader of the source; `nota` records what a code assertion against the raw capture confirmed. |
 | `leitura-llm-fonte-externa-nao-salva-em-disco` | 1 | Value read by a language model from an external query whose response was not saved; nothing on disk confirms or refutes it. |
 | `suposicao-declarada` | 10 | Declared assumption (no source can confirm it). |
 
@@ -65,7 +65,7 @@ The prefix before the first `-` groups rows by source family; the `fonte` column
 | `JM` | 1 | 1 |
 | `JU` | 2 | 1 |
 | `KAT` | 1 | 1 |
-| `LER` | 52 | 20 |
+| `LER` | 35 | 17 |
 | `OCC` | 1 | 1 |
 | `REPL` | 21 | 3 |
 | `RN` | 1 | 1 |
@@ -73,12 +73,11 @@ The prefix before the first `-` groups rows by source family; the `fonte` column
 | `T3` | 1 | 1 |
 | `T4` | 9 | 2 |
 | `TEO` | 9 | 7 |
-| `WEB` | 24 | 20 |
+| `WEB` | 1 | 1 |
 | `case` | 16 | 4 |
 | `clientes` | 1 | 1 |
 | `foust` | 1 | 1 |
 | `fraude` | 1 | 1 |
-| `jev` | 1 | 1 |
 | `mlops` | 5 | 1 |
 | `t3` | 1 | 1 |
 
@@ -94,7 +93,6 @@ Every bibliographic key used in the `fonte` column, with the reference it stands
 | `bcb_spi_pfmi2026` | 2 | Banco Central do Brasil. (2026b). *Princípios para infraestruturas do mercado financeiro: Divulgação de informações sobre o Sistema de Pagamentos Instantâneos (SPI)*. https://www.bcb.gov.br/content/estabilidadefinanceira/sistemapagamentosinstantaneos_docs/principios_infraestruturas_mercado_financeiro.pdf | APA 7; verified |
 | `braithwaite2025nuformer` | 13 | Braithwaite, D. T., Cavalcanti, M., McEver, R. A., Udagawa, H., Silva, D., Ramanath, R., Meneses, F., Yoshida, A., Wingert, E., Ramos, M., Zanfelice, B., & Gupta, A. (2025). Your spending needs attention: Modeling financial habits with transformers. arXiv. https://doi.org/10.48550/arXiv.2507.23267 | APA 7; verified |
 | `crosby2009tamper` | 1 | https://www.usenix.org/legacy/event/sec09/tech/full_papers/crosby.pdf | verified record fields, not APA-formatted; page reachable (web check only) |
-| `dorkenwald2024` | 4 | Dorkenwald, S., Matsliah, A., Sterling, A.R., et al. · 2024 · Neuronal wiring diagram of an adult brain · Nature · https://doi.org/10.1038/s41586-024-07558-y | verified record fields, not APA-formatted; verified |
 | `du2025contextlength` | 1 | Du, Y., Tian, M., Ronanki, S., Rongali, S., Bodapati, S. B., Galstyan, A., Wells, A., Schwartz, R., Huerta, E. A., & Peng, H. (2025). Context length alone hurts LLM performance despite perfect retrieval. In *Findings of the Association for Computational Linguistics: EMNLP 2025* (pp. 23281–23298). Association for Computational Linguistics. https://doi.org/10.18653/v1/2025.findings-emnlp.1264 | APA 7; verified |
 | `evidently_catalogo` | 2 | Evidently AI. (s.d.). *ML and LLM system design: 800 case studies to learn from* [Base de dados]. Recuperado em 24 de setembro de 2026, de https://www.evidentlyai.com/ml-system-design | APA 7; verified |
 | `flores2026noisytv` | 3 | Flores, Carlos Ulisses · 2026 · The Noisy TV in the Measurement Channel: Unbudgeted Instrument Noise in the Intrinsic-Motivation Instrumentation of LLM Agents — paper + replication package · https://doi.org/10.5281/zenodo.22112679 | verified record fields, not APA-formatted; verified, with a divergence from the expected record (the ledger rows record it) |
@@ -106,7 +104,6 @@ Every bibliographic key used in the `fonte` column, with the reference it stands
 | `kaufman2012leakage` | 3 | Kaufman, S., Rosset, S., Perlich, C., et al. · 2012 · Leakage in data mining: Formulation, detection, and avoidance · ACM Transactions on Knowledge Discovery from Data · https://doi.org/10.1145/2382577.2382579 | verified record fields, not APA-formatted; verified |
 | `kaul2012aoi` | 1 | Kaul, S., Yates, R., Gruteser, M. · 2012 · Real-time status: How often should one update? · 2012 Proceedings IEEE INFOCOM · https://doi.org/10.1109/infcom.2012.6195689 | verified record fields, not APA-formatted; verified |
 | `lakkaraju2017selective` | 4 | Lakkaraju, H., Kleinberg, J., Leskovec, J., et al. · 2017 · The Selective Labels Problem: Evaluating Algorithmic Predictions in the Presence of Unobservables · Proceedings of the 23rd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining · https://doi.org/10.1145/3097983.3098066 | verified record fields, not APA-formatted; verified |
-| `lappalainen2024` | 8 | Lappalainen, J.K., Tschopp, F.D., Prakhya, S., et al. · 2024 · Connectome-constrained networks predict neural activity across the fly visual system · Nature · https://doi.org/10.1038/s41586-024-07939-3 | verified record fields, not APA-formatted; verified |
 | `lin2024rho1` | 3 | Lin, Z., Gou, Z., Gong, Y., et al. · 2024 · Rho-1: Not All Tokens Are What You Need · https://arxiv.org/abs/2404.07965 | verified record fields, not APA-formatted; verified, with a divergence from the expected record (the ledger rows record it) |
 | `liu2024lostmiddle` | 3 | Liu, N.F., Lin, K., Hewitt, J., et al. · 2024 · Lost in the Middle: How Language Models Use Long Contexts · Transactions of the Association for Computational Linguistics · https://doi.org/10.1162/tacl_a_00638 | verified record fields, not APA-formatted; verified |
 | `mlops` | 3 | Nubank Editorial. (2025, 7 de abril). Practices to scale machine learning operations. *Building Nubank*. https://building.nu.com/practices-to-scale-machine-learning-operations/ | alias of `nubank2025mlops`, checked by code |
@@ -123,9 +120,7 @@ Every bibliographic key used in the `fonte` column, with the reference it stands
 | `perdomo2020performative` | 4 | Perdomo, J.C., Zrnic, T., Mendler-Dünner, C., et al. · 2020 · Performative Prediction · https://arxiv.org/abs/2002.06673 | verified record fields, not APA-formatted; verified |
 | `recht2019imagenet` | 3 | Recht, B., Roelofs, R., Schmidt, L., et al. · 2019 · Do ImageNet Classifiers Generalize to ImageNet? · https://arxiv.org/abs/1902.10811 | verified record fields, not APA-formatted; verified |
 | `russellnorvig2021` | 1 | Russell, S. J., & Norvig, P. (2021). *Artificial intelligence: A modern approach* (4ª ed.). Pearson. | APA 7; verified |
-| `shiu2024` | 5 | Shiu, P.K., Sterne, G.R., Spiller, N., et al. · 2024 · A Drosophila computational brain model reveals sensorimotor processing · Nature · https://doi.org/10.1038/s41586-024-07763-9 | verified record fields, not APA-formatted; verified |
 | `sorscher2022pruning` | 2 | Sorscher, B., Geirhos, R., Shekhar, S., et al. · 2022 · Beyond neural scaling laws: beating power law scaling via data pruning · https://arxiv.org/abs/2206.14486 (published version: https://doi.org/10.52202/068431-1419) | verified record fields, not APA-formatted; verified |
-| `typesafe2026jev` | 1 | Almeida, D. (2026, 15 de setembro). Introducing System One Models & Jev. *TypeSafe AI Blog*. https://typesafe.ai/blog/introducing-system-one-models-and-jev | APA 7; verified |
 | `udagawa2025` | 17 | Udagawa, H. (2025, 11 de junho). Building foundation models into Nubank's AI platform. *Building Nubank*. https://building.nu.com/foundation-models-ai-nubank-transformation/ | APA 7; verified |
 | `xie2023doremi` | 3 | Xie, S.M., Pham, H., Dong, X., et al. · 2023 · DoReMi: Optimizing Data Mixtures Speeds Up Language Model Pretraining · https://arxiv.org/abs/2305.10429 (published version: https://doi.org/10.52202/075280-3059) | verified record fields, not APA-formatted; verified |
 
@@ -154,6 +149,8 @@ This file is generated from the author's private working ledger by a determinist
 | Theory rows whose `claim`, `valor` and `nota` are a pointer to `docs/THEORY.md` (the repository does not carry the text of the companion paper) | 9 |
 | Rows whose `valor` is a pointer to the frozen pre-registration that fixes the wording | 6 |
 | Rows written | 251 |
+| Rows removed in a later revision (web posts and articles on a vendor announcement and on a laboratory's announcement, and three connectome articles; none of them is a source of the case study's figures or of the theory; the counts of the transformations in this table were measured before this removal) | 41 |
+| Rows in this file | 210 |
 | Column removed (planned placement in the companion text) | 1 |
 | Mixed-regime cell identifiers renamed to `MIX1`/`MIX2` (identifier collision) | 0 |
 | Private paths mapped to paths of this repository | 184 |
