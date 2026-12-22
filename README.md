@@ -91,7 +91,7 @@ ledger that the case study relies on. The text of the case study is not part of 
 | Estimates | context capacity, batch inference, fine-tuning, pre-training, all-reduce, batch throughput, synchronous-path counterfactual (`output/estimativas.json`, `output/tables/`) |
 | Published numbers | aggregated in [`output/results.json`](output/results.json), each asserted in [`tests/test_paper_numbers.py`](tests/test_paper_numbers.py) |
 | Seal | `environment -> code -> prereg -> data -> scores -> figures`, RFC 6962 Merkle trees linked into one root |
-| Environment | sealed on CPython 3.14.7 ([`env.json`](env.json), [`requirements.lock`](requirements.lock)); CI on Python 3.12 and 3.14 |
+| Environment | sealed on CPython 3.14.7 ([`env.json`](env.json), [`requirements.lock`](requirements.lock), with a newer pillow than the sealed run's, see below); CI on Python 3.12 and 3.14 |
 
 ## Quick start
 
@@ -121,7 +121,7 @@ run_all: GREEN
 </p>
 
 `run_all: GREEN` end-to-end, with every `resumo.json` byte-identical to the sealed copy, is measured
-only on CPython 3.14.7 with the exact pins in [`requirements.lock`](requirements.lock) (`env.json`
+only on CPython 3.14.7 with the exact pins of the sealed run, which are those of [`requirements.lock`](requirements.lock) except pillow (12.3.0 then, 13.0.0 in the lock since 0.1.1; the three PNG figures are byte-identical on CPython 3.14.10, [ADR 0006](docs/adr/0006-pillow-is-updated-the-sealed-numbers-do-not-depend-on-it.md)) (`env.json`
 records the sealed environment). Outside that pair, each `resumo.json` records its own Python, numpy
 and scipy versions, so a mismatch there reports `DIFF` for that summary and for
 [`results.json`](output/results.json) (which hashes the replication summary) instead of `[SAME]`; the

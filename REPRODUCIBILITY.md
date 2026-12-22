@@ -111,7 +111,7 @@ failing run is never sealed. A replicator never needs it.
 
 The sealed run used CPython 3.14.7 on macOS arm64 with numpy 2.4.6, scipy 1.17.1, matplotlib
 3.10.9 and pytest 9.0.3 (`env.json`, the genesis of the chain; the full freeze of that environment
-is `requirements.lock`; from version 0.1.1 it pins pillow 13.0.0, which does not change a byte of the figures, ADR 0006). Byte identity of the full run holds in that environment. Every
+is `requirements.lock`; from version 0.1.1 it pins pillow 13.0.0, which does not change a byte of the figures, measured on CPython 3.14.10, ADR 0006). Byte identity of the full run holds in that environment. Every
 `resumo.json` records the Python, numpy and scipy versions it ran with, so under any other versions
 the summaries differ by construction, and `results.json` differs with them, because it records the
 SHA-256 of the replication summary (the workflow-B blocks of `results.json` record only the

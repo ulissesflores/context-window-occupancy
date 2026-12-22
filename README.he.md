@@ -91,7 +91,7 @@
 | אומדנים | קיבולת ההקשר, הסקה באצוות, כוונון עדין, אימון מקדים, all-reduce, תפוקה באצוות, תרחיש נוגד מציאות לנתיב הסינכרוני (⁦`output/estimativas.json`⁩, ⁦`output/tables/`⁩) |
 | מספרים שפורסמו | מרוכזים ב-⁦[`output/results.json`](output/results.json)⁩, כל אחד נבדק ב-⁦[`tests/test_paper_numbers.py`](tests/test_paper_numbers.py)⁩ |
 | חותם | ⁦`environment -> code -> prereg -> data -> scores -> figures`⁩, עצי Merkle לפי RFC ⁦6962⁩ המקושרים לשורש אחד |
-| סביבה | נחתמה ב-CPython ⁦3.14.7⁩ (⁦[`env.json`](env.json)⁩, ⁦[`requirements.lock`](requirements.lock)⁩); אינטגרציה רציפה ב-Python ⁦3.12⁩ ו-⁦3.14⁩ |
+| סביבה | נחתמה ב-CPython ⁦3.14.7⁩ (⁦[`env.json`](env.json)⁩, ⁦[`requirements.lock`](requirements.lock)⁩, עם pillow חדש מזה של הריצה החתומה, ראו להלן); אינטגרציה רציפה ב-Python ⁦3.12⁩ ו-⁦3.14⁩ |
 
 ## התחלה מהירה
 
@@ -129,7 +129,7 @@ run_all: GREEN
 </p>
 
 ⁦`run_all: GREEN`⁩ מקצה לקצה, כשכל ⁦`resumo.json`⁩ זהה לעותק החתום ברמת הבתים, נמדד
-רק ב-CPython ⁦3.14.7⁩ עם הגרסאות המדויקות שנקבעו ב-⁦[`requirements.lock`](requirements.lock)⁩ (⁦`env.json`⁩
+רק ב-CPython ⁦3.14.7⁩ עם הגרסאות המדויקות של הריצה החתומה, שהן אלה של ⁦[`requirements.lock`](requirements.lock)⁩ מלבד pillow (12.3.0 אז, 13.0.0 ב־lock מאז 0.1.1; שלושת איורי ה־PNG זהים בייט־בייט ב־CPython 3.14.10, ⁦[ADR 0006](docs/adr/0006-pillow-is-updated-the-sealed-numbers-do-not-depend-on-it.md)⁩) (⁦`env.json`⁩
 מתעד את הסביבה החתומה). מחוץ לצירוף זה, כל ⁦`resumo.json`⁩ מתעד את גרסאות Python, numpy
 ו-scipy שלו, ולכן אי-התאמה בהן מניבה ⁦`DIFF`⁩ עבור אותו סיכום ועבור
 ⁦[`results.json`](output/results.json)⁩ (שמחשב ערך גיבוב לסיכום השחזור) במקום ⁦`[SAME]`⁩; במקרה זה

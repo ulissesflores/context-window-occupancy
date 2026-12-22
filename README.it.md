@@ -91,7 +91,7 @@ e il registro delle affermazioni su cui si basa lo studio. Il testo dello studio
 | Stime | capacità di contesto, inferenza in batch, fine-tuning, preaddestramento, all-reduce, throughput in batch, scenario controfattuale sul percorso sincrono (`output/estimativas.json`, `output/tables/`) |
 | Numeri pubblicati | aggregati in [`output/results.json`](output/results.json), ciascuno verificato in [`tests/test_paper_numbers.py`](tests/test_paper_numbers.py) |
 | Sigillo | `environment -> code -> prereg -> data -> scores -> figures`, alberi di Merkle RFC 6962 collegati in un’unica radice |
-| Ambiente | sigillato su CPython 3.14.7 ([`env.json`](env.json), [`requirements.lock`](requirements.lock)), integrazione continua su Python 3.12 e 3.14 |
+| Ambiente | sigillato su CPython 3.14.7 ([`env.json`](env.json), [`requirements.lock`](requirements.lock), con un pillow più nuovo di quello dell'esecuzione sigillata, vedi sotto), integrazione continua su Python 3.12 e 3.14 |
 
 ## Avvio rapido
 
@@ -121,7 +121,7 @@ run_all: GREEN
 </p>
 
 Il risultato `run_all: GREEN` da un estremo all’altro, con ogni `resumo.json` identico byte per byte alla copia sigillata,
-è stato misurato solo su CPython 3.14.7 con le versioni esatte fissate in [`requirements.lock`](requirements.lock) (`env.json`
+è stato misurato solo su CPython 3.14.7 con le versioni esatte dell'esecuzione sigillata, che sono quelle di [`requirements.lock`](requirements.lock) tranne pillow (12.3.0 allora, 13.0.0 nel lock dalla 0.1.1; le tre figure PNG escono identiche byte per byte su CPython 3.14.10, [ADR 0006](docs/adr/0006-pillow-is-updated-the-sealed-numbers-do-not-depend-on-it.md)) (`env.json`
 registra l’ambiente sigillato). Al di fuori di questa combinazione, ogni `resumo.json` registra le proprie versioni di Python, numpy
 e scipy, quindi una discrepanza tra queste produce `DIFF` per quel riepilogo e per
 [`results.json`](output/results.json) (che calcola l’hash del riepilogo della replica) anziché `[SAME]`. In quel caso

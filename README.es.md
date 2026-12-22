@@ -91,7 +91,7 @@ de afirmaciones en que se basa el estudio de caso. El texto del estudio de caso 
 | Estimaciones | capacidad de contexto, inferencia por lotes, ajuste fino, preentrenamiento, all-reduce, rendimiento por lotes, escenario contrafactual de la vía síncrona (`output/estimativas.json`, `output/tables/`) |
 | Cifras publicadas | recopiladas en [`output/results.json`](output/results.json), cada una comprobada en [`tests/test_paper_numbers.py`](tests/test_paper_numbers.py) |
 | Sello | `environment -> code -> prereg -> data -> scores -> figures`, árboles de Merkle según RFC 6962 enlazados en una sola raíz |
-| Entorno | sellado en CPython 3.14.7 ([`env.json`](env.json), [`requirements.lock`](requirements.lock)), integración continua en Python 3.12 y 3.14 |
+| Entorno | sellado en CPython 3.14.7 ([`env.json`](env.json), [`requirements.lock`](requirements.lock), con un pillow más nuevo que el de la ejecución sellada, véase abajo), integración continua en Python 3.12 y 3.14 |
 
 ## Inicio rápido
 
@@ -121,7 +121,7 @@ run_all: GREEN
 </p>
 
 Solo se ha medido `run_all: GREEN` de principio a fin, con cada `resumo.json` idéntico byte a byte a la copia sellada,
-en CPython 3.14.7 con las versiones exactas fijadas en [`requirements.lock`](requirements.lock) (`env.json`
+en CPython 3.14.7 con las versiones exactas de la ejecución sellada, que son las de [`requirements.lock`](requirements.lock) salvo pillow (12.3.0 entonces, 13.0.0 en el lock desde la 0.1.1; las tres figuras PNG salen idénticas byte a byte en CPython 3.14.10, [ADR 0006](docs/adr/0006-pillow-is-updated-the-sealed-numbers-do-not-depend-on-it.md)) (`env.json`
 registra el entorno sellado). Fuera de esa combinación, cada `resumo.json` registra sus propias versiones de Python, numpy
 y scipy, por lo que una discrepancia en ellas produce `DIFF` para ese resumen y para
 [`results.json`](output/results.json) (que calcula el hash del resumen de la replicación) en lugar de `[SAME]`. En ese

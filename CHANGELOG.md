@@ -10,7 +10,7 @@ and has a DOI (see the README).
 ### Changed
 
 - `requirements.lock` pins `pillow==13.0.0` (was 12.3.0), which fixes the advisories listed against 12.3.0, among them
-  critical ones. Pillow only writes the PNG figures: the figures regenerate byte for byte in both versions and the seal
+  critical ones. Pillow only writes the PNG figures: the figures regenerate byte for byte in both versions (measured on CPython 3.14.10) and the seal
   is unchanged (ADR 0006).
 - `data/claims-ledger.csv` keeps only the rows that back the case study: 41 rows about other subjects were removed (ADR 0005).
 
