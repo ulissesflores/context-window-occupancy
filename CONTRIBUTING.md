@@ -9,6 +9,7 @@ Thank you for looking. This is a research repository whose published numbers are
 ```bash
 python -m pip install -r requirements.lock   # sealed environment: CPython 3.14.7; the code needs Python 3.12 or newer
 python make_provenance.py --verify && python run_all.py --smoke   # about 4 minutes; python run_all.py is the full run
+python -m pytest -q   # the tests alone
 pip install ruff interrogate   # only for the lint step of the gate
 ```
 
@@ -25,7 +26,7 @@ interrogate -f 100 .
 
 ## Rules
 
-1. **Every published number is asserted by a test.** If a number changes, change the test and say why in the pull request.
+1. **Every published number is asserted by a test.** If a number changes, change the test and say why in the pull request. New functionality (a script, a check, an analysis) comes with a test in `tests/`, added in the same pull request; the CI runs the suite on every pull request.
 2. **Never edit a frozen file.** Frozen: `data/prereg/`, `data/*_grid.json`, `configs/`, `env.json`, `output/`, `runs/`, `requirements.lock`. A correction goes in a dated erratum or a new version, never in place.
 3. **Check the seal before and after your change** with `python make_provenance.py --verify`. The files listed as frozen are under the seal; `.github/` and the community files are outside it; if a sealed file must change, say so in the pull request, because it needs a new seal and a new version.
 4. **No private data.** No personal paths, tokens or private e-mail addresses; the author's public metadata is the only exception.
