@@ -71,7 +71,7 @@ ledger that the case study relies on. The text of the case study is not part of 
    event fusion and quotas ([`docs/THEORY.md`](docs/THEORY.md#literal-simulation-checks)).
 3. **Order-of-magnitude estimates** of context capacity, batch inference, fine-tuning, pre-training,
    gradient all-reduce, batch throughput and a synchronous-path counterfactual, computed from the
-   published figures. Every input is tagged `FACT`, `SPEC` or `ASSUMPTION` with its locator
+   published figures. Every input of the inputs file is tagged `FACT`, `SPEC` or `ASSUMPTION` with its locator
    ([`configs/estimates_inputs.json`](configs/estimates_inputs.json)), and a claims ledger records
    the numbers and factual statements of the case study with their source, their locator, how they
    were obtained and, where code checked them, which code ([`data/claims-ledger.md`](data/claims-ledger.md)).
@@ -154,7 +154,7 @@ and the pre-registration
 adding `C` flips at the closed-form break-even of each context, which lies below the Corollary 1
 threshold. Panel (b), saturated with and without `C`: the rate of `C` sets the magnitude, never the
 sign. Curves are the closed-form prediction with expected counts; points are the means of 5 seeds;
-every plotted number is in [`output/figures/fig3_values.json`](output/figures/fig3_values.json).
+the plotted points, break-evens and parameters are in [`output/figures/fig3_values.json`](output/figures/fig3_values.json) (the continuous curves are drawn by `code/figure3.py` from the closed form).
 The break-even values are derived in [`docs/THEORY.md`](docs/THEORY.md#mixed-regime).
 
 ### Token KAT (heterogeneous event cost, literal token budget)
@@ -183,7 +183,7 @@ changed, worsens in every seed. Source: [`output/kat_token/resumo.json`](output/
 | Pre-training compute (`C ≈ 6ND`) and H100 GPU-hours at an assumed utilization | 9.9 × 10²⁰ FLOPs; 695.1 GPU-hours |
 | BF16 gradient per optimizer step; compute time per step (assumed configuration) | 660 MB; 328 ms |
 | Mean throughput of token ids into the GPUs in the daily batch | 0.36 Gb/s |
-| Counterfactual of the model on the synchronous payment path | ≈5 ms minimum compute latency (0.7% of the payment SLA); ≈14 A100s at the published fraud-detection rate of 2,800 transactions per second reaching the model before pre-policy filtering, ≈0.1 after (20 per second); at 100% of dense BF16 peak, so a lower bound |
+| Counterfactual of the model on the synchronous payment path | ≈5 ms minimum compute latency (0.7% of the payment SLA); ≈14 A100s at the published fraud-detection rate of 2,800 transactions per second reaching the model before pre-policy filtering, ≈0.1 after (20 per second); at 100% of dense BF16 peak and for a full window: an idealized figure, not a strict bound: it is a lower bound on latency only for the FLOP count of `code/estimates.py` (the convention of Kaplan et al.), and the peak is unreachable |
 
 Gradient all-reduce per optimizer step under DDP and FSDP, by link
 ([`output/tables/enlaces_allreduce.csv`](output/tables/enlaces_allreduce.csv)):
@@ -258,8 +258,7 @@ Four further families of literal token-budget simulations address the open limit
 and the two corollaries that were analytic only. Each family was frozen before its code, with its
 own grid, analytic table and random stream ([`data/prereg/`](data/prereg/), amendments in
 [`data/PREREGISTRATION.md`](data/PREREGISTRATION.md)), and each passed its pre-registered verdict.
-Under the fixed generator and the oracle reader every checked statement is an algebraic identity of
-the model, so a pass reads "checked by literal simulation", never "measured": the families test the
+Under the fixed generator and the oracle reader the closed forms of the model are algebraic identities (the quota ordering of Corollary 5 is one only for the continuous relaxation), so a pass reads "checked by literal simulation", never "measured": the families test the
 fluid approximation and the literal implementation.
 
 | Family | Result |
@@ -307,9 +306,9 @@ against the linear and the cubic rules, a check of the pipeline, not of the expo
 occupancy-against-rate comparison, which rested on a single cell (`S3`), is checked by literal
 simulation on a pre-registered family of cells in both directions (OCC). Corollary 4(b) (CMP, event
 fusion) and Corollary 5 (C5, adaptive per-source quotas) are checked by literal simulation, each
-with its regime qualifier ([`docs/THEORY.md`](docs/THEORY.md#literal-simulation-checks)). The closed forms are statements about the fluid model, in which the window content is deterministic; with random event counts the AUC of a literal window is the expectation of the same function and differs from it, so the simulations show that sign and level agree on the pre-registered grids, not that a closed form holds for every literal window. Corollary 5 is a continuous-knapsack statement: with whole events of unequal size a quota ordered by density can fall below the recency cut in particular instances (a source of fewer, denser events can leave part of the budget unused), and the simulations observe that this does not happen on the pre-registered grids. The comparisons below the minimum effect are outside the sign test by construction; nothing here claims that their signs agree. `θ` is
+with its regime qualifier ([`docs/THEORY.md`](docs/THEORY.md#literal-simulation-checks)). The closed forms are statements about the fluid model, in which the window content is deterministic; with random event counts the AUC of a literal window is the expectation of the same function and differs from it, so the simulations show that sign and level agree on the pre-registered grids, not that a closed form holds for every literal window. Corollary 5 is a continuous-knapsack statement: with whole events of unequal size a quota ordered by density can fall below the recency cut in particular instances (a source of fewer, denser events can leave part of the budget unused), and one pre-registered grid shows it: in the equivalence cell NUL1 (equal `ρ`; its comparisons count in the verdict) about one history in five has less separability under the quotas than under recency, although the mean AUC stays within the registered tolerance of the prediction; in the cells with unequal `ρ` (KNP1 to KNP3 and FIX1) no history does (`tests/test_quota_dominance.py` computes the counterexamples and these counts). The comparisons below the minimum effect are outside the sign test by construction; nothing here claims that their signs agree. `θ` is
 still located only within a range of rates. The estimates are not measurements of any company's
-infrastructure: they depend on the inputs tagged `ASSUMPTION` in [`configs/estimates_inputs.json`](configs/estimates_inputs.json), they idealize the hardware (dense peak, the full window, no caching), and the utilization and latency figures are idealized under those inputs (each row states whether it is a bound and in which direction), not statements about a real system. In the all-reduce table every link is divided by the same compute time per step, so it is a bandwidth sensitivity and not a model of one cluster. Follow-up work is listed in [`ROADMAP.md`](ROADMAP.md).
+infrastructure: they depend on the inputs tagged `ASSUMPTION` in [`configs/estimates_inputs.json`](configs/estimates_inputs.json) and on conditions fixed in `code/estimates.py` instead (GPUs per node, the average window length, the number of passes over the data and the FLOP convention; see [ADR 0004](docs/adr/0004-readme-and-brand-assets-outside-the-seal.md)), they idealize the hardware (dense peak, the full window, no caching), and the utilization and latency figures are idealized under those inputs (each row states whether it is a bound and in which direction), not statements about a real system. In the all-reduce table every link is divided by the same compute time per step, so it is a bandwidth sensitivity and not a model of one cluster. Follow-up work is listed in [`ROADMAP.md`](ROADMAP.md). Corrections to frozen or sealed statements are in [`ERRATA.md`](ERRATA.md).
 
 **Frozen.** The pre-registrations are frozen documents archived with the results: the seal ties them to the outputs, but it is not a timestamp, and this repository cannot show when each one was written relative to the code it describes; those dates rest on the author's statement. The inputs transcribed from the sources, the adoption counts read from public charts
 and the pre-registrations are frozen evidence: the chain proves they were not altered after sealing,

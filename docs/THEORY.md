@@ -290,8 +290,9 @@ and the word ceiling.
 Each subsection below reports one pre-registered family of literal token-budget simulations, frozen
 before its code (the addenda under [`data/prereg/`](../data/prereg/) and the dated amendments in
 [`data/PREREGISTRATION.md`](../data/PREREGISTRATION.md)), and checked against the closed forms of
-this document. Under the fixed generator and the oracle reader each checked statement is an
-algebraic identity of the model, so a family can falsify only the fluid approximation (assumption
+this document. Under the fixed generator and the oracle reader the closed forms of the model are
+algebraic identities (the quota ordering of Corollary 5 is one only for the continuous
+relaxation, see the limits below), so a family can falsify only the fluid approximation (assumption
 (iii)) and the literal implementation: a pass reads "checked by literal simulation", never
 "measured" or "established empirically". Each licensed statement carries its regime qualifier, which
 is part of the claim. The numbers are rendered from the block of each family in
@@ -312,8 +313,10 @@ fixed generator (Gaussian `x`, Poisson arrivals) and the oracle reader, the expo
 algebraic identity of the model, so the simulation does not measure it: it checks that the literal
 pipeline (token-budget truncation, whole events, oracle score, Mann–Whitney AUC) realizes the `d²`
 accounting and that the fluid approximation does not distort it, in cells where a rival rule of
-thumb `d^p/k^q` predicts the opposite sign. What the grid detects is a reader that does not weight
-each event by `d_s`, or weights it by another power. Family C (`EXP-C1` to `EXP-C4`, costs
+thumb `d^p/k^q` predicts the opposite sign. What the grid detects is a reader whose weighting
+power differs markedly from one (a linear reader that weights each event by `d_s^1.1` gets the
+same six signs, and its fluid change in AUC moves by at most 0.000218, below every frozen tolerance:
+`tests/test_exponent_reader_power.py`). Family C (`EXP-C1` to `EXP-C4`, costs
 `k ∈ {14, 55}`, `R` a single source) constrains only the ratio p/q; family D (`EXP-D1` and `EXP-D2`,
 homogeneous cost) constrains `p` alone, within the interval stated below; together, the six signs exclude `d/k`, `d³/k`, `d/√k` and
 `d²/k²` as descriptions of this pipeline. In every cell both `R` and `R ∪ S` fill the budget of
@@ -413,7 +416,9 @@ quotas (RHOidade, decay cell only).
 
 **Licensed statement.** With the window saturated and heterogeneous `ρ_s`, adaptive per-source
 quotas in the order of `ρ_s` (Dantzig, 1957) beat the recency cut, and ordering by per-event
-separability can fall below recency itself; checked by literal simulation with a token budget.
+separability can fall below recency itself; checked by literal simulation with a token budget, on the six cells of this
+family. The dominance is a statement about the continuous relaxation and about these cells, not a theorem of whole
+events (see the limits below).
 
 **Per user.** With counts `N_s`, the recency window is a feasible point of the linear program with
 ceilings `N_s`, whose optimum the greedy RHO reaches up to the rounding of the critical item (at
@@ -421,6 +426,17 @@ most `k_max − 1` idle tokens); since `score | y, D ~ N((y − ½)·D, D)` with
 independent of `y`, `AUC = E[Φ(√(D₁ + D₀)/2)]` with `D₁, D₀` independent and identically
 distributed.
 
+- **Limits of the dominance (whole events).** The greedy fill by `ρ` is optimal for the continuous relaxation; with
+  whole events it can leave tokens idle and lose to recency. For a single user, in the cell KNP3, one older A event and
+  37 newer C events give separability 2.29 under the quotas and 2.3125 under recency (`tests/test_quota_dominance.py`);
+  in general the loss is at most `max_s ρ_s (k_s − 1)`, the idle tokens of the critical item. For a population, with
+  `K = 2048`, histories of 20,000 events read by both policies, a costly source X (cost 55, density 0.001001, the higher
+  `ρ`) that marks an event with probability 0.002 and a cheap source Y (cost 14, density 0.001) otherwise, a history
+  with at least 37 X events (about two in three) gives the quotas 37 X events (2.037035), while recency fills the window
+  with at most 146 Y events (2.044); recency has more separability in more than 90% of the histories and the larger
+  AUC (by more than 0.0001 in the seeded run of the test). In the sealed cells no history has less separability under RHO than under REC in KNP1 to KNP3
+  and FIX1; in the equivalence cell NUL1 (equal `ρ`) about one history in five does, while the mean AUC stays
+  within `tol_X` of the prediction. Where the licensed statement holds, then, is the six cells, with its regime qualifier.
 - **Status.** Budget of `K = 2048` tokens, whole events, costs `k ∈ {14, 55}`, `N = 100,000` users
   per cell and 5 seeds, 6 cells, each history read by every policy. The recency AUCs of the two
   anchor cells reproduce the sealed token-KAT rows seed by seed (10 of 10). Sign (C5-O): 13 of 13
@@ -444,12 +460,12 @@ distributed.
 - **Without saturation (by construction, unit test UT-2; not simulated).** Recency and the adaptive
   quotas (RHO, EVT) return the whole history; the fixed quotas (FIXf, FIXc, TAX) stay capped at
   their quota from the expected counts and can cut a history that fits.
-- **Disclosure.** The largest distance from the exact prediction, still within `tol_X`, is RHO − REC
+- **Disclosure.** The largest distance from the numerical prediction, still within `tol_X`, is RHO − REC
   in KNP1 (+0.0459 against +0.0441) and in NUL1 (+0.0029 against +0.0009), about four paired
   standard errors estimated from 5 seeds. The two cells share one random stream (same counts, times
   and noise), so this is one correlated observation, not two.
 
-Exact prediction / mean AUC over the seeds, per cell and policy (the DEC1 row: fluid prediction /
+Numerical prediction / mean AUC over the seeds, per cell and policy (the prediction sums the Poisson counts over a support truncated at 9 standard deviations, drops terms of negligible probability and rounds the separabilities to ten decimals; the omitted mass is not reported) (the DEC1 row: fluid prediction /
 mean, report-only; RHOidade runs only there):
 
 | Cell | REC | RHO | EVT | TAX | FIXf | FIXc | RHOidade |

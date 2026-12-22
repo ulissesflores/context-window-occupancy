@@ -71,7 +71,7 @@ de afirmaciones en que se basa el estudio de caso. El texto del estudio de caso 
    la fusión de eventos y las cuotas ([`docs/THEORY.md`](docs/THEORY.md#literal-simulation-checks)).
 3. **Estimaciones de orden de magnitud** de la capacidad de contexto, la inferencia por lotes, el ajuste fino, el preentrenamiento,
    el all-reduce de gradientes, el rendimiento por lotes y un escenario contrafactual de la vía síncrona, calculadas a partir de las
-   cifras publicadas. Cada entrada lleva la etiqueta `FACT`, `SPEC` o `ASSUMPTION` y su localizador
+   cifras publicadas. Cada entrada del archivo de entradas lleva la etiqueta `FACT`, `SPEC` o `ASSUMPTION` y su localizador
    ([`configs/estimates_inputs.json`](configs/estimates_inputs.json)), y un registro de afirmaciones recoge
    las cifras y afirmaciones fácticas del estudio de caso con su fuente, su localizador, cómo se
    obtuvieron y, cuando se comprobaron mediante código, con qué código ([`data/claims-ledger.md`](data/claims-ledger.md)).
@@ -154,7 +154,7 @@ y el prerregistro
 añadir `C` se invierte en el punto de equilibrio de cada contexto calculado en forma cerrada, inferior al umbral del Corolario 1.
 Panel (b), con saturación tanto en presencia como en ausencia de `C`: la tasa de `C` determina la magnitud, nunca el
 signo. Las curvas son la predicción en forma cerrada con los recuentos esperados y los puntos son las medias de 5 semillas.
-Todas las cifras representadas están en [`output/figures/fig3_values.json`](output/figures/fig3_values.json).
+Los puntos, los puntos de equilibrio y los parámetros representados están en [`output/figures/fig3_values.json`](output/figures/fig3_values.json) (las curvas continuas las dibuja `code/figure3.py` a partir de la forma cerrada).
 Los valores de equilibrio se deducen en [`docs/THEORY.md`](docs/THEORY.md#mixed-regime).
 
 ### KAT de tokens (coste heterogéneo por evento, presupuesto literal de tokens)
@@ -183,7 +183,7 @@ empeora con todas las semillas. Fuente: [`output/kat_token/resumo.json`](output/
 | Cómputo de preentrenamiento (`C ≈ 6ND`) y horas de GPU H100 con una utilización supuesta | 9,9 × 10²⁰ FLOPs, 695,1 horas de GPU |
 | Gradiente BF16 por paso del optimizador y tiempo de cómputo por paso (configuración supuesta) | 660 MB y 328 ms |
 | Caudal medio de identificadores de tokens hacia las GPU en el lote diario | 0,36 Gb/s |
-| Escenario contrafactual del modelo en la vía síncrona de pagos | ≈5 ms de latencia mínima de cómputo (0,7% del SLA de pagos), ≈14 A100 a la tasa publicada de detección de fraude de 2.800 transacciones por segundo que llegan al modelo antes del filtrado previo a la política, ≈0,1 después (20 por segundo), al 100% del pico de BF16 denso, por lo que es una cota inferior |
+| Escenario contrafactual del modelo en la vía síncrona de pagos | ≈5 ms de latencia mínima de cómputo (0,7% del SLA de pagos), ≈14 A100 a la tasa publicada de detección de fraude de 2.800 transacciones por segundo que llegan al modelo antes del filtrado previo a la política, ≈0,1 después (20 por segundo), al 100% del pico de BF16 denso y para una ventana completa: una cifra idealizada, no una cota estricta: es una cota inferior de latencia solo para el recuento de FLOP de `code/estimates.py` (la convención de Kaplan et al.), y el pico es inalcanzable |
 
 All-reduce de gradientes por paso del optimizador con DDP y FSDP, por enlace
 ([`output/tables/enlaces_allreduce.csv`](output/tables/enlaces_allreduce.csv)):
@@ -258,8 +258,7 @@ Cuatro familias adicionales de simulaciones literales del presupuesto de tokens 
 y los dos corolarios que solo se habían estudiado analíticamente. Cada familia se fijó antes de escribir su código, con su
 propia cuadrícula, tabla analítica y secuencia aleatoria ([`data/prereg/`](data/prereg/), enmiendas en
 [`data/PREREGISTRATION.md`](data/PREREGISTRATION.md)), y cada una superó la evaluación prerregistrada.
-Con el generador fijado y el lector oráculo, cada afirmación comprobada es una identidad algebraica del
-modelo, por lo que superar la prueba significa «comprobado mediante simulación literal», nunca «medido»: las familias ponen a prueba la
+Con el generador fijado y el lector oráculo, las formas cerradas del modelo son identidades algebraicas (el orden por cuotas del Corolario 5 lo es solo para la relajación continua), por lo que superar la prueba significa «comprobado mediante simulación literal», nunca «medido»: las familias ponen a prueba la
 aproximación fluida y la implementación literal.
 
 | Familia | Resultado |
@@ -307,9 +306,9 @@ para contrastarlo con las reglas lineal y cúbica, una comprobación del proceso
 comparación de la ocupación con la tasa, que se basaba en una única celda (`S3`), se comprueba mediante simulación
 literal en una familia prerregistrada de celdas en ambas direcciones (OCC). El Corolario 4(b) (CMP, fusión de
 eventos) y el Corolario 5 (C5, cuotas adaptativas por fuente) se comprueban mediante simulación literal, cada uno
-con su condición de régimen ([`docs/THEORY.md`](docs/THEORY.md#literal-simulation-checks)). Las formas cerradas son afirmaciones sobre el modelo fluido, en el que el contenido de la ventana es determinista. Con recuentos aleatorios de eventos, el AUC de una ventana literal es la esperanza de la misma función y difiere de ella, de modo que las simulaciones muestran que el signo y el nivel coinciden en las cuadrículas prerregistradas, no que una forma cerrada sea válida para toda ventana literal. El Corolario 5 es un enunciado sobre la mochila continua: con eventos enteros de tamaño desigual, una cuota ordenada por densidad puede dar un resultado inferior al del corte por recencia en casos concretos (una fuente con menos eventos, pero más densos, puede dejar parte del presupuesto sin usar), y en las simulaciones se observa que esto no ocurre en las cuadrículas prerregistradas. Las comparaciones por debajo del efecto mínimo quedan fuera de la prueba de los signos por diseño. Aquí no se afirma que sus signos coincidan. `θ`
+con su condición de régimen ([`docs/THEORY.md`](docs/THEORY.md#literal-simulation-checks)). Las formas cerradas son afirmaciones sobre el modelo fluido, en el que el contenido de la ventana es determinista. Con recuentos aleatorios de eventos, el AUC de una ventana literal es la esperanza de la misma función y difiere de ella, de modo que las simulaciones muestran que el signo y el nivel coinciden en las cuadrículas prerregistradas, no que una forma cerrada sea válida para toda ventana literal. El Corolario 5 es un enunciado sobre la mochila continua: con eventos enteros de tamaño desigual, una cuota ordenada por densidad puede dar un resultado inferior al del corte por recencia en casos concretos (una fuente con menos eventos, pero más densos, puede dejar parte del presupuesto sin usar), y una de las cuadrículas prerregistradas lo muestra: en la celda de equivalencia NUL1 (`ρ` igual; sus comparaciones cuentan en el veredicto) aproximadamente una historia de cada cinco tiene menos separabilidad con las cuotas que con la recencia, aunque la AUC media queda dentro de la tolerancia registrada de la predicción; en las celdas con `ρ` desigual (KNP1 a KNP3 y FIX1) ninguna historia la tiene (`tests/test_quota_dominance.py` calcula los contraejemplos y estos recuentos). Las comparaciones por debajo del efecto mínimo quedan fuera de la prueba de los signos por diseño. Aquí no se afirma que sus signos coincidan. `θ`
 sigue localizado solo dentro de un intervalo de tasas. Las estimaciones no son mediciones de la infraestructura de empresa
-alguna: dependen de las entradas etiquetadas como `ASSUMPTION` en [`configs/estimates_inputs.json`](configs/estimates_inputs.json), idealizan el hardware (pico denso, ventana completa, sin caché) y las cifras de utilización y latencia son idealizaciones bajo esas condiciones (cada fila indica si es una cota y en qué dirección), no afirmaciones sobre un sistema real. En la tabla de all-reduce el tiempo de cada enlace se divide por el mismo tiempo de cómputo por paso, por lo que se trata de un análisis de sensibilidad al ancho de banda y no de un modelo de un clúster concreto. Los trabajos de seguimiento se enumeran en [`ROADMAP.md`](ROADMAP.md).
+alguna: dependen de las entradas etiquetadas como `ASSUMPTION` en [`configs/estimates_inputs.json`](configs/estimates_inputs.json) y de condiciones fijadas en `code/estimates.py` (GPU por nodo, longitud media de la ventana, número de pasadas sobre los datos y convención de FLOP; véase [ADR 0004](docs/adr/0004-readme-and-brand-assets-outside-the-seal.md)), idealizan el hardware (pico denso, ventana completa, sin caché) y las cifras de utilización y latencia son idealizaciones bajo esas condiciones (cada fila indica si es una cota y en qué dirección), no afirmaciones sobre un sistema real. En la tabla de all-reduce el tiempo de cada enlace se divide por el mismo tiempo de cómputo por paso, por lo que se trata de un análisis de sensibilidad al ancho de banda y no de un modelo de un clúster concreto. Los trabajos de seguimiento se enumeran en [`ROADMAP.md`](ROADMAP.md). Las correcciones de afirmaciones fijadas o selladas están en [`ERRATA.md`](ERRATA.md).
 
 **Material fijado.** Los prerregistros son documentos fijados archivados con los resultados: el sello los vincula a las salidas, pero no es una marca de tiempo, y este repositorio no puede mostrar cuándo se escribió cada uno en relación con el código que describe. Esas fechas se basan en la declaración del autor. Las entradas transcritas de las fuentes, los recuentos de adopción leídos en gráficos públicos
 y los prerregistros son evidencias fijadas: la cadena demuestra que no se alteraron tras el sellado,

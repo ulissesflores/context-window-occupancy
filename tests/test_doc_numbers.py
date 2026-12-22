@@ -204,6 +204,22 @@ MODELOS = {
             "`α > 1` is not tested",
             "(Dantzig, 1957)",
             "`k_max − 1`",
+            # numbers of the dominance limits and of the exponent-grid power: each is asserted in
+            # tests/test_quota_dominance.py and tests/test_exponent_reader_power.py
+            "differs markedly from one (a linear reader that weights each event by `d_s^1.1`",
+            "moves by at most 0.000218",
+            "one older A event and 37 newer C events give separability 2.29 under the quotas "
+            "and 2.3125 under recency",
+            "`max_s ρ_s (k_s − 1)`",
+            "`K = 2048`, histories of 20,000 events read by both policies, a costly source X "
+            "(cost 55, density 0.001001, the higher `ρ`) that marks an event with probability "
+            "0.002 and a cheap source Y (cost 14, density 0.001) otherwise",
+            "a history with at least 37 X events (about two in three) gives the quotas 37 X "
+            "events (2.037035)",
+            "with at most 146 Y events (2.044)",
+            "more separability in more than 90% of the histories",
+            "larger AUC (by more than 0.0001 in the seeded run of the test)",
+            "truncated at 9 standard deviations",
             "unit test UT-2",
             *(f"Corollary {i}" for i in range(1, 6)),
         ],

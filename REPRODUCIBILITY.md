@@ -110,8 +110,8 @@ failing run is never sealed. A replicator never needs it.
 ## Environment
 
 The sealed run used CPython 3.14.7 on macOS arm64 with numpy 2.4.6, scipy 1.17.1, matplotlib
-3.10.9 and pytest 9.0.3 (`env.json`, the genesis of the chain; the full freeze of that environment
-is `requirements.lock`; from version 0.1.1 it pins pillow 13.0.0, which does not change a byte of the figures, measured on CPython 3.14.10, ADR 0006). Byte identity of the full run holds in that environment. Every
+3.10.9 and pytest 9.0.3 (`env.json`, the genesis of the chain; the freeze of that environment
+is `requirements.lock`, except for pillow (see below); from version 0.1.1 it pins pillow 13.0.0, which does not change a byte of the figures, measured on CPython 3.14.10, ADR 0006). Byte identity of the full run holds in that environment. Every
 `resumo.json` records the Python, numpy and scipy versions it ran with, so under any other versions
 the summaries differ by construction, and `results.json` differs with them, because it records the
 SHA-256 of the replication summary (the workflow-B blocks of `results.json` record only the
@@ -165,8 +165,8 @@ run" is checkable inside this repository only in a weaker sense. The token-KAT s
 SHA-256 of the addendum and grid it ran with (`adendo_sha256`, `grade_sha256`), and those are the
 hashes of the sanitized copies in this repository (`data/prereg/02-token-kat-addendum.md` and
 `data/kat_token_grid.json`), made when the code was ported, after the original run in the authoring
-environment. They prove that the run of this repository consumed exactly those bytes and that
-neither copy was edited after that run without failing the tests and the seal. They do not prove
+environment. They show that the files of this repository are the ones whose hashes the run recorded after the simulation, and that
+neither copy was edited afterwards without failing the tests and the seal; they do not prove what the run read while it executed. They also do not prove
 that the Portuguese original of the addendum was frozen before the original run: that rests on the
 SHA-256 of the private originals, which the frozen files quote (the dated deviations
 `data/prereg/03-token-kat-deviations.md` quote the hash of the original addendum, and the addendum
@@ -213,9 +213,11 @@ normalizing every write target and its base directory and refusing a `..` segmen
   pre-registration artifact.
 - The four workflow-B families (`data/prereg/05-exponent-addendum.md`,
   `06-occupancy-addendum.md`, `07-fusion-addendum.md`, `08-quotas-addendum.md`) were each frozen,
-  with their grid and analytic table, before any code, test or output of the family existed in this
-  repository. Each family draws from its own random stream (tag in its grid, never the tag of the
-  token KAT); each summary records the SHA-256 of its grid, analytic table and addendum, and
+  with their grid and analytic table, before the simulation code, the tests or the output of the family existed in this
+  repository (the generator of each analytic table and its output are older than the registration, as the order of
+  the frozen artifacts shows; see `ERRATA.md`). Each family draws from a random stream declared in its grid (its own
+  tag; the quota cells KNP1, KNP2, NUL1 and DEC1 reuse the token-KAT streams on purpose, which `data/quotas_grid.json`
+  declares under `_fluxos`); each summary records the SHA-256 of its grid, analytic table and addendum, and
   `tests/test_paper_numbers.py` recomputes the three from the committed files. Each family test
   file reruns the ported analytic-table generator and compares its output with the frozen table.
   The full runs were written first to `output/replicated/<family>/` and only then published with
@@ -230,8 +232,8 @@ normalizing every write target and its base directory and refusing a `..` segmen
 ## What cannot be re-run here
 
 - **The captures of the sources.** The nuFormer preprint and the Nubank posts were read and captured
-  by the author; the ledger keeps the public URL, the locator and the SHA-256 of each capture, not the
-  capture. A replicator can re-fetch a source and compare the hash, but a page that changed since the
+  by the author; the ledger keeps the public URL and the locator of each source, and the SHA-256 of the capture where one
+  was recorded (the Nubank post of row `foust-tokens` has none), not the capture. A replicator can re-fetch a source and compare the hash, but a page that changed since the
   capture will not match, and that is expected.
 - **The adversarial verification of the authoring phase.** Mutation analysis ran on the original
   implementation before it was ported here; the logs are not distributed. Recorded results: token-KAT
@@ -275,7 +277,7 @@ they cannot be translated in place. English key:
 | `semente`, `sementes` | CSV, summary | seed, seeds |
 | `lam_*`, `d_*`, `T` | replication CSV | event rate per day, mean attribute shift, history length in days |
 | `auc`, `auc_analitica`, `auc_fluida` | CSV | empirical AUC; closed-form AUC; fluid-approximation AUC |
-| `saturada`, `frac_saturada`, `frac_saturada_media` | CSV, summary | window saturated (share of users) |
+| `saturada`, `frac_saturada`, `frac_saturada_media` | CSV, summary | whether the expected-count condition saturates the window (Boolean); share of users with a saturated window |
 | `n_pos`, `n_neg` | CSV | users with `y = 1` / `y = 0` |
 | `ociosos_medio_saturados` | KAT | mean idle tokens of saturated users (whole events only) |
 | `avaliar_quebra` (`Q1`, `Q2`, `Q3`) | replication summary | falsification criteria of the pre-registration |
@@ -287,7 +289,7 @@ they cannot be translated in place. English key:
 | `versoes` | every summary | Python, numpy and scipy versions of the run |
 | `avaliar_kat` (`KT_S`, `KT_N`, `por_celula`, `passou`) | KAT summary | sign criterion; level criterion; per cell; passed |
 | `celulas`, `combos`, `estouros`, `empates` | KAT criteria | cells; combinations; exceedances of the tolerance; ties |
-| `dif_empirica`, `dif_prevista`, `ep_dif`, `sinal` (`concorda`), `sinais_por_semente` | KAT per cell | empirical difference; predicted difference; its standard error; sign (agrees); sign per seed |
+| `dif_empirica`, `dif_prevista`, `ep_dif`, `sinal` (`concorda`), `sinais_por_semente` | KAT per cell | empirical difference; predicted difference; standard error of the empirical difference; sign (agrees); sign per seed |
 | `nivel` (`media`, `fluida`, `desvio`, `tol`, `dentro`, `delta2_empirico`, `delta2_fluido`) | KAT per cell | level check: mean AUC, fluid AUC, deviation, tolerance, within tolerance, empirical and fluid `Δ²` |
 | `tolerancias`, `diagnostico`, `bloco_usuarios` | KAT summary | tolerances; saturation diagnostics; users per random block |
 | `adendo_sha256`, `grade_sha256` | KAT summary | SHA-256 of the frozen addendum and grid |
@@ -300,7 +302,7 @@ they cannot be translated in place. English key:
 | `avaliar_c5` (`criterios`, `comparacoes`, `niveis`, `consequencia`, `veredito.desfechos`), `ancoras`, `previsoes` (`exata`, `fluida`, `decaimento`) | quotas summary | criteria C5-O, C5-G, C5-N, C5-C, C5-D; paired comparisons of policies; levels; the Consequence sub-test; outcomes of the pre-registered table; anchor rows against the sealed token KAT; exact, fluid and age-decay predictions |
 | `historia`, `politica` (`REC`, `RHO`, `EVT`, `TAX`, `FIXf`, `FIXc`, `RHOidade`) | quotas CSV | history (`RS` with the new source, `R` without it); window policy (recency, adaptive quotas by `ρ`, by `d²`, proportional to the rate, fixed floor, fixed ceiling, age-aware) |
 | `estimativas.json` keys `E1_…` to `E7_…` | estimates | `txn_ctx_compacto`/`texto`: transactions per context window (compact/plain-text encoding); `razao`: their ratio; `usuarios_por_gpu_s`: users per A100-second in the daily batch inference; `utilizacao_*`: utilization; `gpu_horas_h100`: H100 GPU-hours; `flops_pretreino`: pre-training FLOPs; `bytes_gradiente`: gradient bytes per step; `t_computo_passo_s`: compute time per step (s); `vazao_media_gbps`: mean throughput (Gb/s) of the daily batch of token ids; `latencia_min_computo_ms`: minimum compute latency of one forward pass (ms); `fracao_sla_pix`: that latency as a share of the 700 ms PIX SLA; `a100_pico_pre_filtro`/`pos_filtro`: A100s needed at the published fraud-detection rate of transactions reaching the model before/after pre-policy filtering (2,800 and 20 per second), at 100% of dense BF16 peak, so a lower bound, in the counterfactual of the model on the synchronous path (the key says `pico`, "peak", but the source gives a rate, not a peak) |
-| `enlace`, `t_allreduce_ddp_ms`, `t_allreduce_fsdp_ms`, `razao_ddp_sobre_computo` | `tables/enlaces_allreduce.csv` | link; all-reduce time under DDP and FSDP (ms); DDP communication over compute time |
+| `enlace`, `t_allreduce_ddp_ms`, `t_allreduce_fsdp_ms`, `razao_ddp_sobre_computo` | `tables/enlaces_allreduce.csv` | link; all-reduce time under DDP and FSDP (ms; the FSDP time is 1.5 times the ring all-reduce time, an aggregate of the collectives); DDP communication over compute time |
 | `servicos`, `prob_ao_menos_um_acima_do_p99` | `tables/fanout_cauda.csv` | services called per decision; probability that at least one exceeds its own p99 |
 | `intra-no` | link names | intra-node |
 | `painel_a`, `painel_b`, `equilibrios`, `rodape`, `n_sementes` | `figures/fig3_values.json` | panel (a), panel (b), equilibria, footer, number of seeds |

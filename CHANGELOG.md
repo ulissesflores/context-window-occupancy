@@ -13,6 +13,10 @@ and has a DOI (see the README).
   critical ones. Pillow only writes the PNG figures: the figures regenerate byte for byte in both versions (measured on CPython 3.14.10) and the seal
   is unchanged (ADR 0006).
 - `data/claims-ledger.csv` keeps only the rows that back the case study: 41 rows about other subjects were removed (ADR 0005).
+- Corrections after a hard reading of the package, none of which changes a result: `docs/DESIGN-RATIONALE.md` rewritten from the code and
+  the grids; the limits of quota dominance with whole events stated in `docs/THEORY.md` and the README and computed in
+  `tests/test_quota_dominance.py`; the power of the exponent grid and the decision threshold of the replication checked in
+  `tests/test_exponent_reader_power.py` and `tests/test_decision_threshold.py`; sealed or frozen statements corrected in `ERRATA.md`.
 
 ## [0.1.0] — 2026-09-28
 
