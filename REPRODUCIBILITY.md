@@ -38,7 +38,7 @@ oldest supported version, and on Python 3.14, the version of the sealed run
 **Python 3.12 or later is required.** Measured on 2026-09-28 on the machine of the sealed run, with
 the exact versions of `requirements.lock` (numpy 2.4.6, scipy 1.17.1, matplotlib 3.10.9, pytest
 9.0.3; CI installs instead the newest versions that `requirements.txt` allows): both commands are
-green on Python 3.12.14, 3.13.15 and 3.14.7, with 385 tests passed on each. On Python 3.11.16 the
+green on Python 3.12.14, 3.13.15 and 3.14.7, with the 385 tests of `tests/` passed on each. On Python 3.11.16 the
 seal verifies but two tests fail, `tests/test_occupancy.py::test_occt2_stdout_igual_a_tabela_congelada`
 and `tests/test_exponent.py::test_resumo_publicado_recomputa_do_csv`. The cause, measured on
 2026-09-27, is the built-in `sum()`, which from Python 3.12 on adds floats with compensated
