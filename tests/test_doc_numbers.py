@@ -177,8 +177,8 @@ MODELOS = {
             "agree; {b_cmp_sa} of {b_cmp_st} seed-level signs; {b_cmp_ties} ties; {b_cmp_disc} "
             "discordant; {b_cmp_nosig} without significance |",
             "| CMP-0 — null contrast `RF − RS` in cell {b_cmp0_cell}, exact in the fluid model "
-            "only (the raw window overflows for 32 of 500,000 users, the fused one for none) | within "
-            "`tol_0 = {b_cmp_tol0}` |",
+            "only (the raw window overflows for 32 of 500,000 users, the fused one for none) "
+            "| within `tol_0 = {b_cmp_tol0}` |",
             "| CMP-N — level within the tolerance of the fluid form | {b_cmp_n_within} of "
             "{b_cmp_n_total} combinations; largest absolute deviation {b_cmp_n_dev} AUC |",
             "| CMP-T — ceiling of the fused arms (outside the verdict) | {b_cmp_t_ok} of "
