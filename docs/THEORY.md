@@ -414,7 +414,7 @@ per-event separability `d_s²`, ignoring `k` (EVT); fixed quotas from the expect
 ceiling (FIXf, FIXc), and proportional to the rate (TAX), none of which reallocates; age-aware
 quotas (RHOidade, decay cell only).
 
-**Licensed statement.** With the window saturated, heterogeneous `ρ_s` and no decay (assumption (ii)), adaptive
+**Licensed statement.** With recency forced to discard events (`T·W > K`), heterogeneous `ρ_s` and no decay (assumption (ii)), adaptive
 per-source quotas in the order of `ρ_s` (Dantzig, 1957) have a larger AUC than the recency cut, and ordering by
 per-event separability can fall below recency itself; checked by literal simulation with a token budget, on the four
 cells of this family with those conditions (KNP1 to KNP3 and FIX1). The other two check different propositions: NUL1,
