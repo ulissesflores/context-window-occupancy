@@ -241,7 +241,10 @@ def cards(spec: dict, lang: str, theme: str, facts: dict) -> str:
         label = (
             T["cards"][i].format(**spec["vars"](facts, lang)) if "vars" in spec else T["cards"][i]
         )
-        for k, line in enumerate(wrap(label, 30 if not rtl else 26)[:4]):
+        lines = wrap(label, 30 if not rtl else 26)
+        if len(lines) > 4:
+            raise ValueError(f"card label does not fit in four lines: {label}")
+        for k, line in enumerate(lines):
             body.append(text(cx, 124 + k * 21, line, c["ink"], 15, 400, anchor, rtl))
     v = spec["vars"](facts, lang) if "vars" in spec else {}
     alt = "; ".join(f"{n} {lbl.format(**v)}" for n, lbl in zip(shown, T["cards"], strict=True))
@@ -418,7 +421,7 @@ SPEC = {
             chips="fluid Gaussian model  ·  six pre-registered simulations  ·  order-of-magnitude estimates  ·  sealed SHA-256 chain",
             cards=[
                 "sign comparisons discordant with the closed form (720 cells, 5 seeds)",
-                "token-budget cells agree in sign: {ks} of {ks} seed-level signs, with heterogeneous event cost",
+                "token-budget cells agree in sign: {ks} of {ks} signs over the five seeds, with heterogeneous event cost",
                 "largest AUC deviation of that test from the fluid form; 16 of 16 combinations within tolerance",
                 "transactions per context window, compact against plain-text encoding ({tc} against {tt}); an estimate",
             ],
@@ -432,7 +435,7 @@ SPEC = {
             chips="modelo gaussiano fluido  ·  seis simulações pré-registradas  ·  estimativas de ordem de grandeza  ·  cadeia SHA-256 selada",
             cards=[
                 "comparações de sinal discordantes da forma fechada (720 células, 5 sementes)",
-                "células de orçamento de tokens concordam no sinal: {ks} de {ks} sinais por semente, com custo de evento heterogêneo",
+                "células de orçamento de tokens concordam no sinal: {ks} de {ks} sinais nas cinco sementes, com custo de evento heterogêneo",
                 "maior desvio de AUC desse teste em relação à forma fluida; 16 de 16 combinações dentro da tolerância",
                 "transações por janela de contexto, codificação compacta contra texto simples ({tc} contra {tt}); uma estimativa",
             ],
@@ -446,9 +449,9 @@ SPEC = {
             chips="modelo gaussiano fluido  ·  seis simulaciones preregistradas  ·  estimaciones de orden de magnitud  ·  cadena SHA-256 sellada",
             cards=[
                 "comparaciones de signo discordantes con la forma cerrada (720 celdas, 5 semillas)",
-                "celdas de presupuesto de tokens coinciden en signo: {ks} de {ks} signos por semilla, con costo de evento heterogéneo",
+                "celdas de presupuesto de tokens coinciden en signo ({ks} de {ks} signos), con costo de evento heterogéneo",
                 "mayor desvío del AUC de esa prueba respecto de la forma fluida; 16 de 16 combinaciones dentro de la tolerancia",
-                "transacciones por ventana de contexto, codificación compacta frente a texto plano ({tc} frente a {tt}); una estimación",
+                "transacciones por ventana, codificación compacta frente a texto plano ({tc} frente a {tt}); una estimación",
             ],
             chart_title="Tiempo de all-reduce de DDP sobre el tiempo de cómputo por paso, por enlace",
             note="Estimación a partir de insumos publicados, configuración supuesta; sobre 1 el paso espera a la red. No es una medición de ninguna empresa.",
@@ -460,7 +463,7 @@ SPEC = {
             chips="modello gaussiano fluido  ·  sei simulazioni preregistrate  ·  stime di ordine di grandezza  ·  catena SHA-256 sigillata",
             cards=[
                 "confronti di segno discordanti dalla forma chiusa (720 celle, 5 semi)",
-                "celle di budget di token concordi nel segno: {ks} segni su {ks} per seme, con costo di evento eterogeneo",
+                "celle di budget di token concordi nel segno: {ks} segni su {ks} sui cinque semi, con costo di evento eterogeneo",
                 "massimo scarto di AUC di quel test dalla forma fluida; 16 combinazioni su 16 entro la tolleranza",
                 "transazioni per finestra di contesto, codifica compatta contro testo semplice ({tc} contro {tt}); una stima",
             ],
@@ -474,7 +477,7 @@ SPEC = {
             chips="מודל גאוסי זורם  ·  שש סימולציות שנרשמו מראש  ·  הערכות בסדרי גודל  ·  שרשרת SHA-256 חתומה",
             cards=[
                 "השוואות סימן שחרגו מהצורה הסגורה (720 תאים, 5 זרעים)",
-                "תאי תקציב טוקנים מסכימים בסימן: {ks} מתוך {ks} סימנים לפי זרע, עם עלות אירוע לא אחידה",
+                "תאי תקציב טוקנים מסכימים בסימן: {ks} מתוך {ks} סימנים בחמשת הזרעים, עם עלות אירוע לא אחידה",
                 "הסטייה הגדולה ביותר של ה-AUC בבדיקה זו מהצורה הזורמת; 16 מתוך 16 צירופים בתוך הסובלנות",
                 "עסקאות בחלון הקשר, קידוד קומפקטי מול טקסט פשוט ({tc} מול {tt}); הערכה",
             ],

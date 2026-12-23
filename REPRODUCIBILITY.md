@@ -60,7 +60,7 @@ python3 run_all.py
 ```
 
 Regenerates every output with the pre-registered parameters (replication: `N = 200,000` users per
-cell, 5 seeds, 720 cells, 7 source combinations; token KAT: `N = 100,000` users per combination,
+combination and seed, 5 seeds, 720 cells, 7 source combinations; token KAT: `N = 100,000` users per combination,
 5 seeds, 8 cells, 2 combinations), and the outputs of the four workflow-B families with the
 parameters of their frozen grids, into `output/replicated/`, which no sealed glob matches, compares
 seventeen outputs **byte for byte** with the sealed ones, runs the tests and verifies the chain. The

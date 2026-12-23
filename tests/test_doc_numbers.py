@@ -41,7 +41,7 @@ EXTENSO[17] = "seventeen"  # run_all.COMPARADOS with the four workflow-B familie
 MODELOS = {
     "README callout": (
         [
-            "({cells} cells, `N = {N}` users per cell, {seeds} seeds)",
+            "({cells} cells, `N = {N}` users per combination and seed, {seeds} seeds)",
             "**{disc} discordant out of {tested}** ({below} more fell below the pre-registered "
             "minimum effect and stayed outside the sign test; no other was excluded)",
             "**{s_agree} of {s_cells} cells ({s_sa} of {s_st} seed-level signs, {s_ties} ties)**",
@@ -52,10 +52,10 @@ MODELOS = {
     "README at a glance": (
         [
             "| Displacement replication | {cells} cells, every combination of sources `A`, `B`, "
-            "`C`, {seeds} seeds, `N = {N}` users per cell, uniform cost |",
+            "`C`, {seeds} seeds, `N = {N}` users per combination and seed, uniform cost |",
             "| Token KAT | {k_cells} cells ({k_sat} saturated, {k_mix} mixed, {k_uns} "
-            "unsaturated), `R` and `R ∪ S`, {k_seeds} seeds, `N = {k_N}` users, {k_costs_word} "
-            "event costs |",
+            "unsaturated), `R` and `R ∪ S`, {k_seeds} seeds, `N = {k_N}` users per "
+            "combination and seed, {k_costs_word} event costs |",
             "sealed on CPython {python}",
             "CI on Python {ci} |",
         ],
@@ -103,7 +103,8 @@ MODELOS = {
         [
             "synthetic and illustrative, in orders of magnitude; not a replication of nuFormer",
             "window of `L = {L}` events",
-            "over a grid of {cells} cells, with `N = {N}` users per cell and {seeds} seeds",
+            "over a grid of {cells} cells, with `N = {N}` users per combination and seed, "
+            "and {seeds} seeds",
             "{below} of the {comp} comparisons fall below the pre-registered `|Δ| = {limiar}` and "
             "stay outside the sign test (the registered tie zone), no other is excluded, and "
             "{disc} of the {tested} tested "
@@ -127,9 +128,9 @@ MODELOS = {
     ),
     "REPRODUCIBILITY track 2": (
         [
-            "(replication: `N = {N}` users per cell, {seeds} seeds, {cells} cells, {combos} source "
-            "combinations; token KAT: `N = {k_N}` users per combination, {k_seeds} seeds, "
-            "{k_cells} cells, {k_combos} combinations)",
+            "(replication: `N = {N}` users per combination and seed, {seeds} seeds, {cells} cells, "
+            "{combos} source combinations; token KAT: `N = {k_N}` users per combination, "
+            "{k_seeds} seeds, {k_cells} cells, {k_combos} combinations)",
             "compares {n_compared} outputs **byte for byte**",
             "The {n_images} PNG images are compared too",
         ],

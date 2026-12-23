@@ -31,7 +31,8 @@ abstract: >-
   of the AUC of any reader of the same window; in the mixed regime the threshold drops to
   theta times that mean, and without saturation even with the new source any informative source
   helps. The package ships the closed-form model with proofs, six pre-registered simulations (a
-  displacement replication over 720 cells with 200,000 users per cell and 5 seeds; a literal
+  displacement replication over 720 cells with 200,000 users per
+  combination and seed, 5 seeds; a literal
   token-budget test with two event costs, 14 and 55 tokens; and four follow-up families on the
   exponent of d, occupancy against rate weighting, event fusion and quotas), order-of-magnitude
   estimates of the training and serving infrastructure, a claims ledger, and a SHA-256

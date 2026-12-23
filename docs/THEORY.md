@@ -242,7 +242,7 @@ and the word ceiling.
 - **General fluid formula `h = min(T, K/Σλk)` with uniform cost** (pre-registered replication,
   `data/prereg/01-displacement-replication.md`; synthetic and illustrative, in orders of magnitude;
   not a replication of nuFormer): window of `L = 146` events, tested in the saturated
-  and the mixed regimes over a grid of 720 cells, with `N = 200,000` users per cell and 5 seeds. For
+  and the mixed regimes over a grid of 720 cells, with `N = 200,000` users per combination and seed, and 5 seeds. For
   the sign of the change in AUC when source `C` is added (A → AC, B → BC, AB → ABC), 149 of the 2,160
   comparisons fall below the pre-registered `|Δ| = 0.005` and stay outside the sign test (the registered tie zone), no
   other is excluded, and 0 of the 2,011 tested comparisons are discordant. The empirical and closed-form

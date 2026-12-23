@@ -9,7 +9,7 @@
 
 **In un modello gaussiano fluido con lettore ottimale (ipotesi (i)–(v)), quando una finestra
 di token di dimensione fissa è già satura prima dell’arrivo di una nuova fonte di eventi, aggiungere
-una fonte con separabilità per token `ρ_S = d_S²/k_S` inferiore alla media ponderata per l’occupazione `ρ̄`
+una fonte con tasso di arrivo positivo e separabilità per token `ρ_S = d_S²/k_S` inferiore alla media ponderata per l’occupazione `ρ̄`
 abbassa il limite superiore dell’AUC di qualsiasi lettore di quella finestra.**
 
 [![Code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE)
@@ -20,13 +20,13 @@ abbassa il limite superiore dell’AUC di qualsiasi lettore di quella finestra.*
 [![Pre-registered](https://img.shields.io/badge/simulations-pre--registered-informational.svg)](data/prereg/)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18562/badge)](https://www.bestpractices.dev/projects/18562)
 
-`0.1.0` · pubblicata il 2026-09-28 · [Versione su GitHub](https://github.com/ulissesflores/context-window-occupancy/releases/tag/v0.1.0) · DOI [10.5281/zenodo.23022566](https://doi.org/10.5281/zenodo.23022566)
+Ultima versione archiviata `0.1.0`, 2026-09-28 (questo albero è la 0.1.1, non pubblicata) · [Versione su GitHub](https://github.com/ulissesflores/context-window-occupancy/releases/tag/v0.1.0) · DOI [10.5281/zenodo.23022566](https://doi.org/10.5281/zenodo.23022566)
 
 </div>
 
 > [!IMPORTANT]
-> **Risultato.** In una replica sintetica preregistrata (720 celle, `N = 200.000` utenti per cella,
-> 5 semi), il segno della variazione dell’AUC all’aggiunta di una fonte ha seguito la forma chiusa
+> **Risultato.** In una replica sintetica preregistrata (720 celle, `N = 200.000` utenti per combinazione
+> e seme, 5 semi), il segno della variazione media dell’AUC sui cinque semi all’aggiunta di una fonte ha seguito la forma chiusa
 > in ogni confronto esaminato: **0 discordanti su 2.011** (altri 149 erano sotto la soglia minima
 > di effetto preregistrata e sono rimasti esclusi dal test del segno; nessun altro è stato escluso). Un test con budget
 > di token applicato alla lettera e costo eterogeneo degli eventi ha soddisfatto il criterio del segno
@@ -74,7 +74,7 @@ e il registro delle affermazioni su cui si basa lo studio. Il testo dello studio
    dai dati pubblicati. Ogni input del file degli input è contrassegnato come `FACT`, `SPEC` o `ASSUMPTION` con il relativo riferimento puntuale
    ([`configs/estimates_inputs.json`](configs/estimates_inputs.json)) e un registro delle affermazioni riporta
    i numeri e le affermazioni fattuali dello studio con la fonte, il riferimento puntuale, il metodo
-   con cui sono stati ottenuti e, se verificati tramite codice, il codice usato ([`data/claims-ledger.md`](data/claims-ledger.md)).
+   con cui sono stati ottenuti e, se disponibile, il codice o la nota di verifica ([`data/claims-ledger.md`](data/claims-ledger.md)).
    Il registro non elenca tutti i numeri del repository: gli esempi svolti di
    [`docs/THEORY.md`](docs/THEORY.md) sono ricalcolati dal relativo test di controllo e i test
    confrontano i numeri pubblicati con gli output sigillati.
@@ -86,10 +86,10 @@ e il registro delle affermazioni su cui si basa lo studio. Il testo dello studio
 | Voce | Valore |
 |---|---|
 | Modello | Attributo gaussiano per evento, lettore ottimale basato sul rapporto di verosimiglianza, orizzonte fluido `h = min(T, K/Σλk)`, ipotesi (i)–(vi) in [`docs/THEORY.md`](docs/THEORY.md#notation) |
-| Replica dello spostamento | 720 celle, ogni combinazione delle fonti `A`, `B`, `C`, 5 semi, `N = 200.000` utenti per cella, costo uniforme |
-| KAT dei token | 8 celle (5 sature, 2 miste, 1 non satura), `R` e `R ∪ S`, 5 semi, `N = 100.000` utenti, due costi degli eventi |
+| Replica dello spostamento | 720 celle, ogni combinazione delle fonti `A`, `B`, `C`, 5 semi, `N = 200.000` utenti per combinazione e seme, costo uniforme |
+| KAT dei token | 8 celle (5 sature, 2 miste, 1 non satura), `R` e `R ∪ S`, 5 semi, `N = 100.000` utenti per combinazione e seme, due costi degli eventi |
 | Stime | capacità di contesto, inferenza in batch, fine-tuning, preaddestramento, all-reduce, throughput in batch, scenario controfattuale sul percorso sincrono (`output/estimativas.json`, `output/tables/`) |
-| Numeri pubblicati | aggregati in [`output/results.json`](output/results.json), ciascuno verificato in [`tests/test_paper_numbers.py`](tests/test_paper_numbers.py) |
+| Numeri pubblicati | risultati delle simulazioni e stime aggregati in [`output/results.json`](output/results.json) e verificati in [`tests/test_paper_numbers.py`](tests/test_paper_numbers.py) |
 | Sigillo | `environment -> code -> prereg -> data -> scores -> figures`, alberi di Merkle RFC 6962 collegati in un’unica radice |
 | Ambiente | sigillato su CPython 3.14.7 ([`env.json`](env.json), [`requirements.lock`](requirements.lock), con un pillow più nuovo di quello dell'esecuzione sigillata, vedi sotto), integrazione continua su Python 3.12 e 3.14 |
 
@@ -103,12 +103,11 @@ python run_all.py --smoke            # small N into output/smoke/ -> tests -> se
 python run_all.py                    # full pre-registered run into output/replicated/, byte-compared (~15 min)
 ```
 
-Parte finale prevista per ogni esecuzione:
+Parte finale prevista per un’esecuzione nell’ambiente sigillato (altrove l’esecuzione completa può terminare con un codice di errore quando cambiano solo campi di versione o ultime cifre):
 
 ```text
-[OK] chain verified: root <sha256> · chain_head <sha256>
-...
 [OK] tests (…)
+[OK] chain verified: root <sha256> · chain_head <sha256>
 [OK] provenance verify (…)
 run_all: GREEN
 ```
@@ -124,10 +123,8 @@ Il risultato `run_all: GREEN` da un estremo all’altro, con ogni `resumo.json` 
 è stato misurato solo su CPython 3.14.7 con le versioni esatte dell'esecuzione sigillata, che sono quelle di [`requirements.lock`](requirements.lock) tranne pillow (12.3.0 allora, 13.0.0 nel lock dalla 0.1.1; le tre figure PNG escono identiche byte per byte su CPython 3.14.10, [ADR 0006](docs/adr/0006-pillow-is-updated-the-sealed-numbers-do-not-depend-on-it.md)) (`env.json`
 registra l’ambiente sigillato). Al di fuori di questa combinazione, ogni `resumo.json` registra le proprie versioni di Python, numpy
 e scipy, quindi una discrepanza tra queste produce `DIFF` per quel riepilogo e per
-[`results.json`](output/results.json) (che calcola l’hash del riepilogo della replica) anziché `[SAME]`. In quel caso
-la correttezza è determinata dalla suite di test: i numeri pubblicati sono verificati rispetto agli
-output sigillati da [`tests/test_paper_numbers.py`](tests/test_paper_numbers.py), indipendentemente dalle differenze
-a livello di byte. Il contratto dei due sigilli, i tempi di esecuzione esatti e un dizionario inglese delle chiavi portoghesi
+[`results.json`](output/results.json) (che calcola l’hash del riepilogo della replica) anziché `[SAME]`. I test
+verificano i risultati sigillati, non quelli rigenerati; quelle differenze vanno lette direttamente. Il contratto dei due sigilli, il tempo misurato dell’esecuzione completa e un dizionario inglese delle chiavi portoghesi
 fissate negli output si trovano in [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
 
 ## Risultati
@@ -169,7 +166,7 @@ risultato sostenuto dal riepilogo sigillato, nella formulazione fissata dalla de
 [`data/prereg/04-token-kat-deviations-b.md`](data/prereg/04-token-kat-deviations-b.md), è il seguente: con la
 finestra già satura prima della nuova fonte e costo eterogeneo `k_s`, la separabilità
 rilevante è `ρ_s = d_s²/k_s`, da confrontare con la media ponderata per l’occupazione. In regime misto la
-soglia scende a `θ·ρ̄`. In assenza di saturazione anche con la nuova fonte, ogni fonte con `d_S > 0`
+soglia scende a `θ·ρ̄`. In assenza di saturazione anche con la nuova fonte, ogni fonte che arriva con `d_S > 0`
 è utile. `MIX1` migliora con ogni seme e `MIX2`, con le stesse fonti e variando solo il tasso di `S`,
 peggiora con ogni seme. Fonte: [`output/kat_token/resumo.json`](output/kat_token/resumo.json).
 
@@ -271,9 +268,9 @@ l’approssimazione fluida e l’implementazione letterale.
 EXP verifica il calcolo per token rispetto alle regole empiriche lineare e cubica (Corollario 1 con
 `ρ_s = d_s²/k_s`), OCC la ponderazione per occupazione della media `ρ̄` in entrambe le direzioni, CMP la fusione
 degli eventi (Corollario 4(b)), C5 le quote adattive per fonte ordinate per `ρ_s` rispetto al taglio per recenza
-(Corollario 5). Le affermazioni giustificate, ciascuna con la propria condizione di regime, le tabelle per cella e ciò che
+(Corollario 5). Le affermazioni giustificate, ciascuna con la propria condizione di regime, tabelle riassuntive e ciò che
 ogni famiglia non può stabilire si trovano in
-[`docs/THEORY.md`](docs/THEORY.md#literal-simulation-checks). Fonti:
+[`docs/THEORY.md`](docs/THEORY.md#literal-simulation-checks); i risultati per cella sono negli output:
 [`output/exponent/resumo.json`](output/exponent/resumo.json),
 [`output/occupancy/resumo.json`](output/occupancy/resumo.json),
 [`output/fusion/resumo.json`](output/fusion/resumo.json) e
@@ -289,8 +286,7 @@ di quelle forme chiuse, motivate dove vengono enunciate, senza una dimostrazione
 Corollario 5 è un’applicazione della regola del rapporto di Dantzig per lo zaino continuo (Dantzig, 1957),
 che il documento cita senza dimostrarla. Nelle griglie preregistrate le simulazioni letterali
 seguono le previsioni del segno di quelle forme chiuse, con i conteggi riportati sopra. Le stime
-derivano dagli input dichiarati, ciascuno classificato come fatto riportato da una fonte, valore della scheda tecnica di un fornitore o
-ipotesi propria. Nell’ambiente sigillato ogni output di dati (celle, riepiloghi, tabelle, risultati) si rigenera byte per byte. Anche le tre figure PNG vengono confrontate, ma una differenza genera solo un avviso.
+derivano dagli input etichettati (fatto di una fonte, valore della scheda tecnica di un fornitore o ipotesi) e dalle condizioni fissate in `code/estimates.py`. Nell’ambiente sigillato ogni output di dati (celle, riepiloghi, tabelle, risultati) si rigenera byte per byte. Anche le tre figure PNG vengono confrontate, ma una differenza genera solo un avviso.
 
 **Cosa non si afferma.** Nulla sulla variazione dell’AUC di uno specifico modello addestrato, nuFormer incluso:
 la teoria pone un limite al **massimo** raggiungibile da qualsiasi lettore della stessa finestra osservabile e un modello
@@ -306,9 +302,15 @@ per il confronto con le regole lineare e cubica, verificando la pipeline e non l
 confronto tra occupazione e tasso, che si basava su un’unica cella (`S3`), viene verificato mediante simulazione
 letterale su una famiglia di celle preregistrata in entrambe le direzioni (OCC). Il Corollario 4(b) (CMP, fusione
 degli eventi) e il Corollario 5 (C5, quote adattive per fonte) sono verificati mediante simulazione letterale, ciascuno
-con la relativa condizione di regime ([`docs/THEORY.md`](docs/THEORY.md#literal-simulation-checks)). Le forme chiuse sono enunciati sul modello fluido, in cui il contenuto della finestra è deterministico. Con conteggi casuali degli eventi l’AUC di una finestra letterale è il valore atteso della stessa funzione e differisce da essa, quindi le simulazioni mostrano che segno e livello concordano sulle griglie preregistrate, non che una forma chiusa valga per ogni finestra letterale. Il Corollario 5 riguarda lo zaino continuo: con eventi interi di dimensioni diverse una quota ordinata per densità può dare risultati inferiori al taglio per recenza in casi particolari (una fonte con meno eventi ma più densi può lasciare inutilizzata parte del budget), e una delle griglie preregistrate lo mostra: nella cella di equivalenza NUL1 (`ρ` uguale; i suoi confronti contano nel verdetto) circa una storia su cinque ha meno separabilità con le quote che con la recenza, anche se l'AUC media resta entro la tolleranza registrata della previsione; nelle celle con `ρ` disuguale (da KNP1 a KNP3 e FIX1) nessuna storia la ha (`tests/test_quota_dominance.py` calcola i controesempi e questi conteggi). I confronti sotto la soglia minima di effetto sono esclusi per costruzione dal test del segno. Qui non si afferma che i loro segni concordino. Il tasso
-a cui il segno si inverte nel regime misto è localizzato per simulazione solo entro un intervallo (`λ_S` tra 0,6 e 6,0). Le stime non sono misurazioni dell’infrastruttura di alcuna
-azienda: dipendono dagli input contrassegnati come `ASSUMPTION` in [`configs/estimates_inputs.json`](configs/estimates_inputs.json) e da condizioni fissate in `code/estimates.py` (GPU per nodo, lunghezza media della finestra, numero di passaggi sui dati e convenzione FLOP; vedi [ADR 0004](docs/adr/0004-readme-and-brand-assets-outside-the-seal.md)), idealizzano l’hardware (picco denso, finestra piena, nessuna cache) e i dati di utilizzo e latenza sono idealizzati in base a tali input (la riga che è un limite lo dice), non sono affermazioni su un sistema reale. Nella tabella dell’all-reduce il tempo di ogni collegamento è diviso per lo stesso tempo di calcolo per passo, quindi si tratta di un’analisi di sensibilità alla larghezza di banda e non del modello di un singolo cluster. Gli approfondimenti previsti sono elencati in [`ROADMAP.md`](ROADMAP.md). Le correzioni di affermazioni fissate o sigillate sono in [`ERRATA.md`](ERRATA.md).
+con la relativa condizione di regime ([`docs/THEORY.md`](docs/THEORY.md#literal-simulation-checks)).
+
+Le forme chiuse sono enunciati sul modello fluido, in cui il contenuto della finestra è deterministico. Con conteggi casuali degli eventi l’AUC di una finestra letterale è un valore atteso sulle storie delle due classi e può differire dal valore fluido, quindi le simulazioni mostrano che segno e livello concordano sulle griglie preregistrate, non che una forma chiusa valga per ogni finestra letterale.
+
+Il Corollario 5 riguarda lo zaino continuo: con eventi interi di dimensioni diverse una quota ordinata per densità può dare risultati inferiori al taglio per recenza in casi particolari (una fonte con meno eventi ma più densi può lasciare inutilizzata parte del budget), e una delle griglie preregistrate lo mostra: nella cella di equivalenza NUL1 (`ρ` uguale; i suoi confronti contano nel verdetto) circa una storia su cinque ha meno separabilità con le quote che con la recenza, anche se l'AUC media resta entro la tolleranza registrata della previsione; nelle quattro celle con `ρ` disuguale e senza decadimento (da KNP1 a KNP3 e FIX1) non accade in nessuna storia campionata, e in DEC1, dove la separabilità decade con l’età, le quote ordinate per densità nominale perdono contro la recenza in tutte le 500.000 (`tests/test_quota_dominance.py` calcola questi conteggi). I confronti sotto la soglia minima di effetto sono esclusi per costruzione dal test del segno. Qui non si afferma che i loro segni concordino. Il tasso
+a cui il segno si inverte nel regime misto è localizzato per simulazione solo entro un intervallo (`λ_S` tra 0,6 e 6,0).
+
+Le stime non sono misurazioni dell’infrastruttura di alcuna
+azienda: dipendono dagli input contrassegnati come `ASSUMPTION` in [`configs/estimates_inputs.json`](configs/estimates_inputs.json) e da condizioni fissate in `code/estimates.py` (GPU per nodo, lunghezza media della finestra, numero di passaggi sui dati e convenzione FLOP; vedi [ADR 0004](docs/adr/0004-readme-and-brand-assets-outside-the-seal.md)), idealizzano l’hardware (picco denso, finestra piena, nessuna cache) e i dati di utilizzo e latenza sono idealizzati in base a tali input (la riga che è un limite lo dice), non sono affermazioni su un sistema reale. Nella tabella dell’all-reduce il tempo di ogni collegamento è diviso per lo stesso tempo di calcolo per passo, quindi si tratta di un’analisi di sensibilità alla larghezza di banda e non del modello di un singolo cluster. Gli approfondimenti previsti sono elencati in [`ROADMAP.md`](ROADMAP.md).
 
 **Materiali fissati.** Le preregistrazioni sono documenti fissati e archiviati insieme ai risultati: il sigillo le lega agli output, ma non è una marca temporale e questo repository non può mostrare quando sia stata scritta ciascuna rispetto al codice che descrive. Quelle date si basano sulla dichiarazione dell’autore. Gli input trascritti dalle fonti, i conteggi dell’adozione letti da grafici pubblici
 e le preregistrazioni sono evidenze fissate: la catena mostra che i loro byte coincidono con gli hash registrati nel sigillo,
@@ -390,9 +392,10 @@ Metadati leggibili automaticamente: [`CITATION.cff`](CITATION.cff) · [`codemeta
 
 ## Licenza
 
-- **Codice** (`code/`, `scripts/`, `tests/`, `run_all.py`, `make_provenance.py`):
+- **Codice** (`code/`, `scripts/`, `tests/`, `assets/brand/*.py`, `run_all.py`, `make_provenance.py`) e `configs/stages.json`:
   [Apache-2.0](LICENSE).
-- **Testo, figure e dati** prodotti qui: [CC BY 4.0](LICENSES/CC-BY-4.0.txt).
+- **Gli altri testi, figure e dati** prodotti qui: [CC BY 4.0](LICENSES/CC-BY-4.0.txt).
+- I marchi del laboratorio non sono concessi in licenza.
 - Le fonti di terzi non sono ridistribuite. Si veda [`NOTICE`](NOTICE).
 
 ## Figure dell’articolo ↔ file in questo repository
@@ -411,7 +414,6 @@ La mappa delle affermazioni all’inizio di `scripts/make_figures.py` indica, pe
 rappresentato e quale riga del registro o input lo giustifica. Questo repository distribuisce solo i PNG
 in inglese e non formula affermazioni su altre rappresentazioni degli stessi dati.
 
-
 ## Riferimenti principali
 
 - Braithwaite, D. T., et al. (2025). *Your spending needs attention: Modeling financial habits with
@@ -428,3 +430,7 @@ in inglese e non formula affermazioni su altre rappresentazioni degli stessi dat
   https://proceedings.neurips.cc/paper_files/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html
 - Kaul, S., Yates, R., & Gruteser, M. (2012). Real-time status: How often should one update?
   *2012 Proceedings IEEE INFOCOM*, 2731–2735. https://doi.org/10.1109/INFCOM.2012.6195689
+
+## Correzioni
+
+Le correzioni di affermazioni fissate o sigillate sono in [`ERRATA.md`](ERRATA.md).
