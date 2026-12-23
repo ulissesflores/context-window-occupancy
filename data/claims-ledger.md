@@ -1,6 +1,6 @@
 # Claims ledger — data dictionary
 
-`data/claims-ledger.csv` records the numbers and factual statements of the companion case study, taken from its sources or derived from them, one row per claim, with the source, the exact locator, how the value was obtained and what code checked. It is not a list of every number in this repository: the worked instances of `docs/THEORY.md` are recomputed by its tripwire test, and the simulation results live in the sealed outputs. It is UTF-8, comma-separated, CRLF line endings, RFC 4180 quoting; some cells contain line breaks. Cell contents are kept in Portuguese, as recorded by the author; this file is the English key.
+`data/claims-ledger.csv` records the numbers and factual statements of the companion case study, taken from its sources or derived from them, one row per claim, with the source, the exact locator, how the value was obtained and what code checked. It is not a list of every number in this repository: the worked instances of `docs/THEORY.md` are recomputed by its tripwire test, and the simulation results live in the sealed outputs. It is UTF-8, comma-separated, LF line endings, RFC 4180 quoting; no cell contains a line break. Cell contents are kept in Portuguese, as recorded by the author; this file is the English key.
 
 Rows: **210**. Columns: **10**.
 
@@ -42,7 +42,7 @@ Rows: **210**. Columns: **10**.
 | `copiado-de-fonte` | 20 | Copied from the source. |
 | `datasheet` | 7 | Copied from a vendor datasheet. |
 | `demonstrado-sob-hipoteses-declaradas` | 9 | Stated under the declared hypotheses: `docs/THEORY.md` proves Proposition 1, Corollary 1, the mixed-regime Observation and Corollary 3, and the other statements are direct readings of those closed forms or an application of a cited result. |
-| `leitura-conferida-llm` | 34 | Value written by a language-model reader of the source; `nota` records what a code assertion against the raw capture confirmed. |
+| `leitura-conferida-llm` | 34 | Value written by a language-model reader of the source; where `nota` is present (15 of the 34 rows) it records what a code assertion against the raw capture confirmed, and the 19 rows without a note have no code confirmation. |
 | `leitura-llm-fonte-externa-nao-salva-em-disco` | 1 | Value read by a language model from an external query whose response was not saved; nothing on disk confirms or refutes it. |
 | `suposicao-declarada` | 10 | Declared assumption (no source can confirm it). |
 

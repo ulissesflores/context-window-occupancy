@@ -242,11 +242,11 @@ and the word ceiling.
 - **General fluid formula `h = min(T, K/Σλk)` with uniform cost** (pre-registered replication,
   `data/prereg/01-displacement-replication.md`; synthetic and illustrative, in orders of magnitude;
   not a replication of nuFormer): window of `L = 146` events, tested in the saturated
-  and the mixed regimes over a grid of 720 cells, with `N = 200,000` users per cell and 5 seeds. For
+  and the mixed regimes over a grid of 720 cells, with `N = 200,000` users per combination and seed, and 5 seeds. For
   the sign of the change in AUC when source `C` is added (A → AC, B → BC, AB → ABC), 149 of the 2,160
-  comparisons fall below the pre-registered `|Δ| = 0.005` and stay outside the sign test, there are 0
-  ties, and 0 of the 2,011 tested comparisons are discordant. The empirical and closed-form
-  indicators of the six-sign pattern agree in 717 of 720 cells. Corollary 1 is the saturated case of
+  comparisons fall below the pre-registered `|Δ| = 0.005` and stay outside the sign test (the registered tie zone), no
+  other is excluded, and 0 of the 2,011 tested comparisons are discordant. The empirical and closed-form
+  indicators of the registered six-condition pattern agree in 717 of 720 cells. Corollary 1 is the saturated case of
   this formula. Source: `output/replication/resumo.json` (`avaliar_quebra.Q2` and `avaliar_quebra.Q3`).
 - **Heterogeneous cost `k_s`** (pre-registered token addendum, `data/prereg/02-token-kat-addendum.md`):
   literal simulation with a budget of `K = 2048` tokens, whole events only, two costs
@@ -269,8 +269,8 @@ and the word ceiling.
   the exponent, in cells designed against the linear and the cubic rules, is in
   [workflow B](#literal-simulation-checks) (EXP); the comparison of occupancy against rate weighting
   rests on a single cell (S3) in this test, and is checked on a family of cells in both directions
-  by the OCC family of [workflow B](#literal-simulation-checks); and `θ` is located only within
-  `λ_S ∈ (0.6, 6.0)`.
+  by the OCC family of [workflow B](#literal-simulation-checks); and the rate at which the sign flips is located only within
+  `λ_S ∈ (0.6, 6.0)` (`θ` itself is computed: about 0.064 in MIX1 and 0.145 in MIX2).
 - **Analytic only.** Corollary 4(a) is an algebraic consequence of the closed form that the level
   criterion checks loosely, and "`d_s` preserved across tokenizations" remains a supposition.
   Corollary 4(b) is checked by literal simulation, with its regime qualifiers, in
@@ -287,11 +287,12 @@ and the word ceiling.
 
 ## Checked by literal simulation (workflow B)
 
-Each subsection below reports one pre-registered family of literal token-budget simulations, frozen
-before its code (the addenda under [`data/prereg/`](../data/prereg/) and the dated amendments in
+Each subsection below reports one pre-registered family of literal token-budget simulations, frozen,
+by its dated record, before its simulation code (the addenda under [`data/prereg/`](../data/prereg/) and the dated amendments in
 [`data/PREREGISTRATION.md`](../data/PREREGISTRATION.md)), and checked against the closed forms of
-this document. Under the fixed generator and the oracle reader each checked statement is an
-algebraic identity of the model, so a family can falsify only the fluid approximation (assumption
+this document. Under the fixed generator and the oracle reader the closed forms of the model are
+algebraic identities (the quota ordering of Corollary 5 is one only for the continuous
+relaxation, see the limits below), so a family can falsify only the fluid approximation (assumption
 (iii)) and the literal implementation: a pass reads "checked by literal simulation", never
 "measured" or "established empirically". Each licensed statement carries its regime qualifier, which
 is part of the claim. The numbers are rendered from the block of each family in
@@ -312,8 +313,10 @@ fixed generator (Gaussian `x`, Poisson arrivals) and the oracle reader, the expo
 algebraic identity of the model, so the simulation does not measure it: it checks that the literal
 pipeline (token-budget truncation, whole events, oracle score, Mann–Whitney AUC) realizes the `d²`
 accounting and that the fluid approximation does not distort it, in cells where a rival rule of
-thumb `d^p/k^q` predicts the opposite sign. What the grid detects is a reader that does not weight
-each event by `d_s`, or weights it by another power. Family C (`EXP-C1` to `EXP-C4`, costs
+thumb `d^p/k^q` predicts the opposite sign. What the grid detects is a reader whose weighting
+power differs markedly from one (a linear reader that weights each event by `d_s^1.1` gets the
+same six signs, and its fluid change in AUC moves by at most 0.000218, below every frozen tolerance:
+`tests/test_exponent_reader_power.py`). Family C (`EXP-C1` to `EXP-C4`, costs
 `k ∈ {14, 55}`, `R` a single source) constrains only the ratio p/q; family D (`EXP-D1` and `EXP-D2`,
 homogeneous cost) constrains `p` alone, within the interval stated below; together, the six signs exclude `d/k`, `d³/k`, `d/√k` and
 `d²/k²` as descriptions of this pipeline. In every cell both `R` and `R ∪ S` fill the budget of
@@ -335,8 +338,8 @@ EXS (sign): 6 of 6 cells agree with the theory (30 of 30 seed-level signs, 0 tie
 EXN (level of the difference): 6 of 6 cells within the frozen per-cell `tolΔ`, with deviation
 `abs(Δ̄ − ΔAUC)`; largest ratio 0.25. Report only, for this pipeline and not for the world: a rival
 rule with ratio p/q outside [1.604, 2.498] (family C) or exponent `p` outside [1.591, 2.510] (family
-D) predicts the opposite sign in at least one cell (switch points rounded to three decimals); inside
-those intervals the grid does not discriminate.
+D) predicts the opposite sign in at least one cell (switch points rounded to three decimals); strictly inside
+the unrounded intervals the grid does not discriminate.
 
 ### OCC — occupancy against rate weighting of the mean `ρ̄` (Corollary 1)
 
@@ -396,7 +399,7 @@ is not covered, and loss is tested only as a single representative. Outputs:
 | Criterion | Result |
 |---|---|
 | CMP-S — sign and `3·SE` of the signed contrasts | 28 of 28 agree; 140 of 140 seed-level signs; 0 ties; 0 discordant; 0 without significance |
-| CMP-0 — exact null `RF − RS` in cell CMP6 | within `tol_0 = 0.0041` |
+| CMP-0 — null contrast `RF − RS` in cell CMP6, exact in the fluid model only (the raw window overflows for 32 of 500,000 users, the fused one for none) | within `tol_0 = 0.0041` |
 | CMP-N — level within the tolerance of the fluid form | 24 of 24 combinations; largest absolute deviation 0.0026 AUC |
 | CMP-T — ceiling of the fused arms (outside the verdict) | 4 of 4 |
 
@@ -411,16 +414,31 @@ per-event separability `d_s²`, ignoring `k` (EVT); fixed quotas from the expect
 ceiling (FIXf, FIXc), and proportional to the rate (TAX), none of which reallocates; age-aware
 quotas (RHOidade, decay cell only).
 
-**Licensed statement.** With the window saturated and heterogeneous `ρ_s`, adaptive per-source
-quotas in the order of `ρ_s` (Dantzig, 1957) beat the recency cut, and ordering by per-event
-separability can fall below recency itself; checked by literal simulation with a token budget.
+**Licensed statement.** With recency forced to discard events (`T·W > K`), heterogeneous `ρ_s` and no decay (assumption (ii)), adaptive
+per-source quotas in the order of `ρ_s` (Dantzig, 1957) have a larger AUC than the recency cut, and ordering by
+per-event separability can fall below recency itself; checked by literal simulation with a token budget, on the four
+cells of this family with those conditions (KNP1 to KNP3 and FIX1). The other two check different propositions: NUL1,
+equivalence when all `ρ_s` are equal; DEC1, that with decay recency beats the nominal-`ρ` quotas. The dominance is a statement about the continuous relaxation and about these cells, not a theorem of whole
+events (see the limits below).
 
 **Per user.** With counts `N_s`, the recency window is a feasible point of the linear program with
 ceilings `N_s`, whose optimum the greedy RHO reaches up to the rounding of the critical item (at
-most `k_max − 1` idle tokens); since `score | y, D ~ N((y − ½)·D, D)` with `D = Σ_visible d_i²`
+most `k_max − 1` idle tokens, with integer costs and budget); since `score | y, D ~ N((y − ½)·D, D)` with `D = Σ_visible d_i²`
 independent of `y`, `AUC = E[Φ(√(D₁ + D₀)/2)]` with `D₁, D₀` independent and identically
 distributed.
 
+- **Limits of the dominance (whole events).** The greedy fill by `ρ` is optimal for the continuous relaxation; with
+  whole events it can leave tokens idle and lose to recency. For a single user, in the cell KNP3, one older A event and
+  37 newer C events give separability 2.29 under the quotas and 2.3125 under recency (`tests/test_quota_dominance.py`);
+  when costs and budget are whole numbers of tokens, as in every grid here, the loss is at most `max_s ρ_s (k_s − 1)`,
+  the idle tokens of the critical item. For a population, with
+  `K = 2048`, histories of 20,000 events read by both policies, a costly source X (cost 55, density 0.001001, the higher
+  `ρ`) that marks an event with probability 0.002 and a cheap source Y (cost 14, density 0.001) otherwise, a history
+  with at least 37 X events (about two in three) gives the quotas 37 X events (2.037035), while recency fills the window
+  with at most 146 Y events (2.044); recency has more separability in more than 90% of the histories and the larger
+  AUC (by more than 0.0001 in the seeded run of the test). In the sealed cells no history has less separability under RHO than under REC in KNP1 to KNP3
+  and FIX1; in the equivalence cell NUL1 (equal `ρ`) about one history in five does, while the mean AUC stays
+  within `tol_X` of the prediction. The licensed statement is supported, then, by those four cells, with its regime qualifier.
 - **Status.** Budget of `K = 2048` tokens, whole events, costs `k ∈ {14, 55}`, `N = 100,000` users
   per cell and 5 seeds, 6 cells, each history read by every policy. The recency AUCs of the two
   anchor cells reproduce the sealed token-KAT rows seed by seed (10 of 10). Sign (C5-O): 13 of 13
@@ -444,12 +462,12 @@ distributed.
 - **Without saturation (by construction, unit test UT-2; not simulated).** Recency and the adaptive
   quotas (RHO, EVT) return the whole history; the fixed quotas (FIXf, FIXc, TAX) stay capped at
   their quota from the expected counts and can cut a history that fits.
-- **Disclosure.** The largest distance from the exact prediction, still within `tol_X`, is RHO − REC
+- **Disclosure.** The largest distance from the numerical prediction, still within `tol_X`, is RHO − REC
   in KNP1 (+0.0459 against +0.0441) and in NUL1 (+0.0029 against +0.0009), about four paired
   standard errors estimated from 5 seeds. The two cells share one random stream (same counts, times
   and noise), so this is one correlated observation, not two.
 
-Exact prediction / mean AUC over the seeds, per cell and policy (the DEC1 row: fluid prediction /
+Numerical prediction / mean AUC over the seeds, per cell and policy (the prediction sums the Poisson counts over a support truncated at 9 standard deviations, drops terms of negligible probability and rounds the separabilities to ten decimals; the omitted mass is not reported) (the DEC1 row: fluid prediction /
 mean, report-only; RHOidade runs only there):
 
 | Cell | REC | RHO | EVT | TAX | FIXf | FIXc | RHOidade |

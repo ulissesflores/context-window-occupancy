@@ -8,7 +8,7 @@
 **English** · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [Italiano](README.it.md) · [עברית](README.he.md)
 
 **Under a fluid Gaussian model with an optimal reader (assumptions (i)–(v)), when a fixed token
-window is already saturated before a new event source arrives, adding a source whose per-token
+window is already saturated before a new event source arrives, adding a source with a positive arrival rate whose per-token
 separability `ρ_S = d_S²/k_S` is below the occupancy-weighted mean `ρ̄` lowers the ceiling of the
 AUC of any reader of that window.**
 
@@ -20,15 +20,15 @@ AUC of any reader of that window.**
 [![Pre-registered](https://img.shields.io/badge/simulations-pre--registered-informational.svg)](data/prereg/)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18562/badge)](https://www.bestpractices.dev/projects/18562)
 
-`0.1.0` · released 2026-09-28 · [GitHub release](https://github.com/ulissesflores/context-window-occupancy/releases/tag/v0.1.0) · DOI [10.5281/zenodo.23022566](https://doi.org/10.5281/zenodo.23022566)
+Latest archived release `0.1.0`, 2026-09-28 (this checkout is 0.1.1, unreleased) · [GitHub release](https://github.com/ulissesflores/context-window-occupancy/releases/tag/v0.1.0) · DOI [10.5281/zenodo.23022566](https://doi.org/10.5281/zenodo.23022566)
 
 </div>
 
 > [!IMPORTANT]
-> **Finding.** In a pre-registered synthetic replication (720 cells, `N = 200,000` users per cell,
-> 5 seeds), the sign of the change in AUC when a source is added followed the closed form in every
+> **Finding.** In a pre-registered synthetic replication (720 cells, `N = 200,000` users per combination
+> and seed, 5 seeds), the sign of the five-seed mean change in AUC when a source is added followed the closed form in every
 > tested comparison: **0 discordant out of 2,011** (149 more fell below the pre-registered minimum
-> effect and stayed outside the sign test; 0 ties). A literal token-budget test with heterogeneous
+> effect and stayed outside the sign test; no other was excluded). A literal token-budget test with heterogeneous
 > event cost passed its sign criterion in **8 of 8 cells (40 of 40 seed-level signs, 0 ties)** and
 > its level criterion in **16 of 16 combinations** (largest deviation 0.0019 AUC), including a
 > mixed-regime pair in which changing only the rate of the new source flips the sign.
@@ -63,7 +63,7 @@ ledger that the case study relies on. The text of the case study is not part of 
    the mediant inequality, the Neyman–Pearson lemma and Dantzig's ratio rule applied to the
    composition of the input of a transactional foundation model. Statements, proofs and exact scope:
    [`docs/THEORY.md`](docs/THEORY.md).
-2. **Six pre-registered simulations of the sign predictions**, each frozen before its code
+2. **Six pre-registered simulations of the sign predictions**, each frozen, by its dated record, before its simulation code
    ([`data/prereg/`](data/prereg/)): a displacement replication with uniform event cost; a literal
    token-budget test with heterogeneous event cost whose cells each refute a named naive rule; and
    four follow-up families (workflow B) for the limits that test left open and for the two
@@ -71,10 +71,9 @@ ledger that the case study relies on. The text of the case study is not part of 
    event fusion and quotas ([`docs/THEORY.md`](docs/THEORY.md#literal-simulation-checks)).
 3. **Order-of-magnitude estimates** of context capacity, batch inference, fine-tuning, pre-training,
    gradient all-reduce, batch throughput and a synchronous-path counterfactual, computed from the
-   published figures. Every input is tagged `FACT`, `SPEC` or `ASSUMPTION` with its locator
+   published figures. Every input of the inputs file is tagged `FACT`, `SPEC` or `ASSUMPTION` with its locator
    ([`configs/estimates_inputs.json`](configs/estimates_inputs.json)), and a claims ledger records
-   the numbers and factual statements of the case study with their source, their locator, how they
-   were obtained and, where code checked them, which code ([`data/claims-ledger.md`](data/claims-ledger.md)).
+   the numbers and factual statements of the case study with their source, their locator, how they were obtained and, where available, the checking code or note ([`data/claims-ledger.md`](data/claims-ledger.md)).
    The ledger is not a list of every number in this repository: the worked instances of
    [`docs/THEORY.md`](docs/THEORY.md) are recomputed by its tripwire test, and the published numbers
    are asserted against the sealed outputs by the tests.
@@ -86,12 +85,12 @@ ledger that the case study relies on. The text of the case study is not part of 
 | Item | Value |
 |---|---|
 | Model | Gaussian attribute per event, optimal likelihood-ratio reader, fluid horizon `h = min(T, K/Σλk)`; assumptions (i)–(vi) in [`docs/THEORY.md`](docs/THEORY.md#notation) |
-| Displacement replication | 720 cells, every combination of sources `A`, `B`, `C`, 5 seeds, `N = 200,000` users per cell, uniform cost |
-| Token KAT | 8 cells (5 saturated, 2 mixed, 1 unsaturated), `R` and `R ∪ S`, 5 seeds, `N = 100,000` users, two event costs |
+| Displacement replication | 720 cells, every combination of sources `A`, `B`, `C`, 5 seeds, `N = 200,000` users per combination and seed, uniform cost |
+| Token KAT | 8 cells (5 saturated, 2 mixed, 1 unsaturated), `R` and `R ∪ S`, 5 seeds, `N = 100,000` users per combination and seed, two event costs |
 | Estimates | context capacity, batch inference, fine-tuning, pre-training, all-reduce, batch throughput, synchronous-path counterfactual (`output/estimativas.json`, `output/tables/`) |
-| Published numbers | aggregated in [`output/results.json`](output/results.json), each asserted in [`tests/test_paper_numbers.py`](tests/test_paper_numbers.py) |
+| Published numbers | simulation results and estimates aggregated in [`output/results.json`](output/results.json) and asserted in [`tests/test_paper_numbers.py`](tests/test_paper_numbers.py) |
 | Seal | `environment -> code -> prereg -> data -> scores -> figures`, RFC 6962 Merkle trees linked into one root |
-| Environment | sealed on CPython 3.14.7 ([`env.json`](env.json), [`requirements.lock`](requirements.lock)); CI on Python 3.12 and 3.14 |
+| Environment | sealed on CPython 3.14.7 ([`env.json`](env.json), [`requirements.lock`](requirements.lock), with a newer pillow than the sealed run's, see below); CI on Python 3.12 and 3.14 |
 
 ## Quick start
 
@@ -103,12 +102,11 @@ python run_all.py --smoke            # small N into output/smoke/ -> tests -> se
 python run_all.py                    # full pre-registered run into output/replicated/, byte-compared (~15 min)
 ```
 
-Expected tail of each run:
+Expected tail of a run in the sealed environment (elsewhere the full run can end with an error status when only version fields or last digits differ):
 
 ```text
-[OK] chain verified: root <sha256> · chain_head <sha256>
-...
 [OK] tests (…)
+[OK] chain verified: root <sha256> · chain_head <sha256>
 [OK] provenance verify (…)
 run_all: GREEN
 ```
@@ -121,13 +119,11 @@ run_all: GREEN
 </p>
 
 `run_all: GREEN` end-to-end, with every `resumo.json` byte-identical to the sealed copy, is measured
-only on CPython 3.14.7 with the exact pins in [`requirements.lock`](requirements.lock) (`env.json`
+only on CPython 3.14.7 with the exact pins of the sealed run, which are those of [`requirements.lock`](requirements.lock) except pillow (12.3.0 then, 13.0.0 in the lock since 0.1.1; the three PNG figures are byte-identical on CPython 3.14.10, [ADR 0006](docs/adr/0006-pillow-is-updated-the-sealed-numbers-do-not-depend-on-it.md)) (`env.json`
 records the sealed environment). Outside that pair, each `resumo.json` records its own Python, numpy
 and scipy versions, so a mismatch there reports `DIFF` for that summary and for
-[`results.json`](output/results.json) (which hashes the replication summary) instead of `[SAME]`; the
-test suite is the judge of correctness in that case — the published numbers are asserted against the
-sealed outputs by [`tests/test_paper_numbers.py`](tests/test_paper_numbers.py), independent of the
-byte-diff. The two-seal contract, exact run times and an English dictionary of the Portuguese keys
+[`results.json`](output/results.json) (which hashes the replication summary) instead of `[SAME]`; the tests check the sealed results, not the regenerated ones, so read those
+differences yourself. The two-seal contract, the measured time of the full run and an English dictionary of the Portuguese keys
 frozen in the outputs are in [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
 
 ## Results
@@ -137,8 +133,8 @@ frozen in the outputs are in [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
 | Criterion | Result |
 |---|---|
 | Q1 — with the window saturated and `d_C = 0`, AUC falls strictly as the rate of `C` grows | 248 pairs tested, 0 violations |
-| Q2 — sign of the change in AUC when `C` is added (`A -> AC`, `B -> BC`, `AB -> ABC`) | 0 discordant out of 2,011 tested; 149 of the 2,160 comparisons below the minimum effect; 0 ties |
-| Q3 — six-sign pattern of Table 4 of Braithwaite et al. (2025) | 410 of 720 cells (closed form: 407); cell-by-cell agreement with the closed form in 717 of 720 |
+| Q2 — sign of the change in AUC when `C` is added (`A -> AC`, `B -> BC`, `AB -> ABC`) | 0 discordant out of 2,011 tested; 149 of the 2,160 comparisons below the minimum effect, no other excluded |
+| Q3 — registered six-condition pattern drawn from Table 4 of Braithwaite et al. (2025); it counts two of the table's three additions of `B` | 410 of 720 cells (closed form: 407; 393 cells also satisfy the third addition); cell-by-cell agreement with the closed form in 717 of 720 |
 | Full order of that table | 55 of 720 cells (closed form: 50) |
 
 None of the three criteria fails. Q3 is an existence statement about the model's parameter space,
@@ -154,7 +150,7 @@ and the pre-registration
 adding `C` flips at the closed-form break-even of each context, which lies below the Corollary 1
 threshold. Panel (b), saturated with and without `C`: the rate of `C` sets the magnitude, never the
 sign. Curves are the closed-form prediction with expected counts; points are the means of 5 seeds;
-every plotted number is in [`output/figures/fig3_values.json`](output/figures/fig3_values.json).
+the plotted points, break-evens and parameters are in [`output/figures/fig3_values.json`](output/figures/fig3_values.json) (the continuous curves are drawn by `code/figure3.py` from the closed form).
 The break-even values are derived in [`docs/THEORY.md`](docs/THEORY.md#mixed-regime).
 
 ### Token KAT (heterogeneous event cost, literal token budget)
@@ -169,8 +165,8 @@ result that the sealed summary supports, in the wording fixed by the dated devia
 [`data/prereg/04-token-kat-deviations-b.md`](data/prereg/04-token-kat-deviations-b.md): with the
 window already saturated before the new source and heterogeneous cost `k_s`, the relevant
 separability is `ρ_s = d_s²/k_s`, compared with the occupancy-weighted mean; in the mixed regime the
-threshold drops to `θ·ρ̄`; without saturation even with the new source, any source with `d_S > 0`
-helps. `MIX1` improves in every seed and `MIX2`, with the same sources and only the rate of `S`
+threshold drops to `θ·ρ̄`; without saturation even with the new source, any
+arriving source with `d_S > 0` helps. `MIX1` improves in every seed and `MIX2`, with the same sources and only the rate of `S`
 changed, worsens in every seed. Source: [`output/kat_token/resumo.json`](output/kat_token/resumo.json).
 
 ### Order-of-magnitude estimates
@@ -183,9 +179,9 @@ changed, worsens in every seed. Source: [`output/kat_token/resumo.json`](output/
 | Pre-training compute (`C ≈ 6ND`) and H100 GPU-hours at an assumed utilization | 9.9 × 10²⁰ FLOPs; 695.1 GPU-hours |
 | BF16 gradient per optimizer step; compute time per step (assumed configuration) | 660 MB; 328 ms |
 | Mean throughput of token ids into the GPUs in the daily batch | 0.36 Gb/s |
-| Counterfactual of the model on the synchronous payment path | ≈5 ms minimum compute latency (0.7% of the payment SLA); ≈14 A100s at the published fraud-detection rate of 2,800 transactions per second reaching the model before pre-policy filtering, ≈0.1 after (20 per second); at 100% of dense BF16 peak, so a lower bound |
+| Counterfactual of the model on the synchronous payment path | ≈5 ms minimum compute latency (0.7% of the payment SLA); ≈14 A100s at the published fraud-detection rate of 2,800 transactions per second reaching the model before pre-policy filtering, ≈0.1 after (20 per second); at 100% of dense BF16 peak and for a full window: an idealized figure, not a strict bound: it is a lower bound on latency only for the FLOP count of `code/estimates.py` (the convention of Kaplan et al.), and the peak is unreachable |
 
-Gradient all-reduce per optimizer step under DDP and FSDP, by link
+Communication time per optimizer step by link: gradient all-reduce under DDP, and FSDP modelled as 1.5 times that traffic
 ([`output/tables/enlaces_allreduce.csv`](output/tables/enlaces_allreduce.csv)):
 
 | Link | DDP (ms) | FSDP (ms) | DDP / compute |
@@ -204,7 +200,7 @@ Gradient all-reduce per optimizer step under DDP and FSDP, by link
 </picture>
 </p>
 
-Fan-out tail: probability that at least one of `n` independent services exceeds its own p99
+Fan-out tail: probability that at least one of `n` independent services exceeds its own p99, each with probability exactly 1%
 ([`output/tables/fanout_cauda.csv`](output/tables/fanout_cauda.csv)):
 
 | Services `n` | 1 | 5 | 10 | 20 |
@@ -255,26 +251,25 @@ Claim map of every figure: [`scripts/make_figures.py`](scripts/make_figures.py).
 ### Pre-registered simulation checks (workflow B)
 
 Four further families of literal token-budget simulations address the open limits of the token KAT
-and the two corollaries that were analytic only. Each family was frozen before its code, with its
-own grid, analytic table and random stream ([`data/prereg/`](data/prereg/), amendments in
+and the two corollaries that were analytic only. Each family was frozen, by its dated record, before its simulation code, with its
+own grid and analytic table and a declared random stream; four quota cells reuse the token-KAT stream on purpose ([`data/prereg/`](data/prereg/), amendments in
 [`data/PREREGISTRATION.md`](data/PREREGISTRATION.md)), and each passed its pre-registered verdict.
-Under the fixed generator and the oracle reader every checked statement is an algebraic identity of
-the model, so a pass reads "checked by literal simulation", never "measured": the families test the
+Under the fixed generator and the oracle reader the closed forms of the model are algebraic identities (the quota ordering of Corollary 5 is one only for the continuous relaxation), so a pass reads "checked by literal simulation", never "measured": the families test the
 fluid approximation and the literal implementation.
 
 | Family | Result |
 |---|---|
 | EXP — exponent of d in the per-token separability | 6 of 6 cells agree in sign (30 of 30 seed-level signs, 0 ties, 0 discordant); level of the difference within the frozen tolerance in 6 of 6 |
 | OCC — occupancy against rate weighting | 10 of 10 verdict cells agree (50 of 50 seed-level signs, 0 ties, 0 discordant); level within tolerance in 20 of 20 combinations; threshold cells 2 of 2 agree, outside the verdict |
-| CMP — event fusion | 28 of 28 signed contrasts agree (140 of 140 seed-level signs, 0 ties, 0 discordant); exact null within its tolerance; level within tolerance in 24 of 24 combinations |
+| CMP — event fusion | 28 of 28 signed contrasts agree (140 of 140 seed-level signs, 0 ties, 0 discordant); null contrast (exact in the fluid model) within its tolerance; level within tolerance in 24 of 24 combinations |
 | C5 — quotas against the recency cut | anchors 10 of 10; sign 13 of 13 strict comparisons, 0 ties; size 19 of 19 within the frozen tolerance, 0 without power; level 30 of 30; Consequence sub-test and decay boundary pass |
 
 EXP checks the per-token accounting against the linear and cubic rules of thumb (Corollary 1 with
 `ρ_s = d_s²/k_s`); OCC, the occupancy weighting of the mean `ρ̄` in both directions; CMP, event
 fusion (Corollary 4(b)); C5, adaptive per-source quotas ordered by `ρ_s` against the recency cut
-(Corollary 5). The licensed statements, each with its regime qualifier, the per-cell tables and what
-each family cannot establish are in
-[`docs/THEORY.md`](docs/THEORY.md#literal-simulation-checks). Sources:
+(Corollary 5). The licensed statements, each with its regime qualifier, summary tables and what each family
+cannot establish are in
+[`docs/THEORY.md`](docs/THEORY.md#literal-simulation-checks); the per-cell results are in the outputs:
 [`output/exponent/resumo.json`](output/exponent/resumo.json),
 [`output/occupancy/resumo.json`](output/occupancy/resumo.json),
 [`output/fusion/resumo.json`](output/fusion/resumo.json) and
@@ -290,8 +285,7 @@ readings of those closed forms, argued where they are stated, without a separate
 Corollary 5 as an application of Dantzig's ratio rule for the continuous knapsack (Dantzig, 1957),
 which the document cites rather than proves. In the pre-registered grids, the literal
 simulations follow the sign predictions of those closed forms, with the counts above. The estimates
-follow from their stated inputs, each tagged as a fact of a source, a vendor datasheet value or an
-assumption of the author. In the sealed environment every data output (cells, summaries, tables, results) regenerates byte for byte; the three PNG figures are compared too, but a difference in them only warns.
+follow from the tagged inputs (fact of a source, vendor datasheet value or assumption) and from the conditions fixed in `code/estimates.py`. In the sealed environment every data output (cells, summaries, tables, results) regenerates byte for byte; the three PNG figures are compared too, but a difference in them only warns.
 
 **Not claimed.** Nothing about the AUC change of any specific trained model, nuFormer included: the
 theory bounds the **ceiling** of any reader of the same observable window, and a learned model
@@ -307,12 +301,18 @@ against the linear and the cubic rules, a check of the pipeline, not of the expo
 occupancy-against-rate comparison, which rested on a single cell (`S3`), is checked by literal
 simulation on a pre-registered family of cells in both directions (OCC). Corollary 4(b) (CMP, event
 fusion) and Corollary 5 (C5, adaptive per-source quotas) are checked by literal simulation, each
-with its regime qualifier ([`docs/THEORY.md`](docs/THEORY.md#literal-simulation-checks)). The closed forms are statements about the fluid model, in which the window content is deterministic; with random event counts the AUC of a literal window is the expectation of the same function and differs from it, so the simulations show that sign and level agree on the pre-registered grids, not that a closed form holds for every literal window. Corollary 5 is a continuous-knapsack statement: with whole events of unequal size a quota ordered by density can fall below the recency cut in particular instances (a source of fewer, denser events can leave part of the budget unused), and the simulations observe that this does not happen on the pre-registered grids. The comparisons below the minimum effect are outside the sign test by construction; nothing here claims that their signs agree. `θ` is
-still located only within a range of rates. The estimates are not measurements of any company's
-infrastructure: they depend on the inputs tagged `ASSUMPTION` in [`configs/estimates_inputs.json`](configs/estimates_inputs.json), they idealize the hardware (dense peak, the full window, no caching), and the utilization and latency figures are idealized under those inputs (each row states whether it is a bound and in which direction), not statements about a real system. In the all-reduce table every link is divided by the same compute time per step, so it is a bandwidth sensitivity and not a model of one cluster. Follow-up work is listed in [`ROADMAP.md`](ROADMAP.md).
+with its regime qualifier ([`docs/THEORY.md`](docs/THEORY.md#literal-simulation-checks)).
+
+The closed forms are statements about the fluid model, in which the window content is deterministic; with random event counts the AUC of a literal window is an expectation over the histories of both classes and can differ from the fluid value, so the simulations show that the registered sign and level criteria passed, not that a closed form holds for every literal window.
+
+Corollary 5 is a continuous-knapsack statement: with whole events of unequal size a quota ordered by density can fall below the recency cut in particular instances (a source of fewer, denser events can leave part of the budget unused), and one pre-registered grid shows it: in the equivalence cell NUL1 (equal `ρ`; its comparisons count in the verdict) about one history in five has less separability under the quotas than under recency, although the mean AUC stays within the registered tolerance of the prediction; in the four cells with unequal `ρ` and no decay (KNP1 to KNP3 and FIX1) no sampled history does, and in DEC1, where separability decays with age, quotas ordered by nominal density lose to recency in all 500,000 (`tests/test_quota_dominance.py` computes these counts). The comparisons below the minimum effect are outside the sign test by construction; nothing here claims that their signs agree. The rate
+at which the sign flips in the mixed regime is located by simulation only within a range (`λ_S` between 0.6 and 6.0).
+
+The estimates are not measurements of any company's
+infrastructure: they depend on the inputs tagged `ASSUMPTION` in [`configs/estimates_inputs.json`](configs/estimates_inputs.json) and on conditions fixed in `code/estimates.py` instead (GPUs per node, the average window length, the number of passes over the data and the FLOP convention; see [ADR 0004](docs/adr/0004-readme-and-brand-assets-outside-the-seal.md)), they idealize the hardware (dense peak, the full window, no caching), and the utilization and latency figures are idealized under those inputs (a row that is a bound says so), not statements about a real system. In the all-reduce table each link's DDP communication time is divided by the same compute time per step, so it is a bandwidth sensitivity and not a model of one cluster. Follow-up work is listed in [`ROADMAP.md`](ROADMAP.md).
 
 **Frozen.** The pre-registrations are frozen documents archived with the results: the seal ties them to the outputs, but it is not a timestamp, and this repository cannot show when each one was written relative to the code it describes; those dates rest on the author's statement. The inputs transcribed from the sources, the adoption counts read from public charts
-and the pre-registrations are frozen evidence: the chain proves they were not altered after sealing,
+and the pre-registrations are frozen evidence: the chain shows that their bytes match the hashes recorded in the seal,
 not that they match their sources; that is what the locators and the capture hashes of the ledger
 are for. The claims ledger itself is **outside** the chain: it is regenerated from the author's
 working ledger whenever a claim is added or corrected, and its dictionary counts every
@@ -363,7 +363,8 @@ make_provenance.py       build the seal, or --verify it
 </picture>
 
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-a6ce39.svg)](https://orcid.org/0000-0002-6034-7765)
-[![Website](https://img.shields.io/badge/web-ulissesflores.com-blue.svg)](https://ulissesflores.com)
+[![Website](https://img.shields.io/badge/web-ulissesflores.com-blue.svg)](https://ulissesflores.com) ·
+[Page of this repository](https://ulissesflores.com/en/repositorios/context-window-occupancy)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-green.svg)](http://lattes.cnpq.br/6905246706890561)
 
 ## Citation
@@ -390,9 +391,10 @@ Machine-readable metadata: [`CITATION.cff`](CITATION.cff) · [`codemeta.json`](c
 
 ## License
 
-- **Code** (`code/`, `scripts/`, `tests/`, `run_all.py`, `make_provenance.py`):
+- **Code** (`code/`, `scripts/`, `tests/`, `assets/brand/*.py`, `run_all.py`, `make_provenance.py`) and `configs/stages.json`:
   [Apache-2.0](LICENSE).
-- **Text, figures and data** authored here: [CC BY 4.0](LICENSES/CC-BY-4.0.txt).
+- **Other text, figures and data** authored here: [CC BY 4.0](LICENSES/CC-BY-4.0.txt).
+- The laboratory marks are not licensed.
 - Third-party sources are not redistributed; see [`NOTICE`](NOTICE).
 
 ## Figures of the paper ↔ files in this repository
@@ -411,7 +413,6 @@ The claim map at the top of `scripts/make_figures.py` states, per figure, what e
 supports and which ledger row or input backs it. This repository ships only the English-language
 PNGs; it makes no claim about any other rendering of the same data.
 
-
 ## Anchor references
 
 - Braithwaite, D. T., et al. (2025). *Your spending needs attention: Modeling financial habits with
@@ -428,3 +429,7 @@ PNGs; it makes no claim about any other rendering of the same data.
   https://proceedings.neurips.cc/paper_files/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html
 - Kaul, S., Yates, R., & Gruteser, M. (2012). Real-time status: How often should one update?
   *2012 Proceedings IEEE INFOCOM*, 2731–2735. https://doi.org/10.1109/INFCOM.2012.6195689
+
+## Corrections
+
+Corrections to frozen or sealed statements are in [`ERRATA.md`](ERRATA.md).

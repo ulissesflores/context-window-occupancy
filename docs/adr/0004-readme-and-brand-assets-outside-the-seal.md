@@ -30,7 +30,7 @@ outside it.
    fluid-model statements, that Corollary 5 is a continuous-knapsack statement that whole events can break in single instances, that the pre-registration
    dates rest on the author's statement, and which estimate inputs are assumptions; `docs/THEORY.md` states the
    non-degeneracy conditions of the occupancy-weighted mean and corrects the expectation claim for fusion.
-3. Tests outside the seal lock the presentation: `assets/brand/test_brand_numbers.py` recomputes every drawn number
+3. Tests outside the seal check selected strings and numbers of the presentation: `assets/brand/test_brand_numbers.py` recomputes every drawn number
    from the summaries; `assets/brand/test_readme_numbers.py` checks the picture descriptions, the numeric parity of
    the five languages and the pictures each README embeds. `pyproject.toml` lists `assets/brand` in `testpaths`.
 4. No sealed file changed: `python make_provenance.py --verify` prints the same root before and after.

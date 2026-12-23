@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this package, please cite it with the metadata below."
 title: "Context-Window Occupancy vs. Per-Token Separability — companion code, simulations and estimates"
 type: software
-version: "0.1.0"
+version: "0.1.1"
 doi: "10.5281/zenodo.23022566"
 identifiers:
   - type: doi
@@ -12,7 +12,6 @@ identifiers:
     value: "10.5281/zenodo.23022567"
     description: "Version DOI of release 0.1.0"
 repository-code: "https://github.com/ulissesflores/context-window-occupancy"
-date-released: "2026-09-28"
 authors:
   - family-names: "Flores"
     given-names: "Carlos Ulisses"
@@ -32,7 +31,8 @@ abstract: >-
   of the AUC of any reader of the same window; in the mixed regime the threshold drops to
   theta times that mean, and without saturation even with the new source any informative source
   helps. The package ships the closed-form model with proofs, six pre-registered simulations (a
-  displacement replication over 720 cells with 200,000 users per cell and 5 seeds; a literal
+  displacement replication over 720 cells with 200,000 users per
+  combination and seed, 5 seeds; a literal
   token-budget test with two event costs, 14 and 55 tokens; and four follow-up families on the
   exponent of d, occupancy against rate weighting, event fusion and quotas), order-of-magnitude
   estimates of the training and serving infrastructure, a claims ledger, and a SHA-256

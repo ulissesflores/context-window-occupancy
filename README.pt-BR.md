@@ -8,7 +8,7 @@
 [English](README.md) · **Português (Brasil)** · [Español](README.es.md) · [Italiano](README.it.md) · [עברית](README.he.md)
 
 **Em um modelo fluido gaussiano com leitor ótimo (hipóteses (i)–(v)), quando uma janela fixa de tokens
-já está saturada antes da chegada de uma nova fonte de eventos, adicionar uma fonte cuja
+já está saturada antes da chegada de uma nova fonte de eventos, adicionar uma fonte com taxa de chegada positiva cuja
 separabilidade por token `ρ_S = d_S²/k_S` é inferior à média ponderada pela ocupação `ρ̄` reduz o teto
 da AUC de qualquer leitor dessa janela.**
 
@@ -20,15 +20,15 @@ da AUC de qualquer leitor dessa janela.**
 [![Pre-registered](https://img.shields.io/badge/simulations-pre--registered-informational.svg)](data/prereg/)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18562/badge)](https://www.bestpractices.dev/projects/18562)
 
-`0.1.0` · lançamento em 2026-09-28 · [Versão no GitHub](https://github.com/ulissesflores/context-window-occupancy/releases/tag/v0.1.0) · DOI [10.5281/zenodo.23022566](https://doi.org/10.5281/zenodo.23022566)
+Última versão arquivada `0.1.0`, 2026-09-28 (esta árvore é a 0.1.1, não lançada) · [Versão no GitHub](https://github.com/ulissesflores/context-window-occupancy/releases/tag/v0.1.0) · DOI [10.5281/zenodo.23022566](https://doi.org/10.5281/zenodo.23022566)
 
 </div>
 
 > [!IMPORTANT]
-> **Resultado.** Em uma replicação sintética pré-registrada (720 células, `N = 200.000` usuários por célula,
-> 5 sementes), o sinal da variação da AUC ao adicionar uma fonte seguiu a forma fechada em todas
+> **Resultado.** Em uma replicação sintética pré-registrada (720 células, `N = 200.000` usuários por combinação
+> e semente, 5 sementes), o sinal da variação média da AUC nas cinco sementes ao adicionar uma fonte seguiu a forma fechada em todas
 > as comparações testadas: **0 discordâncias em 2.011** (outras 149 ficaram abaixo do efeito mínimo
-> pré-registrado e fora do teste de sinais; 0 empates). Um teste literal do orçamento de tokens com custo
+> pré-registrado e fora do teste de sinais; nenhuma outra foi excluída). Um teste literal do orçamento de tokens com custo
 > heterogêneo por evento satisfez o critério de sinal em **8 de 8 células (40 de 40 sinais em nível de semente, 0 empates)** e
 > o critério de nível em **16 de 16 combinações** (maior desvio de 0,0019 na AUC), incluindo um
 > par em regime misto no qual mudar apenas a taxa da nova fonte inverte o sinal.
@@ -36,7 +36,7 @@ da AUC de qualquer leitor dessa janela.**
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-pt-BR-dark.svg">
-  <img src="assets/brand/cards-pt-BR-light.svg" alt="Quatro resultados: 0 de 2.011 comparações de sinal testadas discordam da forma fechada; 8 de 8 células do orçamento de tokens concordam em sinal; maior desvio da AUC de 0,0019; estimativa de 3,9 vezes mais transações por janela de contexto com codificação compacta">
+  <img src="assets/brand/cards-pt-BR-light.svg" alt="Quatro resultados: 0 de 2.011 comparações de sinal testadas discordam da forma fechada; 8 de 8 células do orçamento de tokens concordam em sinal; maior desvio da AUC de 0,0019; estimativa de 3,9 vezes o número de transações por janela de contexto com codificação compacta">
 </picture>
 </p>
 
@@ -63,7 +63,7 @@ de afirmações que fundamentam o estudo de caso. O texto do estudo de caso não
    a desigualdade da mediante, o lema de Neyman–Pearson e a regra da razão de Dantzig aplicados à
    composição da entrada de um modelo fundacional de transações. Enunciados, demonstrações e escopo exato:
    [`docs/THEORY.md`](docs/THEORY.md).
-2. **Seis simulações pré-registradas das previsões de sinal**, cada uma congelada antes do respectivo código
+2. **Seis simulações pré-registradas das previsões de sinal**, cada uma congelada, segundo seu registro datado, antes do código da simulação
    ([`data/prereg/`](data/prereg/)): uma replicação do deslocamento com custo uniforme por evento; um teste literal
    do orçamento de tokens com custo heterogêneo por evento em que cada célula refuta uma regra ingênua identificada; e
    quatro famílias de acompanhamento (fluxo de trabalho B) para os limites que o teste deixou em aberto e os dois
@@ -71,10 +71,10 @@ de afirmações que fundamentam o estudo de caso. O texto do estudo de caso não
    fusão de eventos e cotas ([`docs/THEORY.md`](docs/THEORY.md#literal-simulation-checks)).
 3. **Estimativas de ordem de grandeza** da capacidade de contexto, inferência em lote, ajuste fino, pré-treinamento,
    all-reduce de gradientes, vazão em lote e um cenário contrafactual do caminho síncrono, calculadas a partir dos
-   números publicados. Cada entrada recebe o rótulo `FACT`, `SPEC` ou `ASSUMPTION` e um localizador
+   números publicados. Cada entrada do arquivo de entradas recebe o rótulo `FACT`, `SPEC` ou `ASSUMPTION` e um localizador
    ([`configs/estimates_inputs.json`](configs/estimates_inputs.json)), e um registro de afirmações documenta
    os números e as afirmações factuais do estudo de caso com a fonte, o localizador, como foram
-   obtidos e, quando verificados por código, qual código ([`data/claims-ledger.md`](data/claims-ledger.md)).
+   obtidos e, quando houver, o código ou a nota de verificação ([`data/claims-ledger.md`](data/claims-ledger.md)).
    O registro não lista todos os números deste repositório: os exemplos resolvidos de
    [`docs/THEORY.md`](docs/THEORY.md) são recalculados pelo respectivo teste de regressão, e os testes
    conferem os números publicados com as saídas seladas.
@@ -86,12 +86,12 @@ de afirmações que fundamentam o estudo de caso. O texto do estudo de caso não
 | Item | Valor |
 |---|---|
 | Modelo | Atributo gaussiano por evento, leitor ótimo baseado na razão de verossimilhanças, horizonte fluido `h = min(T, K/Σλk)`; hipóteses (i)–(vi) em [`docs/THEORY.md`](docs/THEORY.md#notation) |
-| Replicação do deslocamento | 720 células, todas as combinações das fontes `A`, `B`, `C`, 5 sementes, `N = 200.000` usuários por célula, custo uniforme |
-| KAT de tokens | 8 células (5 saturadas, 2 mistas, 1 não saturada), `R` e `R ∪ S`, 5 sementes, `N = 100.000` usuários, dois custos por evento |
+| Replicação do deslocamento | 720 células, todas as combinações das fontes `A`, `B`, `C`, 5 sementes, `N = 200.000` usuários por combinação e semente, custo uniforme |
+| KAT de tokens | 8 células (5 saturadas, 2 mistas, 1 não saturada), `R` e `R ∪ S`, 5 sementes, `N = 100.000` usuários por combinação e semente, dois custos por evento |
 | Estimativas | capacidade de contexto, inferência em lote, ajuste fino, pré-treinamento, all-reduce, vazão em lote, cenário contrafactual do caminho síncrono (`output/estimativas.json`, `output/tables/`) |
-| Números publicados | agregados em [`output/results.json`](output/results.json), cada um verificado em [`tests/test_paper_numbers.py`](tests/test_paper_numbers.py) |
+| Números publicados | resultados das simulações e estimativas agregados em [`output/results.json`](output/results.json) e conferidos em [`tests/test_paper_numbers.py`](tests/test_paper_numbers.py) |
 | Selo | `environment -> code -> prereg -> data -> scores -> figures`, árvores de Merkle conforme a RFC 6962 ligadas a uma única raiz |
-| Ambiente | selado no CPython 3.14.7 ([`env.json`](env.json), [`requirements.lock`](requirements.lock)); integração contínua no Python 3.12 e 3.14 |
+| Ambiente | selado no CPython 3.14.7 ([`env.json`](env.json), [`requirements.lock`](requirements.lock), com pillow mais novo que o da execução selada, veja abaixo); integração contínua no Python 3.12 e 3.14 |
 
 ## Início rápido
 
@@ -103,12 +103,11 @@ python run_all.py --smoke            # small N into output/smoke/ -> tests -> se
 python run_all.py                    # full pre-registered run into output/replicated/, byte-compared (~15 min)
 ```
 
-Final esperado de cada execução:
+Final esperado de uma execução no ambiente selado (fora dele, a execução completa pode terminar com código de erro quando só mudam campos de versão ou últimos dígitos):
 
 ```text
-[OK] chain verified: root <sha256> · chain_head <sha256>
-...
 [OK] tests (…)
+[OK] chain verified: root <sha256> · chain_head <sha256>
 [OK] provenance verify (…)
 run_all: GREEN
 ```
@@ -121,13 +120,11 @@ run_all: GREEN
 </p>
 
 O resultado `run_all: GREEN` de ponta a ponta, com cada `resumo.json` idêntico byte a byte à cópia selada, foi medido
-apenas no CPython 3.14.7 com as versões exatas de [`requirements.lock`](requirements.lock) (`env.json`
+apenas no CPython 3.14.7 com as versões exatas da execução selada, que são as de [`requirements.lock`](requirements.lock) exceto o pillow (12.3.0 então, 13.0.0 no lock desde a 0.1.1; as três figuras PNG saem idênticas byte a byte no CPython 3.14.10, [ADR 0006](docs/adr/0006-pillow-is-updated-the-sealed-numbers-do-not-depend-on-it.md)) (`env.json`
 registra o ambiente selado). Fora dessa combinação, cada `resumo.json` registra suas próprias versões de Python, numpy
 e scipy, de modo que uma divergência nessas versões gera `DIFF` para esse resumo e para
-[`results.json`](output/results.json) (que calcula o hash do resumo da replicação) em vez de `[SAME]`; nesse caso,
-a suíte de testes determina a correção — os números publicados são conferidos com as
-saídas seladas por [`tests/test_paper_numbers.py`](tests/test_paper_numbers.py), independentemente da
-comparação byte a byte. O contrato dos dois selos, os tempos exatos de execução e um dicionário em inglês das chaves
+[`results.json`](output/results.json) (que calcula o hash do resumo da replicação) em vez de `[SAME]`; os testes
+conferem os resultados selados, não os regenerados; leia essas diferenças diretamente. O contrato dos dois selos, o tempo medido da execução completa e um dicionário em inglês das chaves
 em português congeladas nas saídas estão em [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
 
 ## Resultados
@@ -137,8 +134,8 @@ em português congeladas nas saídas estão em [`REPRODUCIBILITY.md`](REPRODUCIB
 | Critério | Resultado |
 |---|---|
 | Q1 — com a janela saturada e `d_C = 0`, a AUC diminui estritamente à medida que a taxa de `C` cresce | 248 pares testados, 0 violações |
-| Q2 — sinal da variação da AUC ao adicionar `C` (`A -> AC`, `B -> BC`, `AB -> ABC`) | 0 discordâncias em 2.011 comparações testadas; 149 das 2.160 comparações abaixo do efeito mínimo; 0 empates |
-| Q3 — padrão de seis sinais da Tabela 4 de Braithwaite et al. (2025) | 410 de 720 células (forma fechada: 407); concordância célula a célula com a forma fechada em 717 de 720 |
+| Q2 — sinal da variação da AUC ao adicionar `C` (`A -> AC`, `B -> BC`, `AB -> ABC`) | 0 discordâncias em 2.011 comparações testadas; 149 das 2.160 comparações abaixo do efeito mínimo, nenhuma outra excluída |
+| Q3 — padrão registrado de seis condições, extraído da Tabela 4 de Braithwaite et al. (2025); conta duas das três adições de `B` da tabela | 410 de 720 células (forma fechada: 407; 393 células também satisfazem a terceira adição); concordância célula a célula com a forma fechada em 717 de 720 |
 | Ordenação completa dessa tabela | 55 de 720 células (forma fechada: 50) |
 
 Nenhum dos três critérios falha. Q3 é uma afirmação de existência no espaço de parâmetros do modelo,
@@ -154,7 +151,7 @@ e o pré-registro
 adicionar `C` se inverte no ponto de equilíbrio em forma fechada de cada contexto, abaixo do limiar do Corolário 1.
 Painel (b), saturação com e sem `C`: a taxa de `C` determina a magnitude, nunca o
 sinal. As curvas representam a previsão em forma fechada com contagens esperadas; os pontos são as médias de 5 sementes;
-todos os números do gráfico estão em [`output/figures/fig3_values.json`](output/figures/fig3_values.json).
+os pontos, os pontos de equilíbrio e os parâmetros do gráfico estão em [`output/figures/fig3_values.json`](output/figures/fig3_values.json) (as curvas contínuas são desenhadas por `code/figure3.py` a partir da forma fechada).
 Os valores de equilíbrio são deduzidos em [`docs/THEORY.md`](docs/THEORY.md#mixed-regime).
 
 ### KAT de tokens (custo heterogêneo por evento, orçamento literal de tokens)
@@ -169,7 +166,7 @@ resultado sustentado pelo resumo selado, na redação fixada pelo desvio datado
 [`data/prereg/04-token-kat-deviations-b.md`](data/prereg/04-token-kat-deviations-b.md): com a
 janela já saturada antes da nova fonte e custo heterogêneo `k_s`, a separabilidade
 relevante é `ρ_s = d_s²/k_s`, comparada à média ponderada pela ocupação; no regime misto o
-limiar cai para `θ·ρ̄`; se não houver saturação nem com a nova fonte, qualquer fonte com `d_S > 0`
+limiar cai para `θ·ρ̄`; se não houver saturação nem com a nova fonte, qualquer fonte que chegue com `d_S > 0`
 ajuda. `MIX1` melhora em todas as sementes e `MIX2`, com as mesmas fontes e mudança apenas na taxa de `S`,
 piora em todas as sementes. Fonte: [`output/kat_token/resumo.json`](output/kat_token/resumo.json).
 
@@ -183,9 +180,9 @@ piora em todas as sementes. Fonte: [`output/kat_token/resumo.json`](output/kat_t
 | Custo computacional do pré-treinamento (`C ≈ 6ND`) e GPU-horas de H100 para uma utilização presumida | 9,9 × 10²⁰ FLOPs; 695,1 GPU-horas |
 | Gradiente BF16 por passo do otimizador; tempo de computação por passo (configuração presumida) | 660 MB; 328 ms |
 | Vazão média de identificadores de tokens para as GPUs no lote diário | 0,36 Gb/s |
-| Cenário contrafactual do modelo no caminho síncrono de pagamento | ≈5 ms de latência computacional mínima (0,7% do SLA de pagamento); ≈14 A100 à taxa publicada de detecção de fraude de 2.800 transações por segundo chegando ao modelo antes da filtragem por política prévia, ≈0,1 depois (20 por segundo); a 100% do pico denso de BF16, portanto um limite inferior |
+| Cenário contrafactual do modelo no caminho síncrono de pagamento | ≈5 ms de latência computacional mínima (0,7% do SLA de pagamento); ≈14 A100 à taxa publicada de detecção de fraude de 2.800 transações por segundo chegando ao modelo antes da filtragem por política prévia, ≈0,1 depois (20 por segundo); a 100% do pico denso de BF16 e para uma janela cheia: um valor idealizado, não um limite estrito: é um limite inferior de latência só para a contagem de FLOP de `code/estimates.py` (a convenção de Kaplan et al.), e o pico é inalcançável |
 
-All-reduce de gradientes por passo do otimizador com DDP e FSDP, por enlace
+Tempo de comunicação por passo do otimizador, por enlace: all-reduce de gradientes com DDP, e FSDP modelado como 1,5 vez esse tráfego
 ([`output/tables/enlaces_allreduce.csv`](output/tables/enlaces_allreduce.csv)):
 
 | Enlace | DDP (ms) | FSDP (ms) | DDP / computação |
@@ -204,7 +201,7 @@ All-reduce de gradientes por passo do otimizador com DDP e FSDP, por enlace
 </picture>
 </p>
 
-Cauda do fan-out: probabilidade de pelo menos um de `n` serviços independentes exceder seu próprio p99
+Cauda do fan-out: probabilidade de pelo menos um de `n` serviços independentes exceder seu próprio p99, cada um com probabilidade de exatamente 1%
 ([`output/tables/fanout_cauda.csv`](output/tables/fanout_cauda.csv)):
 
 | Serviços `n` | 1 | 5 | 10 | 20 |
@@ -255,26 +252,25 @@ Mapa das afirmações de cada figura: [`scripts/make_figures.py`](scripts/make_f
 ### Verificações por simulação pré-registradas (fluxo de trabalho B)
 
 Quatro famílias adicionais de simulações literais do orçamento de tokens abordam os limites em aberto do KAT de tokens
-e os dois corolários até então apenas analíticos. Cada família foi congelada antes do respectivo código, com sua
-própria grade, tabela analítica e sequência aleatória ([`data/prereg/`](data/prereg/), emendas em
+e os dois corolários até então apenas analíticos. Cada família foi congelada, segundo seu registro datado, antes do código da simulação, com sua
+própria grade e tabela analítica e uma sequência aleatória declarada; quatro células de cotas reutilizam de propósito a sequência do KAT de tokens ([`data/prereg/`](data/prereg/), emendas em
 [`data/PREREGISTRATION.md`](data/PREREGISTRATION.md)), e cada uma passou segundo seu critério de decisão pré-registrado.
-Com o gerador fixado e o leitor oráculo, cada afirmação verificada é uma identidade algébrica do
-modelo, portanto passar significa "verificado por simulação literal", nunca "medido": as famílias testam a
+Com o gerador fixado e o leitor oráculo, as formas fechadas do modelo são identidades algébricas (a ordenação por cotas do Corolário 5 só o é para o relaxamento contínuo), portanto passar significa "verificado por simulação literal", nunca "medido": as famílias testam a
 aproximação fluida e a implementação literal.
 
 | Família | Resultado |
 |---|---|
 | EXP — expoente de d na separabilidade por token | 6 de 6 células concordam em sinal (30 de 30 sinais em nível de semente, 0 empates, 0 discordâncias); nível da diferença dentro da tolerância congelada em 6 de 6 |
 | OCC — ponderação por ocupação versus por taxa | 10 de 10 células de decisão concordam (50 de 50 sinais em nível de semente, 0 empates, 0 discordâncias); nível dentro da tolerância em 20 de 20 combinações; 2 de 2 células de limiar concordam, fora da decisão |
-| CMP — fusão de eventos | 28 de 28 contrastes com sinal concordam (140 de 140 sinais em nível de semente, 0 empates, 0 discordâncias); efeito nulo exato dentro de sua tolerância; nível dentro da tolerância em 24 de 24 combinações |
+| CMP — fusão de eventos | 28 de 28 contrastes com sinal concordam (140 de 140 sinais em nível de semente, 0 empates, 0 discordâncias); contraste nulo (exato no modelo fluido) dentro de sua tolerância; nível dentro da tolerância em 24 de 24 combinações |
 | C5 — cotas versus corte por recência | âncoras 10 de 10; sinal em 13 de 13 comparações estritas, 0 empates; magnitude em 19 de 19 dentro da tolerância congelada, 0 sem poder estatístico; nível em 30 de 30; o subteste da Consequência e a fronteira de decaimento passam |
 
 EXP verifica o cálculo por token frente às regras práticas linear e cúbica (Corolário 1 com
 `ρ_s = d_s²/k_s`); OCC, a ponderação da média `ρ̄` pela ocupação nos dois sentidos; CMP, a fusão de
 eventos (Corolário 4(b)); C5, as cotas adaptativas por fonte ordenadas por `ρ_s` frente ao corte por recência
-(Corolário 5). As afirmações justificadas, cada uma com sua condição de regime, as tabelas por célula e o que
+(Corolário 5). As afirmações justificadas, cada uma com sua condição de regime, tabelas de resumo e o que
 cada família não pode estabelecer estão em
-[`docs/THEORY.md`](docs/THEORY.md#literal-simulation-checks). Fontes:
+[`docs/THEORY.md`](docs/THEORY.md#literal-simulation-checks); os resultados por célula estão nas saídas:
 [`output/exponent/resumo.json`](output/exponent/resumo.json),
 [`output/occupancy/resumo.json`](output/occupancy/resumo.json),
 [`output/fusion/resumo.json`](output/fusion/resumo.json) e
@@ -290,8 +286,7 @@ diretas dessas formas fechadas, justificadas onde são enunciadas, sem demonstra
 Corolário 5 como aplicação da regra da razão de Dantzig para a mochila contínua (Dantzig, 1957),
 que o documento cita sem demonstrar. Nas grades pré-registradas, as simulações
 literais seguem as previsões de sinal dessas formas fechadas, com as contagens acima. As estimativas
-decorrem das entradas declaradas, cada uma classificada como fato de uma fonte, valor de ficha técnica de fornecedor ou
-hipótese própria. No ambiente selado, cada saída de dados (células, resumos, tabelas, resultados) é regenerada byte a byte; as três figuras PNG também são comparadas, mas uma diferença nelas gera apenas um aviso.
+decorrem das entradas rotuladas (fato de uma fonte, valor de ficha técnica de fornecedor ou hipótese) e das condições fixadas em `code/estimates.py`. No ambiente selado, cada saída de dados (células, resumos, tabelas, resultados) é regenerada byte a byte; as três figuras PNG também são comparadas, mas uma diferença nelas gera apenas um aviso.
 
 **O que não se afirma.** Nada sobre a variação da AUC de qualquer modelo treinado específico, inclusive o nuFormer: a
 teoria delimita o **teto** de qualquer leitor da mesma janela observável, e um modelo treinado
@@ -307,12 +302,18 @@ para confrontar as regras linear e cúbica, uma verificação do pipeline, não 
 comparação entre ocupação e taxa, que se apoiava em uma única célula (`S3`), é verificada por simulação
 literal em uma família pré-registrada de células nos dois sentidos (OCC). O Corolário 4(b) (CMP, fusão
 de eventos) e o Corolário 5 (C5, cotas adaptativas por fonte) são verificados por simulação literal, cada um
-com sua condição de regime ([`docs/THEORY.md`](docs/THEORY.md#literal-simulation-checks)). As formas fechadas são afirmações sobre o modelo fluido, no qual o conteúdo da janela é determinístico; com contagens aleatórias de eventos, a AUC de uma janela literal é a esperança da mesma função e difere dela, portanto as simulações mostram que sinal e nível concordam nas grades pré-registradas, não que uma forma fechada valha para toda janela literal. O Corolário 5 trata da mochila contínua: com eventos inteiros de tamanhos desiguais, uma cota ordenada por densidade pode ficar abaixo do corte por recência em casos específicos (uma fonte com menos eventos, porém mais densos, pode deixar parte do orçamento sem uso), e as simulações observam que isso não ocorre nas grades pré-registradas. As comparações abaixo do efeito mínimo ficam fora do teste de sinais por construção; nada aqui afirma que seus sinais concordem. `θ`
-ainda está localizado apenas dentro de uma faixa de taxas. As estimativas não são medições da infraestrutura de nenhuma
-empresa: dependem das entradas rotuladas como `ASSUMPTION` em [`configs/estimates_inputs.json`](configs/estimates_inputs.json), idealizam o hardware (pico denso, janela cheia, sem cache), e os números de utilização e latência são idealizações sob essas entradas (cada linha informa se é um limite e em qual direção), não afirmações sobre um sistema real. Na tabela de all-reduce, o tempo de cada enlace é dividido pelo mesmo tempo de computação por passo, portanto trata-se de uma análise de sensibilidade à largura de banda, não de um modelo de um cluster específico. Os trabalhos de acompanhamento estão listados em [`ROADMAP.md`](ROADMAP.md).
+com sua condição de regime ([`docs/THEORY.md`](docs/THEORY.md#literal-simulation-checks)).
+
+As formas fechadas são afirmações sobre o modelo fluido, no qual o conteúdo da janela é determinístico; com contagens aleatórias de eventos, a AUC de uma janela literal é uma esperança sobre as histórias das duas classes e pode diferir do valor fluido, portanto as simulações mostram que os critérios pré-registrados de sinal e nível foram satisfeitos, não que uma forma fechada valha para toda janela literal.
+
+O Corolário 5 trata da mochila contínua: com eventos inteiros de tamanhos desiguais, uma cota ordenada por densidade pode ficar abaixo do corte por recência em casos específicos (uma fonte com menos eventos, porém mais densos, pode deixar parte do orçamento sem uso), e uma das grades pré-registradas mostra isso: na célula de equivalência NUL1 (`ρ` igual; suas comparações contam no veredito), cerca de uma história em cinco tem menos separabilidade com as cotas do que com a recência, embora a AUC média fique dentro da tolerância registrada da previsão; nas quatro células com `ρ` desiguais e sem decaimento (KNP1 a KNP3 e FIX1) isso não ocorre em nenhuma história sorteada, e na DEC1, em que a separabilidade decai com a idade, as cotas ordenadas pela densidade nominal perdem para a recência em todas as 500.000 (`tests/test_quota_dominance.py` calcula essas contagens). As comparações abaixo do efeito mínimo ficam fora do teste de sinais por construção; nada aqui afirma que seus sinais concordem. A taxa
+em que o sinal se inverte no regime misto está localizada por simulação apenas dentro de uma faixa (`λ_S` entre 0,6 e 6,0).
+
+As estimativas não são medições da infraestrutura de nenhuma
+empresa: dependem das entradas rotuladas como `ASSUMPTION` em [`configs/estimates_inputs.json`](configs/estimates_inputs.json) e de condições fixadas em `code/estimates.py` (GPUs por nó, comprimento médio da janela, número de passagens pelos dados e convenção de FLOP; veja [ADR 0004](docs/adr/0004-readme-and-brand-assets-outside-the-seal.md)), idealizam o hardware (pico denso, janela cheia, sem cache), e os números de utilização e latência são idealizações sob essas entradas (a linha que é um limite diz isso), não afirmações sobre um sistema real. Na tabela de all-reduce, o tempo de cada enlace é dividido pelo mesmo tempo de computação por passo, portanto trata-se de uma análise de sensibilidade à largura de banda, não de um modelo de um cluster específico. Os trabalhos de acompanhamento estão listados em [`ROADMAP.md`](ROADMAP.md).
 
 **O que foi congelado.** Os pré-registros são documentos congelados arquivados com os resultados: o selo os vincula às saídas, mas não é um carimbo de tempo, e este repositório não pode demonstrar quando cada um foi escrito em relação ao código que descreve; essas datas se apoiam na declaração de quem assina o estudo. As entradas transcritas das fontes, as contagens de adoção lidas em gráficos públicos
-e os pré-registros são evidências congeladas: a cadeia prova que não foram alterados após a selagem,
+e os pré-registros são evidências congeladas: a cadeia mostra que seus bytes conferem com os hashes gravados no selo,
 não que correspondam às fontes; para isso servem os localizadores e os hashes de captura do registro.
 O próprio registro de afirmações fica **fora** da cadeia: é regenerado a partir do registro
 de trabalho de quem elaborou o estudo sempre que uma afirmação é adicionada ou corrigida, e seu dicionário contabiliza cada
@@ -363,7 +364,8 @@ make_provenance.py       build the seal, or --verify it
 </picture>
 
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-a6ce39.svg)](https://orcid.org/0000-0002-6034-7765)
-[![Website](https://img.shields.io/badge/web-ulissesflores.com-blue.svg)](https://ulissesflores.com)
+[![Website](https://img.shields.io/badge/web-ulissesflores.com-blue.svg)](https://ulissesflores.com) ·
+[Página deste repositório](https://ulissesflores.com/repositorios/context-window-occupancy)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-green.svg)](http://lattes.cnpq.br/6905246706890561)
 
 ## Citação
@@ -390,9 +392,10 @@ Metadados legíveis por máquina: [`CITATION.cff`](CITATION.cff) · [`codemeta.j
 
 ## Licença
 
-- **Código** (`code/`, `scripts/`, `tests/`, `run_all.py`, `make_provenance.py`):
+- **Código** (`code/`, `scripts/`, `tests/`, `assets/brand/*.py`, `run_all.py`, `make_provenance.py`) e `configs/stages.json`:
   [Apache-2.0](LICENSE).
-- **Texto, figuras e dados** produzidos aqui: [CC BY 4.0](LICENSES/CC-BY-4.0.txt).
+- **Demais textos, figuras e dados** produzidos aqui: [CC BY 4.0](LICENSES/CC-BY-4.0.txt).
+- As marcas do laboratório não são licenciadas.
 - Fontes de terceiros não são redistribuídas; consulte [`NOTICE`](NOTICE).
 
 ## Figuras do artigo ↔ arquivos neste repositório
@@ -411,7 +414,6 @@ O mapa de afirmações no início de `scripts/make_figures.py` indica, por figur
 sustenta e qual linha do registro ou entrada lhe dá respaldo. Este repositório distribui apenas os arquivos
 PNG em inglês; não faz afirmações sobre nenhuma outra representação dos mesmos dados.
 
-
 ## Referências fundamentais
 
 - Braithwaite, D. T., et al. (2025). *Your spending needs attention: Modeling financial habits with
@@ -428,3 +430,7 @@ PNG em inglês; não faz afirmações sobre nenhuma outra representação dos me
   https://proceedings.neurips.cc/paper_files/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html
 - Kaul, S., Yates, R., & Gruteser, M. (2012). Real-time status: How often should one update?
   *2012 Proceedings IEEE INFOCOM*, 2731–2735. https://doi.org/10.1109/INFCOM.2012.6195689
+
+## Correções
+
+As correções de afirmações congeladas ou seladas estão em [`ERRATA.md`](ERRATA.md).
