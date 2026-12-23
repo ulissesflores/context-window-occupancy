@@ -9,14 +9,15 @@ Two seals, never conflated.
   (`output/figures/fig3_values.json`) and the aggregated `output/results.json`. The simulations are
   synthetic and fully seeded, so seal + code + environment regenerate them. In the sealed
   environment the regeneration is **byte for byte**; see [the environment section](#environment).
-- **Frozen evidence.** Inputs that no code of this repository can regenerate, because they were
-  transcribed or decided before any run: the source values of the estimates
+- **Frozen evidence.** Inputs fixed before the simulations and not rewritten by them, because they were
+  transcribed or decided first (the analytic tables among them do have generators here, and the tests rerun the
+  generators and compare; frozen says when a file was fixed, not that code cannot recompute it): the source values of the estimates
   (`configs/estimates_inputs.json`, each tagged `FACT`, `SPEC` or `ASSUMPTION` with a locator), the
   adoption counts read from public bar charts (`configs/adoption_counts.csv`), and the
   pre-registrations with their frozen grids and analytic tables (`data/prereg/`,
   `data/kat_token_grid.json` and the four workflow-B grids `data/exponent_grid.json`,
-  `data/occupancy_grid.json`, `data/fusion_grid.json`, `data/quotas_grid.json`). For these, the chain proves that the bytes were not altered after
-  sealing; it does **not** prove that they match their sources. That is what the locators, the
+  `data/occupancy_grid.json`, `data/fusion_grid.json`, `data/quotas_grid.json`). For these, the chain shows that the bytes match the hashes recorded in the
+  seal; it does **not** show that they match their sources. That is what the locators, the
   capture hashes and the ledger's verification notes are for. The claims ledger
   (`data/claims-ledger.csv`) is not sealed: see
   [what the chain leaves out](#what-the-chain-covers-and-what-it-leaves-out-on-purpose).
@@ -64,8 +65,8 @@ cell, 5 seeds, 720 cells, 7 source combinations; token KAT: `N = 100,000` users 
 parameters of their frozen grids, into `output/replicated/`, which no sealed glob matches, compares
 seventeen outputs **byte for byte** with the sealed ones, runs the tests and verifies the chain. The
 three PNG images are compared too, but a difference only warns: rasterized pixels depend on the font
-renderer, while the numbers behind Figure 3 live in the machine-independent JSON sidecar, which is
-compared strictly. Expected tail of the output in the sealed environment (measured on 2026-09-27,
+renderer, while the numbers behind Figure 3 live in the JSON sidecar, which is
+compared strictly in the sealed environment (its last digits differ on Linux, so CI skips that one byte comparison). Expected tail of the output in the sealed environment (measured on 2026-09-27,
 wall time 868 s on an Apple silicon laptop with 14 CPU cores; replication 79 s, token KAT 73 s,
 exponent family 111 s, occupancy family 214 s, fusion family 171 s, quota family 74 s, tests 144 s;
 before the workflow-B families, on 2026-09-26, the run took 204 s):
@@ -158,7 +159,7 @@ reported. No failure of the verification ends in a traceback or as a pass.
 `python3 code/provenance_chain.py selftest` runs the tool's own known-answer and tamper-detection
 tests.
 
-**What the chain does not prove.** It proves the integrity of every sealed file and binds
+**What the chain does not prove.** It shows that every sealed file matches its recorded hash and binds
 environment, code and inputs to outputs; it does not timestamp anything, and it says nothing about
 scientific correctness. Before a release there is no external time anchor, so "frozen before the
 run" is checkable inside this repository only in a weaker sense. The token-KAT summary records the
@@ -166,7 +167,9 @@ SHA-256 of the addendum and grid it ran with (`adendo_sha256`, `grade_sha256`), 
 hashes of the sanitized copies in this repository (`data/prereg/02-token-kat-addendum.md` and
 `data/kat_token_grid.json`), made when the code was ported, after the original run in the authoring
 environment. They show that the files of this repository are the ones whose hashes the run recorded after the simulation, and that
-neither copy was edited afterwards without failing the tests and the seal; they do not prove what the run read while it executed. They also do not prove
+a copy that differs from that record fails the tests and the seal; an edit that was later undone would not show, and a
+seal rebuilt by someone else needs an independent copy of the hashes (the tagged release) to be told apart. They do not
+prove what the run read while it executed. They also do not prove
 that the Portuguese original of the addendum was frozen before the original run: that rests on the
 SHA-256 of the private originals, which the frozen files quote (the dated deviations
 `data/prereg/03-token-kat-deviations.md` quote the hash of the original addendum, and the addendum
@@ -285,7 +288,7 @@ they cannot be translated in place. English key:
 | `comparacoes`, `testadas`, `abaixo_limiar`, `empate`, `discordantes`, `frac_discordante` | `Q2` | comparisons; tested; below the pre-registered threshold; ties; discordant; discordant share |
 | `celulas_padrao`, `celulas_ordem`, `concordancia_padrao_com_analitico` | `Q3` | cells with the six-sign pattern; cells in full order; agreement with the closed form |
 | `regiao_p3_analitica` (`n_celulas`, `n_padrao`, `n_ordem`) | replication summary | closed-form region of prediction P3: cells, pattern, order |
-| `shortfall_padrao_T4`, `shortfall_por_celula` | replication summary | cells whose shortfall ratios follow the sign pattern of Table 4 of Braithwaite et al. (2025); shortfall ratio `(1 − AUC_X)/(1 − AUC_ABC)` per cell and combination, on the mean over seeds |
+| `shortfall_padrao_T4`, `shortfall_por_celula` | replication summary | cells whose shortfall ratios follow the registered pattern (five of the additions of Table 4 of Braithwaite et al., 2025; `AC -> ABC` is not checked); shortfall ratio `(1 − AUC_X)/(1 − AUC_ABC)` per cell and combination, on the mean over seeds |
 | `versoes` | every summary | Python, numpy and scipy versions of the run |
 | `avaliar_kat` (`KT_S`, `KT_N`, `por_celula`, `passou`) | KAT summary | sign criterion; level criterion; per cell; passed |
 | `celulas`, `combos`, `estouros`, `empates` | KAT criteria | cells; combinations; exceedances of the tolerance; ties |
@@ -298,10 +301,10 @@ they cannot be translated in place. English key:
 | `veredito` (`desfecho`, `passou`, `completo`, `por_celula`, `criterios`) | exponent and occupancy summaries | verdict of the family: outcome, passed, complete grid, per cell, criteria |
 | `EXS`, `EXN`, `intervalo_implicado`, `lado`, `sinal_teoria`, `desvio_sobre_tolD` | exponent summary | sign criterion; level-of-difference criterion; report-only implied interval; side (`baixo` low, `alto` high); sign of the theory; deviation over the frozen `tolΔ` |
 | `OCC_S`, `OCC_N`, `fora_do_veredito` (`OCC_L`), `relatorio` (`alfa_minimo`, `regra_por_evento`, `invariancia_em_T`) | occupancy summary | sign and level criteria; threshold cells outside the verdict; report-only diagnostics: lower bound of `α`, the per-event rule, the depth pairs |
-| `avaliar_fusao` (`CMP_S`, `CMP_0`, `CMP_N`, `CMP_T`, `por_contraste`, `por_braco`) | fusion summary | sign criterion, exact null, level criterion and ceiling check (outside the verdict); per contrast; per arm (`R`, `RS`, `RF` fused, `RP` single representative) |
-| `avaliar_c5` (`criterios`, `comparacoes`, `niveis`, `consequencia`, `veredito.desfechos`), `ancoras`, `previsoes` (`exata`, `fluida`, `decaimento`) | quotas summary | criteria C5-O, C5-G, C5-N, C5-C, C5-D; paired comparisons of policies; levels; the Consequence sub-test; outcomes of the pre-registered table; anchor rows against the sealed token KAT; exact, fluid and age-decay predictions |
+| `avaliar_fusao` (`CMP_S`, `CMP_0`, `CMP_N`, `CMP_T`, `por_contraste`, `por_braco`) | fusion summary | sign criterion, null contrast (exact in the fluid model), level criterion and ceiling check (outside the verdict); per contrast; per arm (`R`, `RS`, `RF` fused, `RP` single representative) |
+| `avaliar_c5` (`criterios`, `comparacoes`, `niveis`, `consequencia`, `veredito.desfechos`), `ancoras`, `previsoes` (`exata`, the exact formula evaluated with truncated and rounded sums, `fluida`, `decaimento`) | quotas summary | criteria C5-O, C5-G, C5-N, C5-C, C5-D; paired comparisons of policies; levels; the Consequence sub-test; outcomes of the pre-registered table; anchor rows against the sealed token KAT; exact, fluid and age-decay predictions |
 | `historia`, `politica` (`REC`, `RHO`, `EVT`, `TAX`, `FIXf`, `FIXc`, `RHOidade`) | quotas CSV | history (`RS` with the new source, `R` without it); window policy (recency, adaptive quotas by `ρ`, by `d²`, proportional to the rate, fixed floor, fixed ceiling, age-aware) |
-| `estimativas.json` keys `E1_…` to `E7_…` | estimates | `txn_ctx_compacto`/`texto`: transactions per context window (compact/plain-text encoding); `razao`: their ratio; `usuarios_por_gpu_s`: users per A100-second in the daily batch inference; `utilizacao_*`: utilization; `gpu_horas_h100`: H100 GPU-hours; `flops_pretreino`: pre-training FLOPs; `bytes_gradiente`: gradient bytes per step; `t_computo_passo_s`: compute time per step (s); `vazao_media_gbps`: mean throughput (Gb/s) of the daily batch of token ids; `latencia_min_computo_ms`: minimum compute latency of one forward pass (ms); `fracao_sla_pix`: that latency as a share of the 700 ms PIX SLA; `a100_pico_pre_filtro`/`pos_filtro`: A100s needed at the published fraud-detection rate of transactions reaching the model before/after pre-policy filtering (2,800 and 20 per second), at 100% of dense BF16 peak, so a lower bound, in the counterfactual of the model on the synchronous path (the key says `pico`, "peak", but the source gives a rate, not a peak) |
+| `estimativas.json` keys `E1_…` to `E7_…` | estimates | `txn_ctx_compacto`/`texto`: transactions per context window (compact/plain-text encoding); `razao`: their ratio; `usuarios_por_gpu_s`: users per A100-second in the daily batch inference; `utilizacao_*`: utilization; `gpu_horas_h100`: H100 GPU-hours; `flops_pretreino`: pre-training FLOPs; `bytes_gradiente`: gradient bytes per step; `t_computo_passo_s`: compute time per step (s); `vazao_media_gbps`: mean throughput (Gb/s) of the daily batch of token ids; `latencia_min_computo_ms`: minimum compute latency of one forward pass (ms; full window, FLOP convention of `code/estimates.py`); `fracao_sla_pix`: that latency as a share of the 700 ms PIX SLA; `a100_pico_pre_filtro`/`pos_filtro`: A100s needed at the published fraud-detection rate of transactions reaching the model before/after pre-policy filtering (2,800 and 20 per second), at 100% of dense BF16 peak, so a lower bound, in the counterfactual of the model on the synchronous path (the key says `pico`, "peak", but the source gives a rate, not a peak) |
 | `enlace`, `t_allreduce_ddp_ms`, `t_allreduce_fsdp_ms`, `razao_ddp_sobre_computo` | `tables/enlaces_allreduce.csv` | link; all-reduce time under DDP and FSDP (ms; the FSDP time is 1.5 times the ring all-reduce time, an aggregate of the collectives); DDP communication over compute time |
 | `servicos`, `prob_ao_menos_um_acima_do_p99` | `tables/fanout_cauda.csv` | services called per decision; probability that at least one exceeds its own p99 |
 | `intra-no` | link names | intra-node |

@@ -29,13 +29,13 @@ IN-enlace-InfiniBand-NDR-400-Gb-s,SPEC,enlaces.InfiniBand NDR 400 Gb/s,500000000
 IN-enlace-Ethernet-RoCE-200-Gb-s,ASSUMPTION,enlaces.Ethernet RoCE 200 Gb/s,25000000000.0,bytes/s (por direção),autor,common cloud NIC tier; line rate only,,suposicao-declarada,
 IN-enlace-Ethernet-100-Gb-s,ASSUMPTION,enlaces.Ethernet 100 Gb/s,12500000000.0,bytes/s (por direção),autor,line rate only,,suposicao-declarada,
 IN-enlace-Ethernet-25-Gb-s,ASSUMPTION,enlaces.Ethernet 25 Gb/s,3125000000.0,bytes/s (por direção),autor,line rate only,,suposicao-declarada,
-IN-bytes_gradiente,ASSUMPTION,bytes_gradiente,2,,autor,BF16 gradients (mixed precision); FP32 would double every communication figure,,suposicao-declarada,
+IN-bytes_gradiente,ASSUMPTION,bytes_gradiente,2,,autor,BF16 gradients (mixed precision); FP32 would double the DDP figures and multiply the FSDP ones by 4/3 if only the gradients change,,suposicao-declarada,
 IN-gpus_pretreino,ASSUMPTION,gpus_pretreino,64,,autor,8 nodes x 8 GPUs; not disclosed by the sources,,suposicao-declarada,
 IN-mfu_pretreino,ASSUMPTION,mfu_pretreino,0.4,,autor,model FLOPs utilization typical of well-tuned dense training; not disclosed,,suposicao-declarada,
 IN-batch_pretreino_seq,ASSUMPTION,batch_pretreino_seq,2048,,autor,same global batch as the published fine-tuning config; not disclosed for pre-training,,suposicao-declarada,
 IN-bytes_por_token_id,ASSUMPTION,bytes_por_token_id,4,,autor,int32 token ids (upper bound; uint16 would halve),,suposicao-declarada,
 IN-servicos_fanout,ASSUMPTION,servicos_fanout,"[1, 5, 10, 20]",,autor,illustrative fan-out of feature services per decision,,suposicao-declarada,
-IN-p_lento_por_servico,ASSUMPTION,p_lento_por_servico,0.01,,autor,"each dependency exceeds its own p99 with probability 1% (definition of p99), independence assumed",,suposicao-declarada,
+IN-p_lento_por_servico,ASSUMPTION,p_lento_por_servico,0.01,,autor,"each dependency exceeds its own p99 with probability exactly 1% (p99 guarantees at most 1%), independence assumed",,suposicao-declarada,
 EST-E1_txn_ctx_compacto,DERIVED,E1_txn_ctx_compacto,146.28571428571428,,code/estimates.py,code/estimates.py::calcular,"contexto_tokens, tokens_por_txn_compacto",calculado-por-codigo,"ilustrativo, ordens de grandeza"
 EST-E1_txn_ctx_texto,DERIVED,E1_txn_ctx_texto,37.236363636363635,,code/estimates.py,code/estimates.py::calcular,"contexto_tokens, tokens_por_txn_texto",calculado-por-codigo,"ilustrativo, ordens de grandeza"
 EST-E1_razao,DERIVED,E1_razao,3.9285714285714284,,code/estimates.py,code/estimates.py::calcular,"contexto_tokens, tokens_por_txn_compacto, tokens_por_txn_texto",calculado-por-codigo,"ilustrativo, ordens de grandeza"

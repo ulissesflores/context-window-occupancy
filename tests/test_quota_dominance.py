@@ -131,7 +131,7 @@ def _sealed_counts():
     return {key: (round(below[key]), total[key]) for key in below}
 
 
-def test_sealed_quota_cells_have_no_history_below_recency_except_where_rho_is_equal():
+def test_sealed_histories_below_recency_per_cell():
     """KNP1-KNP3 and FIX1: no history has RHO below REC; NUL1 (equal rho): 107,405 of 500,000."""
     counts = _sealed_counts()
     for cell in ("KNP1", "KNP2", "KNP3", "FIX1"):
@@ -154,3 +154,19 @@ def test_table4_pattern_counts_with_the_third_addition_of_b():
             pattern += 1
             with_third += mean["ABC"] > mean["AC"]
     assert (pattern, with_third) == (410, 393)
+
+
+def test_fusion_null_cell_overflows_for_32_raw_histories_and_no_fused_one():
+    """CMP6: the null is exact in the fluid model only; 32 of 500,000 raw windows overflow."""
+    overflow, users, auc = defaultdict(float), defaultdict(int), {}
+    path = RAIZ / "output" / "fusion" / "celulas.csv"
+    with path.open(encoding="utf-8", newline="") as handle:
+        for row in csv.DictReader(handle):
+            if row["celula"] == "CMP6" and row["braco"] in ("RS", "RF"):
+                n = int(row["n_pos"]) + int(row["n_neg"])
+                overflow[row["braco"]] += float(row["frac_saturada"]) * n
+                users[row["braco"]] += n
+                auc[row["braco"], row["semente"]] = float(row["auc"])
+    assert (round(overflow["RS"]), users["RS"]) == (32, 500000)
+    assert (round(overflow["RF"]), users["RF"]) == (0, 500000)
+    assert all(auc["RF", s] != auc["RS", s] for s in "01234")

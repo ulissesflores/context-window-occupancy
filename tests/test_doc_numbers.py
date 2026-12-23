@@ -43,7 +43,7 @@ MODELOS = {
         [
             "({cells} cells, `N = {N}` users per cell, {seeds} seeds)",
             "**{disc} discordant out of {tested}** ({below} more fell below the pre-registered "
-            "minimum effect and stayed outside the sign test; {ties} ties)",
+            "minimum effect and stayed outside the sign test; no other was excluded)",
             "**{s_agree} of {s_cells} cells ({s_sa} of {s_st} seed-level signs, {s_ties} ties)**",
             "**{n_within} of {n_combos} combinations** (largest deviation {n_dev} AUC)",
         ],
@@ -65,8 +65,9 @@ MODELOS = {
         [
             "| {q1_pairs} pairs tested, {q1_viol} violations |",
             "| {disc} discordant out of {tested} tested; {below} of the {comp} comparisons below "
-            "the minimum effect; {ties} ties |",
-            "| {q3_pat} of {cells} cells (closed form: {an_pat}); cell-by-cell agreement with the "
+            "the minimum effect, no other excluded |",
+            "| {q3_pat} of {cells} cells (closed form: {an_pat}; 393 cells also satisfy the third "
+            "addition); cell-by-cell agreement with the "
             "closed form in {q3_agree} of {cells} |",
             "| {q3_ord} of {cells} cells (closed form: {an_ord}) |",
             "points are the means of {seeds} seeds",
@@ -94,6 +95,8 @@ MODELOS = {
             "Figure 3.",
             "below the Corollary 1 threshold",
             "at 100% of dense BF16 peak",
+            "FSDP modelled as 1.5 times that traffic",
+            "each with probability exactly 1%",
         ],
     ),
     "THEORY testing status": (
@@ -102,7 +105,8 @@ MODELOS = {
             "window of `L = {L}` events",
             "over a grid of {cells} cells, with `N = {N}` users per cell and {seeds} seeds",
             "{below} of the {comp} comparisons fall below the pre-registered `|Δ| = {limiar}` and "
-            "stay outside the sign test, there are {ties} ties, and {disc} of the {tested} tested "
+            "stay outside the sign test (the registered tie zone), no other is excluded, and "
+            "{disc} of the {tested} tested "
             "comparisons are discordant",
             "agree in {q3_agree} of {cells} cells",
             "a budget of `K = {K}` tokens",
@@ -117,6 +121,7 @@ MODELOS = {
             "give the same sign in all {k_cells}",
             "the worsening observed in all {k_seeds} seeds",
             "`λ_S ∈ ({lam_mix})`",
+            "about {theta_mix1} in MIX1 and {theta_mix2} in MIX2",
         ],
         ["items 4 and 5", *(f"Corollary {i}" for i in range(1, 6))],
     ),
@@ -171,7 +176,8 @@ MODELOS = {
             "| CMP-S — sign and `3·SE` of the signed contrasts | {b_cmp_agree} of {b_cmp_total} "
             "agree; {b_cmp_sa} of {b_cmp_st} seed-level signs; {b_cmp_ties} ties; {b_cmp_disc} "
             "discordant; {b_cmp_nosig} without significance |",
-            "| CMP-0 — exact null `RF − RS` in cell {b_cmp0_cell} | within "
+            "| CMP-0 — null contrast `RF − RS` in cell {b_cmp0_cell}, exact in the fluid model "
+            "only (the raw window overflows for 32 of 500,000 users, the fused one for none) | within "
             "`tol_0 = {b_cmp_tol0}` |",
             "| CMP-N — level within the tolerance of the fluid form | {b_cmp_n_within} of "
             "{b_cmp_n_total} combinations; largest absolute deviation {b_cmp_n_dev} AUC |",
@@ -237,7 +243,8 @@ MODELOS = {
             "agree, outside the verdict |",
             "| CMP — event fusion | {b_cmp_agree} of {b_cmp_total} signed contrasts agree "
             "({b_cmp_sa} of {b_cmp_st} seed-level signs, {b_cmp_ties} ties, {b_cmp_disc} "
-            "discordant); exact null within its tolerance; level within tolerance in "
+            "discordant); null contrast (exact in the fluid model) within its tolerance; level "
+            "within tolerance in "
             "{b_cmp_n_within} of {b_cmp_n_total} combinations |",
             "| C5 — quotas against the recency cut | anchors {b_c5_anc_eq} of {b_c5_anc_rows}; "
             "sign {b_c5_o} of {b_c5_o} strict comparisons, {b_c5_o_ties} ties; size {b_c5_g} of "
@@ -263,6 +270,13 @@ def _plano(texto: str) -> str:
         lambda m: em_branco(m) if PARECE_CAMINHO.search(m.group(0)) else m.group(0), texto
     )
     return " ".join(texto.split())
+
+
+def _theta(cell: dict, budget: int) -> float:
+    """Return the mixed-regime multiplier θ = W_R (T W' - K) / (K λ_S k_S) of a grid cell."""
+    old = sum(x["lam"] * x["k"] for x in cell["R"].values())
+    new = sum(x["lam"] * x["k"] for x in cell["S"].values())
+    return old * (cell["T"] * (old + new) - budget) / (budget * new)
 
 
 def _entre(texto: str, inicio: str, fim: str) -> str:
@@ -353,6 +367,11 @@ def _valores() -> dict:
         "k_combos": len(combos_kat),
         "K": grade["K"],
         "lam_mix": ", ".join(str(x) for x in lam_misto),
+        **{
+            f"theta_{c['id'].lower()}": f"{_theta(c, grade['K']):.3f}"
+            for c in celulas
+            if c["bloco"] == "misto"
+        },
         "e1c": f"{e['E1_txn_ctx_compacto']:.0f}",
         "e1t": int(e["E1_txn_ctx_texto"]),
         "e1r": f"{e['E1_razao']:.1f}",

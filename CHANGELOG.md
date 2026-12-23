@@ -17,6 +17,8 @@ and has a DOI (see the README).
   the grids; the limits of quota dominance with whole events stated in `docs/THEORY.md` and the README and computed in
   `tests/test_quota_dominance.py`; the power of the exponent grid and the decision threshold of the replication checked in
   `tests/test_exponent_reader_power.py` and `tests/test_decision_threshold.py`; sealed or frozen statements corrected in `ERRATA.md`.
+- The quota statement covers the four cells with unequal separability and no decay; the fusion null is exact in the fluid model only;
+  the fan-out, FSDP and random-stream wording says what the code assumes.
 
 ## [0.1.0] — 2026-09-28
 

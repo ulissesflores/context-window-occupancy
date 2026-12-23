@@ -28,7 +28,7 @@ abbassa il limite superiore dell’AUC di qualsiasi lettore di quella finestra.*
 > **Risultato.** In una replica sintetica preregistrata (720 celle, `N = 200.000` utenti per cella,
 > 5 semi), il segno della variazione dell’AUC all’aggiunta di una fonte ha seguito la forma chiusa
 > in ogni confronto esaminato: **0 discordanti su 2.011** (altri 149 erano sotto la soglia minima
-> di effetto preregistrata e sono rimasti esclusi dal test del segno, 0 parità). Un test con budget
+> di effetto preregistrata e sono rimasti esclusi dal test del segno; nessun altro è stato escluso). Un test con budget
 > di token applicato alla lettera e costo eterogeneo degli eventi ha soddisfatto il criterio del segno
 > in **8 celle su 8 (40 segni su 40 a livello di seme, 0 parità)** e quello del livello in **16 combinazioni su 16**
 > (scarto massimo di 0,0019 di AUC), inclusa una coppia in regime misto in cui basta variare il tasso della nuova fonte per invertire il segno.
@@ -63,7 +63,7 @@ e il registro delle affermazioni su cui si basa lo studio. Il testo dello studio
    dalla disuguaglianza della frazione mediante, dal lemma di Neyman–Pearson e dalla regola del rapporto di Dantzig
    applicati alla composizione dell’input di un modello fondazionale per le transazioni. Enunciati, dimostrazioni e ambito preciso:
    [`docs/THEORY.md`](docs/THEORY.md).
-2. **Sei simulazioni preregistrate delle previsioni del segno**, ciascuna fissata prima della scrittura del relativo codice
+2. **Sei simulazioni preregistrate delle previsioni del segno**, ciascuna fissata, secondo la sua registrazione datata, prima del codice della simulazione
    ([`data/prereg/`](data/prereg/)): una replica dello spostamento con costo uniforme degli eventi, un test con budget
    di token applicato alla lettera e costo eterogeneo degli eventi in cui ogni cella confuta una specifica regola ingenua e
    quattro famiglie di approfondimento (flusso di lavoro B) per i limiti lasciati aperti dal test e per i due
@@ -137,8 +137,8 @@ fissate negli output si trovano in [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
 | Criterio | Risultato |
 |---|---|
 | Q1 — con finestra satura e `d_C = 0`, l’AUC decresce strettamente all’aumentare del tasso di `C` | 248 coppie esaminate, 0 violazioni |
-| Q2 — segno della variazione dell’AUC all’aggiunta di `C` (`A -> AC`, `B -> BC`, `AB -> ABC`) | 0 discordanti su 2.011 esaminati, 149 dei 2.160 confronti sotto la soglia minima di effetto, 0 parità |
-| Q3 — schema dei sei segni della Tabella 4 di Braithwaite et al. (2025) | 410 celle su 720 (forma chiusa: 407), concordanza cella per cella con la forma chiusa in 717 su 720 |
+| Q2 — segno della variazione dell’AUC all’aggiunta di `C` (`A -> AC`, `B -> BC`, `AB -> ABC`) | 0 discordanti su 2.011 esaminati, 149 dei 2.160 confronti sotto la soglia minima di effetto, nessun altro escluso |
+| Q3 — schema registrato di sei condizioni, tratto dalla Tabella 4 di Braithwaite et al. (2025); conta due delle tre aggiunte di `B` della tabella | 410 celle su 720 (forma chiusa: 407; 393 celle soddisfano anche la terza aggiunta), concordanza cella per cella con la forma chiusa in 717 su 720 |
 | Ordinamento completo di quella tabella | 55 celle su 720 (forma chiusa: 50) |
 
 Nessuno dei tre criteri fallisce. Q3 è un enunciato di esistenza nello spazio dei parametri del modello,
@@ -185,7 +185,7 @@ peggiora con ogni seme. Fonte: [`output/kat_token/resumo.json`](output/kat_token
 | Throughput medio degli identificatori dei token in ingresso alle GPU nel batch giornaliero | 0,36 Gb/s |
 | Scenario controfattuale del modello sul percorso sincrono dei pagamenti | ≈5 ms di latenza minima di calcolo (0,7% dello SLA dei pagamenti), ≈14 A100 al tasso pubblicato per il rilevamento delle frodi di 2.800 transazioni al secondo che raggiungono il modello prima del filtraggio preliminare delle regole, ≈0,1 dopo (20 al secondo), al 100% del picco BF16 denso e per una finestra piena: un valore idealizzato, non un limite stretto: è un limite inferiore di latenza solo per il conteggio FLOP di `code/estimates.py` (la convenzione di Kaplan et al.), e il picco è irraggiungibile |
 
-All-reduce dei gradienti per passo dell’ottimizzatore con DDP e FSDP, per collegamento
+Tempo di comunicazione per passo dell’ottimizzatore, per collegamento: all-reduce dei gradienti con DDP, e FSDP modellato come 1,5 volte quel traffico
 ([`output/tables/enlaces_allreduce.csv`](output/tables/enlaces_allreduce.csv)):
 
 | Collegamento | DDP (ms) | FSDP (ms) | DDP / calcolo |
@@ -204,7 +204,7 @@ All-reduce dei gradienti per passo dell’ottimizzatore con DDP e FSDP, per coll
 </picture>
 </p>
 
-Coda del fan-out: probabilità che almeno uno di `n` servizi indipendenti superi il proprio p99
+Coda del fan-out: probabilità che almeno uno di `n` servizi indipendenti superi il proprio p99, ciascuno con probabilità esattamente dell’1%
 ([`output/tables/fanout_cauda.csv`](output/tables/fanout_cauda.csv)):
 
 | Servizi `n` | 1 | 5 | 10 | 20 |
@@ -255,8 +255,8 @@ Mappa delle affermazioni per ogni figura: [`scripts/make_figures.py`](scripts/ma
 ### Verifiche tramite simulazioni preregistrate (flusso di lavoro B)
 
 Altre quattro famiglie di simulazioni con budget di token applicato alla lettera affrontano i limiti aperti del KAT dei token
-e i due corollari che erano solo analitici. Ogni famiglia è stata fissata prima della scrittura del relativo codice, con la propria
-griglia, tabella analitica e sequenza casuale ([`data/prereg/`](data/prereg/), modifiche in
+e i due corollari che erano solo analitici. Ogni famiglia è stata fissata, secondo la sua registrazione datata, prima del codice della simulazione, con la propria
+griglia e tabella analitica e una sequenza casuale dichiarata; quattro celle delle quote riutilizzano di proposito la sequenza del KAT dei token ([`data/prereg/`](data/prereg/), modifiche in
 [`data/PREREGISTRATION.md`](data/PREREGISTRATION.md)), e ciascuna ha superato la verifica preregistrata.
 Con il generatore fissato e il lettore oracolo le forme chiuse del modello sono identità algebriche (l’ordinamento per quote del Corollario 5 lo è solo per il rilassamento continuo), quindi un esito positivo significa «verificato mediante simulazione letterale», mai «misurato»: le famiglie mettono alla prova
 l’approssimazione fluida e l’implementazione letterale.
@@ -265,7 +265,7 @@ l’approssimazione fluida e l’implementazione letterale.
 |---|---|
 | EXP — esponente di d nella separabilità per token | 6 celle su 6 concordano nel segno (30 segni su 30 a livello di seme, 0 parità, 0 discordanti), livello della differenza entro la tolleranza prefissata in 6 su 6 |
 | OCC — ponderazione per occupazione rispetto a quella per tasso | 10 celle decisionali su 10 concordano (50 segni su 50 a livello di seme, 0 parità, 0 discordanti), livello entro la tolleranza in 20 combinazioni su 20, concordanza in 2 celle di soglia su 2, escluse dal verdetto |
-| CMP — fusione degli eventi | 28 contrasti con segno su 28 concordano (140 segni su 140 a livello di seme, 0 parità, 0 discordanti), effetto nullo esatto entro la relativa tolleranza, livello entro la tolleranza in 24 combinazioni su 24 |
+| CMP — fusione degli eventi | 28 contrasti con segno su 28 concordano (140 segni su 140 a livello di seme, 0 parità, 0 discordanti), contrasto nullo (esatto nel modello fluido) entro la relativa tolleranza, livello entro la tolleranza in 24 combinazioni su 24 |
 | C5 — quote rispetto al taglio per recenza | riferimenti 10 su 10, segno 13 confronti stretti su 13, 0 parità, entità 19 su 19 entro la tolleranza prefissata, 0 privi di potenza, livello 30 su 30, superati il sottotest della Conseguenza e la verifica del limite di decadimento |
 
 EXP verifica il calcolo per token rispetto alle regole empiriche lineare e cubica (Corollario 1 con
@@ -306,12 +306,12 @@ per il confronto con le regole lineare e cubica, verificando la pipeline e non l
 confronto tra occupazione e tasso, che si basava su un’unica cella (`S3`), viene verificato mediante simulazione
 letterale su una famiglia di celle preregistrata in entrambe le direzioni (OCC). Il Corollario 4(b) (CMP, fusione
 degli eventi) e il Corollario 5 (C5, quote adattive per fonte) sono verificati mediante simulazione letterale, ciascuno
-con la relativa condizione di regime ([`docs/THEORY.md`](docs/THEORY.md#literal-simulation-checks)). Le forme chiuse sono enunciati sul modello fluido, in cui il contenuto della finestra è deterministico. Con conteggi casuali degli eventi l’AUC di una finestra letterale è il valore atteso della stessa funzione e differisce da essa, quindi le simulazioni mostrano che segno e livello concordano sulle griglie preregistrate, non che una forma chiusa valga per ogni finestra letterale. Il Corollario 5 riguarda lo zaino continuo: con eventi interi di dimensioni diverse una quota ordinata per densità può dare risultati inferiori al taglio per recenza in casi particolari (una fonte con meno eventi ma più densi può lasciare inutilizzata parte del budget), e una delle griglie preregistrate lo mostra: nella cella di equivalenza NUL1 (`ρ` uguale; i suoi confronti contano nel verdetto) circa una storia su cinque ha meno separabilità con le quote che con la recenza, anche se l'AUC media resta entro la tolleranza registrata della previsione; nelle celle con `ρ` disuguale (da KNP1 a KNP3 e FIX1) nessuna storia la ha (`tests/test_quota_dominance.py` calcola i controesempi e questi conteggi). I confronti sotto la soglia minima di effetto sono esclusi per costruzione dal test del segno. Qui non si afferma che i loro segni concordino. `θ` è
-ancora localizzato solo entro un intervallo di tassi. Le stime non sono misurazioni dell’infrastruttura di alcuna
-azienda: dipendono dagli input contrassegnati come `ASSUMPTION` in [`configs/estimates_inputs.json`](configs/estimates_inputs.json) e da condizioni fissate in `code/estimates.py` (GPU per nodo, lunghezza media della finestra, numero di passaggi sui dati e convenzione FLOP; vedi [ADR 0004](docs/adr/0004-readme-and-brand-assets-outside-the-seal.md)), idealizzano l’hardware (picco denso, finestra piena, nessuna cache) e i dati di utilizzo e latenza sono idealizzati in base a tali input (ogni riga specifica se si tratta di un limite e in quale direzione), non sono affermazioni su un sistema reale. Nella tabella dell’all-reduce il tempo di ogni collegamento è diviso per lo stesso tempo di calcolo per passo, quindi si tratta di un’analisi di sensibilità alla larghezza di banda e non del modello di un singolo cluster. Gli approfondimenti previsti sono elencati in [`ROADMAP.md`](ROADMAP.md). Le correzioni di affermazioni fissate o sigillate sono in [`ERRATA.md`](ERRATA.md).
+con la relativa condizione di regime ([`docs/THEORY.md`](docs/THEORY.md#literal-simulation-checks)). Le forme chiuse sono enunciati sul modello fluido, in cui il contenuto della finestra è deterministico. Con conteggi casuali degli eventi l’AUC di una finestra letterale è il valore atteso della stessa funzione e differisce da essa, quindi le simulazioni mostrano che segno e livello concordano sulle griglie preregistrate, non che una forma chiusa valga per ogni finestra letterale. Il Corollario 5 riguarda lo zaino continuo: con eventi interi di dimensioni diverse una quota ordinata per densità può dare risultati inferiori al taglio per recenza in casi particolari (una fonte con meno eventi ma più densi può lasciare inutilizzata parte del budget), e una delle griglie preregistrate lo mostra: nella cella di equivalenza NUL1 (`ρ` uguale; i suoi confronti contano nel verdetto) circa una storia su cinque ha meno separabilità con le quote che con la recenza, anche se l'AUC media resta entro la tolleranza registrata della previsione; nelle celle con `ρ` disuguale (da KNP1 a KNP3 e FIX1) nessuna storia la ha (`tests/test_quota_dominance.py` calcola i controesempi e questi conteggi). I confronti sotto la soglia minima di effetto sono esclusi per costruzione dal test del segno. Qui non si afferma che i loro segni concordino. Il tasso
+a cui il segno si inverte nel regime misto è localizzato per simulazione solo entro un intervallo (`λ_S` tra 0,6 e 6,0). Le stime non sono misurazioni dell’infrastruttura di alcuna
+azienda: dipendono dagli input contrassegnati come `ASSUMPTION` in [`configs/estimates_inputs.json`](configs/estimates_inputs.json) e da condizioni fissate in `code/estimates.py` (GPU per nodo, lunghezza media della finestra, numero di passaggi sui dati e convenzione FLOP; vedi [ADR 0004](docs/adr/0004-readme-and-brand-assets-outside-the-seal.md)), idealizzano l’hardware (picco denso, finestra piena, nessuna cache) e i dati di utilizzo e latenza sono idealizzati in base a tali input (la riga che è un limite lo dice), non sono affermazioni su un sistema reale. Nella tabella dell’all-reduce il tempo di ogni collegamento è diviso per lo stesso tempo di calcolo per passo, quindi si tratta di un’analisi di sensibilità alla larghezza di banda e non del modello di un singolo cluster. Gli approfondimenti previsti sono elencati in [`ROADMAP.md`](ROADMAP.md). Le correzioni di affermazioni fissate o sigillate sono in [`ERRATA.md`](ERRATA.md).
 
 **Materiali fissati.** Le preregistrazioni sono documenti fissati e archiviati insieme ai risultati: il sigillo le lega agli output, ma non è una marca temporale e questo repository non può mostrare quando sia stata scritta ciascuna rispetto al codice che descrive. Quelle date si basano sulla dichiarazione dell’autore. Gli input trascritti dalle fonti, i conteggi dell’adozione letti da grafici pubblici
-e le preregistrazioni sono evidenze fissate: la catena dimostra che non sono stati alterati dopo l’apposizione del sigillo,
+e le preregistrazioni sono evidenze fissate: la catena mostra che i loro byte coincidono con gli hash registrati nel sigillo,
 non che corrispondano alle fonti. A questo servono i riferimenti puntuali e gli hash delle acquisizioni
 nel registro. Il registro delle affermazioni stesso è **esterno** alla catena: viene rigenerato dal registro
 di lavoro dello studio ogni volta che si aggiunge o si corregge un’affermazione e il suo dizionario conta ogni
@@ -362,7 +362,8 @@ make_provenance.py       build the seal, or --verify it
 </picture>
 
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-a6ce39.svg)](https://orcid.org/0000-0002-6034-7765)
-[![Website](https://img.shields.io/badge/web-ulissesflores.com-blue.svg)](https://ulissesflores.com)
+[![Website](https://img.shields.io/badge/web-ulissesflores.com-blue.svg)](https://ulissesflores.com) ·
+[Pagina di questo repository](https://ulissesflores.com/it/repositorios/context-window-occupancy)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-green.svg)](http://lattes.cnpq.br/6905246706890561)
 
 ## Citazione

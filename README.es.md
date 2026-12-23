@@ -28,7 +28,7 @@ superior del AUC de cualquier lector de esa ventana.**
 > **Hallazgo.** En una replicación sintética prerregistrada (720 celdas, `N = 200.000` usuarios por celda,
 > 5 semillas), el signo del cambio del AUC al añadir una fuente coincidió con la forma cerrada en todas
 > las comparaciones evaluadas: **0 discordancias de 2.011** (otras 149 quedaron por debajo del efecto
-> mínimo prerregistrado y fuera de la prueba de los signos, con 0 empates). Una prueba literal del presupuesto
+> mínimo prerregistrado y fuera de la prueba de los signos; no se excluyó ninguna otra). Una prueba literal del presupuesto
 > de tokens con coste heterogéneo por evento cumplió el criterio de signo en **8 de 8 celdas (40 de 40 signos a nivel de semilla, 0 empates)** y
 > el criterio de nivel en **16 de 16 combinaciones** (desviación máxima de 0,0019 de AUC), incluido un
 > par de régimen mixto en el que cambiar solo la tasa de la nueva fuente invierte el signo.
@@ -63,7 +63,7 @@ de afirmaciones en que se basa el estudio de caso. El texto del estudio de caso 
    la desigualdad de la fracción mediante, el lema de Neyman–Pearson y la regla de los cocientes de Dantzig aplicados a la
    composición de la entrada de un modelo fundacional transaccional. Enunciados, demostraciones y alcance exacto:
    [`docs/THEORY.md`](docs/THEORY.md).
-2. **Seis simulaciones prerregistradas de las predicciones de signo**, cada una fijada antes de escribir su código
+2. **Seis simulaciones prerregistradas de las predicciones de signo**, cada una fijada, según su registro fechado, antes del código de la simulación
    ([`data/prereg/`](data/prereg/)): una replicación del desplazamiento con coste uniforme por evento, una prueba literal
    del presupuesto de tokens con coste heterogéneo por evento en la que cada celda refuta una regla ingenua identificada y
    cuatro familias de seguimiento (flujo de trabajo B) para los límites que esa prueba dejó abiertos y los dos
@@ -137,8 +137,8 @@ fijadas en las salidas se encuentran en [`REPRODUCIBILITY.md`](REPRODUCIBILITY.m
 | Criterio | Resultado |
 |---|---|
 | Q1 — con la ventana saturada y `d_C = 0`, el AUC disminuye estrictamente a medida que aumenta la tasa de `C` | 248 pares evaluados, 0 infracciones |
-| Q2 — signo del cambio del AUC al añadir `C` (`A -> AC`, `B -> BC`, `AB -> ABC`) | 0 discordancias de 2.011 comparaciones evaluadas, 149 de las 2.160 comparaciones por debajo del efecto mínimo, 0 empates |
-| Q3 — patrón de seis signos de la Tabla 4 de Braithwaite et al. (2025) | 410 de 720 celdas (forma cerrada: 407), concordancia celda por celda con la forma cerrada en 717 de 720 |
+| Q2 — signo del cambio del AUC al añadir `C` (`A -> AC`, `B -> BC`, `AB -> ABC`) | 0 discordancias de 2.011 comparaciones evaluadas, 149 de las 2.160 comparaciones por debajo del efecto mínimo, ninguna otra excluida |
+| Q3 — patrón registrado de seis condiciones, tomado de la Tabla 4 de Braithwaite et al. (2025); cuenta dos de las tres adiciones de `B` de la tabla | 410 de 720 celdas (forma cerrada: 407; 393 celdas cumplen también la tercera adición), concordancia celda por celda con la forma cerrada en 717 de 720 |
 | Orden completo de esa tabla | 55 de 720 celdas (forma cerrada: 50) |
 
 No falla ninguno de los tres criterios. Q3 es una afirmación de existencia en el espacio de parámetros del modelo,
@@ -185,7 +185,7 @@ empeora con todas las semillas. Fuente: [`output/kat_token/resumo.json`](output/
 | Caudal medio de identificadores de tokens hacia las GPU en el lote diario | 0,36 Gb/s |
 | Escenario contrafactual del modelo en la vía síncrona de pagos | ≈5 ms de latencia mínima de cómputo (0,7% del SLA de pagos), ≈14 A100 a la tasa publicada de detección de fraude de 2.800 transacciones por segundo que llegan al modelo antes del filtrado previo a la política, ≈0,1 después (20 por segundo), al 100% del pico de BF16 denso y para una ventana completa: una cifra idealizada, no una cota estricta: es una cota inferior de latencia solo para el recuento de FLOP de `code/estimates.py` (la convención de Kaplan et al.), y el pico es inalcanzable |
 
-All-reduce de gradientes por paso del optimizador con DDP y FSDP, por enlace
+Tiempo de comunicación por paso del optimizador, por enlace: all-reduce de gradientes con DDP, y FSDP modelado como 1,5 veces ese tráfico
 ([`output/tables/enlaces_allreduce.csv`](output/tables/enlaces_allreduce.csv)):
 
 | Enlace | DDP (ms) | FSDP (ms) | DDP / cómputo |
@@ -204,7 +204,7 @@ All-reduce de gradientes por paso del optimizador con DDP y FSDP, por enlace
 </picture>
 </p>
 
-Cola de la distribución en fan-out: probabilidad de que al menos uno de `n` servicios independientes supere su propio p99
+Cola de la distribución en fan-out: probabilidad de que al menos uno de `n` servicios independientes supere su propio p99, cada uno con probabilidad de exactamente el 1 %
 ([`output/tables/fanout_cauda.csv`](output/tables/fanout_cauda.csv)):
 
 | Servicios `n` | 1 | 5 | 10 | 20 |
@@ -255,8 +255,8 @@ Mapa de afirmaciones de cada figura: [`scripts/make_figures.py`](scripts/make_fi
 ### Comprobaciones mediante simulaciones prerregistradas (flujo de trabajo B)
 
 Cuatro familias adicionales de simulaciones literales del presupuesto de tokens abordan los límites abiertos del KAT de tokens
-y los dos corolarios que solo se habían estudiado analíticamente. Cada familia se fijó antes de escribir su código, con su
-propia cuadrícula, tabla analítica y secuencia aleatoria ([`data/prereg/`](data/prereg/), enmiendas en
+y los dos corolarios que solo se habían estudiado analíticamente. Cada familia se fijó, según su registro fechado, antes del código de la simulación, con su
+propia cuadrícula y tabla analítica y una secuencia aleatoria declarada; cuatro celdas de cuotas reutilizan a propósito la secuencia del KAT de tokens ([`data/prereg/`](data/prereg/), enmiendas en
 [`data/PREREGISTRATION.md`](data/PREREGISTRATION.md)), y cada una superó la evaluación prerregistrada.
 Con el generador fijado y el lector oráculo, las formas cerradas del modelo son identidades algebraicas (el orden por cuotas del Corolario 5 lo es solo para la relajación continua), por lo que superar la prueba significa «comprobado mediante simulación literal», nunca «medido»: las familias ponen a prueba la
 aproximación fluida y la implementación literal.
@@ -265,7 +265,7 @@ aproximación fluida y la implementación literal.
 |---|---|
 | EXP — exponente de d en la separabilidad por token | 6 de 6 celdas coinciden en el signo (30 de 30 signos a nivel de semilla, 0 empates, 0 discordancias), nivel de la diferencia dentro de la tolerancia prefijada en 6 de 6 |
 | OCC — ponderación por ocupación frente a ponderación por tasa | coinciden 10 de 10 celdas de evaluación (50 de 50 signos a nivel de semilla, 0 empates, 0 discordancias), nivel dentro de la tolerancia en 20 de 20 combinaciones, coinciden 2 de 2 celdas de umbral, excluidas de la evaluación |
-| CMP — fusión de eventos | coinciden 28 de 28 contrastes con signo (140 de 140 signos a nivel de semilla, 0 empates, 0 discordancias), caso nulo exacto dentro de su tolerancia, nivel dentro de la tolerancia en 24 de 24 combinaciones |
+| CMP — fusión de eventos | coinciden 28 de 28 contrastes con signo (140 de 140 signos a nivel de semilla, 0 empates, 0 discordancias), contraste nulo (exacto en el modelo fluido) dentro de su tolerancia, nivel dentro de la tolerancia en 24 de 24 combinaciones |
 | C5 — cuotas frente al corte por recencia | anclajes 10 de 10, signo 13 de 13 comparaciones estrictas, 0 empates, magnitud 19 de 19 dentro de la tolerancia prefijada, 0 sin potencia, nivel 30 de 30, se superan la subprueba de la Consecuencia y la prueba del límite de decaimiento |
 
 EXP comprueba el cálculo por token frente a las reglas heurísticas lineal y cúbica (Corolario 1 con
@@ -306,12 +306,12 @@ para contrastarlo con las reglas lineal y cúbica, una comprobación del proceso
 comparación de la ocupación con la tasa, que se basaba en una única celda (`S3`), se comprueba mediante simulación
 literal en una familia prerregistrada de celdas en ambas direcciones (OCC). El Corolario 4(b) (CMP, fusión de
 eventos) y el Corolario 5 (C5, cuotas adaptativas por fuente) se comprueban mediante simulación literal, cada uno
-con su condición de régimen ([`docs/THEORY.md`](docs/THEORY.md#literal-simulation-checks)). Las formas cerradas son afirmaciones sobre el modelo fluido, en el que el contenido de la ventana es determinista. Con recuentos aleatorios de eventos, el AUC de una ventana literal es la esperanza de la misma función y difiere de ella, de modo que las simulaciones muestran que el signo y el nivel coinciden en las cuadrículas prerregistradas, no que una forma cerrada sea válida para toda ventana literal. El Corolario 5 es un enunciado sobre la mochila continua: con eventos enteros de tamaño desigual, una cuota ordenada por densidad puede dar un resultado inferior al del corte por recencia en casos concretos (una fuente con menos eventos, pero más densos, puede dejar parte del presupuesto sin usar), y una de las cuadrículas prerregistradas lo muestra: en la celda de equivalencia NUL1 (`ρ` igual; sus comparaciones cuentan en el veredicto) aproximadamente una historia de cada cinco tiene menos separabilidad con las cuotas que con la recencia, aunque la AUC media queda dentro de la tolerancia registrada de la predicción; en las celdas con `ρ` desigual (KNP1 a KNP3 y FIX1) ninguna historia la tiene (`tests/test_quota_dominance.py` calcula los contraejemplos y estos recuentos). Las comparaciones por debajo del efecto mínimo quedan fuera de la prueba de los signos por diseño. Aquí no se afirma que sus signos coincidan. `θ`
-sigue localizado solo dentro de un intervalo de tasas. Las estimaciones no son mediciones de la infraestructura de empresa
-alguna: dependen de las entradas etiquetadas como `ASSUMPTION` en [`configs/estimates_inputs.json`](configs/estimates_inputs.json) y de condiciones fijadas en `code/estimates.py` (GPU por nodo, longitud media de la ventana, número de pasadas sobre los datos y convención de FLOP; véase [ADR 0004](docs/adr/0004-readme-and-brand-assets-outside-the-seal.md)), idealizan el hardware (pico denso, ventana completa, sin caché) y las cifras de utilización y latencia son idealizaciones bajo esas condiciones (cada fila indica si es una cota y en qué dirección), no afirmaciones sobre un sistema real. En la tabla de all-reduce el tiempo de cada enlace se divide por el mismo tiempo de cómputo por paso, por lo que se trata de un análisis de sensibilidad al ancho de banda y no de un modelo de un clúster concreto. Los trabajos de seguimiento se enumeran en [`ROADMAP.md`](ROADMAP.md). Las correcciones de afirmaciones fijadas o selladas están en [`ERRATA.md`](ERRATA.md).
+con su condición de régimen ([`docs/THEORY.md`](docs/THEORY.md#literal-simulation-checks)). Las formas cerradas son afirmaciones sobre el modelo fluido, en el que el contenido de la ventana es determinista. Con recuentos aleatorios de eventos, el AUC de una ventana literal es la esperanza de la misma función y difiere de ella, de modo que las simulaciones muestran que el signo y el nivel coinciden en las cuadrículas prerregistradas, no que una forma cerrada sea válida para toda ventana literal. El Corolario 5 es un enunciado sobre la mochila continua: con eventos enteros de tamaño desigual, una cuota ordenada por densidad puede dar un resultado inferior al del corte por recencia en casos concretos (una fuente con menos eventos, pero más densos, puede dejar parte del presupuesto sin usar), y una de las cuadrículas prerregistradas lo muestra: en la celda de equivalencia NUL1 (`ρ` igual; sus comparaciones cuentan en el veredicto) aproximadamente una historia de cada cinco tiene menos separabilidad con las cuotas que con la recencia, aunque la AUC media queda dentro de la tolerancia registrada de la predicción; en las celdas con `ρ` desigual (KNP1 a KNP3 y FIX1) ninguna historia la tiene (`tests/test_quota_dominance.py` calcula los contraejemplos y estos recuentos). Las comparaciones por debajo del efecto mínimo quedan fuera de la prueba de los signos por diseño. Aquí no se afirma que sus signos coincidan. La tasa
+a la que se invierte el signo en el régimen mixto está localizada por simulación solo dentro de un intervalo (`λ_S` entre 0,6 y 6,0). Las estimaciones no son mediciones de la infraestructura de empresa
+alguna: dependen de las entradas etiquetadas como `ASSUMPTION` en [`configs/estimates_inputs.json`](configs/estimates_inputs.json) y de condiciones fijadas en `code/estimates.py` (GPU por nodo, longitud media de la ventana, número de pasadas sobre los datos y convención de FLOP; véase [ADR 0004](docs/adr/0004-readme-and-brand-assets-outside-the-seal.md)), idealizan el hardware (pico denso, ventana completa, sin caché) y las cifras de utilización y latencia son idealizaciones bajo esas condiciones (la fila que es una cota lo dice), no afirmaciones sobre un sistema real. En la tabla de all-reduce el tiempo de cada enlace se divide por el mismo tiempo de cómputo por paso, por lo que se trata de un análisis de sensibilidad al ancho de banda y no de un modelo de un clúster concreto. Los trabajos de seguimiento se enumeran en [`ROADMAP.md`](ROADMAP.md). Las correcciones de afirmaciones fijadas o selladas están en [`ERRATA.md`](ERRATA.md).
 
 **Material fijado.** Los prerregistros son documentos fijados archivados con los resultados: el sello los vincula a las salidas, pero no es una marca de tiempo, y este repositorio no puede mostrar cuándo se escribió cada uno en relación con el código que describe. Esas fechas se basan en la declaración del autor. Las entradas transcritas de las fuentes, los recuentos de adopción leídos en gráficos públicos
-y los prerregistros son evidencias fijadas: la cadena demuestra que no se alteraron tras el sellado,
+y los prerregistros son evidencias fijadas: la cadena muestra que sus bytes coinciden con los hashes registrados en el sello,
 no que coincidan con sus fuentes. Para eso sirven los localizadores y los hashes de las capturas
 del registro. El propio registro de afirmaciones queda **fuera** de la cadena: se regenera a partir del
 registro de trabajo del estudio cada vez que se añade o corrige una afirmación y su diccionario contabiliza cada
@@ -362,7 +362,8 @@ make_provenance.py       build the seal, or --verify it
 </picture>
 
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-a6ce39.svg)](https://orcid.org/0000-0002-6034-7765)
-[![Website](https://img.shields.io/badge/web-ulissesflores.com-blue.svg)](https://ulissesflores.com)
+[![Website](https://img.shields.io/badge/web-ulissesflores.com-blue.svg)](https://ulissesflores.com) ·
+[Página de este repositorio](https://ulissesflores.com/es/repositorios/context-window-occupancy)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-green.svg)](http://lattes.cnpq.br/6905246706890561)
 
 ## Cita
