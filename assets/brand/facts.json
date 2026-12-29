@@ -1,0 +1,18 @@
+{
+  "cells": 720,
+  "tested": 2011,
+  "discordant": 0,
+  "kat_cells": 8,
+  "kat_agree": 8,
+  "kat_signs": 40,
+  "kat_dev": 0.0019,
+  "ratio": 3.9,
+  "txn_compact": 146,
+  "txn_text": 37,
+  "link0": 0.013,
+  "link1": 0.009,
+  "link2": 0.079,
+  "link3": 0.158,
+  "link4": 0.317,
+  "link5": 1.268
+}
